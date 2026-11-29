@@ -44,6 +44,9 @@ namespace TouhouFuujinroku.Components
 		/// <summary> True once health has reached zero. </summary>
 		public bool IsDead => CurrentHealth <= 0;
 
+		/// <summary>
+		/// Clamps maximum health to at least one and initializes full health without emitting a signal.
+		/// </summary>
 		public override void _Ready()
 		{
 			// Clamp the configured value to a valid range so the component never spawns dead by misconfiguration.

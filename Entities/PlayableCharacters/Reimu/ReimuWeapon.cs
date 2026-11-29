@@ -100,10 +100,21 @@ namespace TouhouFuujinroku.Entities.PlayableCharacters.Reimu
 		/// Seconds remaining before the next shot is allowed.
 		/// </summary>
 		private float _cooldown;
+
+		/// <summary>
+		/// Pool from which the weapon rents its projectiles.
+		/// </summary>
 		private IProjectilePool _projectilePool;
 
+		/// <summary>
+		/// Assigns the pool used when firing.
+		/// </summary>
+		/// <param name="projectilePool">The pool from which the weapon rents projectiles.</param>
 		public void SetProjectilePool(IProjectilePool projectilePool) => _projectilePool = projectilePool;
 
+		/// <summary>
+		/// Collects child sprites and stores their scene-authored offsets as the normal formation.
+		/// </summary>
 		public override void _Ready()
 		{
 			// Cache sprites and their editor offsets as the normal formation.
@@ -140,6 +151,10 @@ namespace TouhouFuujinroku.Entities.PlayableCharacters.Reimu
 			];
 		}
 
+		/// <summary>
+		/// Advances the firing cooldown and interpolates the weapon sprites toward their target positions.
+		/// </summary>
+		/// <param name="delta">The elapsed physics time in seconds.</param>
 		public override void _PhysicsProcess(double delta)
 		{
 			float f = (float)delta;

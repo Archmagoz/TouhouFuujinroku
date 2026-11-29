@@ -116,6 +116,9 @@ namespace TouhouFuujinroku.Global.Controllers
 		/// <summary>True while a scene transition is in progress.</summary>
 		public bool IsTransitioning => _isTransitioning;
 
+		/// <summary>
+		/// Registers the singleton, builds the fade overlay, and starts preloading configured scenes.
+		/// </summary>
 		public override void _Ready()
 		{
 			// Enforce a single instance by evicting any duplicate that gets added to the tree.
@@ -138,6 +141,9 @@ namespace TouhouFuujinroku.Global.Controllers
 				_ = GetSceneAsync(id);
 		}
 
+		/// <summary>
+		/// Clears the shared instance reference when the active controller leaves the scene tree.
+		/// </summary>
 		public override void _ExitTree()
 		{
 			// Avoid leaving a dangling reference to a freed node.

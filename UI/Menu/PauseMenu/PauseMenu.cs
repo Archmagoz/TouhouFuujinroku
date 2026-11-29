@@ -28,6 +28,9 @@ namespace TouhouFuujinroku.UI.Menu.PauseMenu
         /// <summary>Whether the pause menu is currently open and the game is paused by it.</summary>
         public bool IsOpen => Visible;
 
+        /// <summary>
+        /// Starts with the menu hidden and enables processing while the scene tree is paused.
+        /// </summary>
         public override void _Ready()
         {
             base._Ready();
@@ -37,6 +40,10 @@ namespace TouhouFuujinroku.UI.Menu.PauseMenu
             Visible = false;
         }
 
+        /// <summary>
+        /// Toggles the pause menu on the pause action and consumes the handled input.
+        /// </summary>
+        /// <param name="event">The input event left unhandled by earlier input callbacks.</param>
         public override void _UnhandledInput(InputEvent @event)
         {
             if (!@event.IsActionPressed(PauseAction)) return;
@@ -47,6 +54,9 @@ namespace TouhouFuujinroku.UI.Menu.PauseMenu
             GetViewport().SetInputAsHandled();
         }
 
+        /// <summary>
+        /// Unpauses the scene tree if the menu is still open when it exits.
+        /// </summary>
         public override void _ExitTree()
         {
             // Safety net: leaving the level while paused (e.g. via a quit button) must not leave the next

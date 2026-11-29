@@ -11,6 +11,9 @@ namespace TouhouFuujinroku.Levels.DebugLevel
 	public partial class DebugLevel : Level
 	{
 
+		/// <summary>
+		/// Initializes the level and stops the menu music.
+		/// </summary>
 		public override void _Ready()
 		{
 			base._Ready();

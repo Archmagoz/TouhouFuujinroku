@@ -16,7 +16,7 @@ namespace TouhouFuujinroku.Entities.Enemies.GenericEnemies.Weapons
     public abstract partial class EnemyWeapon : Node2D
     {
         /// <summary>
-        /// Bullet prefab instantiated on each shot. Defined per weapon, not per enemy.
+        /// Projectile scene passed to the firing pattern when a shot is accepted.
         /// </summary>
         [ExportGroup("Configuration")]
         [Export] private PackedScene _bulletPrefab;
@@ -47,15 +47,29 @@ namespace TouhouFuujinroku.Entities.Enemies.GenericEnemies.Weapons
         /// </summary>
         private float _cooldown;
 
+        /// <summary>
+        /// Gets the pool available to derived weapons when firing.
+        /// </summary>
         protected IProjectilePool ProjectilePool { get; private set; }
 
+        /// <summary>
+        /// Assigns the pool used to rent projectiles.
+        /// </summary>
+        /// <param name="projectilePool">The pool from which the weapon rents projectiles.</param>
         public void SetProjectilePool(IProjectilePool projectilePool) => ProjectilePool = projectilePool;
 
+        /// <summary>
+        /// Initializes the remaining shot quota from the configured shot count.
+        /// </summary>
         public override void _Ready()
         {
             _remainingShots = _shotCount;
         }
 
+        /// <summary>
+        /// Counts down the cooldown before the next shot.
+        /// </summary>
+        /// <param name="delta">The elapsed physics time in seconds.</param>
         public override void _PhysicsProcess(double delta)
         {
             if (_cooldown > 0f) _cooldown -= (float)delta;
@@ -79,7 +93,7 @@ namespace TouhouFuujinroku.Entities.Enemies.GenericEnemies.Weapons
         /// <summary>
         /// Fires a single shot. The firing pattern (direction, spread, spawn position) is defined by each weapon type.
         /// </summary>
-        /// <param name="prefab">Bullet prefab to instantiate, as configured on this weapon.</param>
+        /// <param name="prefab">The configured projectile scene used by the firing pattern.</param>
         protected abstract void Fire(PackedScene prefab);
     }
 }

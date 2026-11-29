@@ -8,6 +8,10 @@ namespace TouhouFuujinroku.Entities.Enemies.Spawning.Waves
     /// </summary>
     public sealed class OpeningWaveScript : WaveScript
     {
+
+        /// <summary>
+        /// Schedules opening formations, including a horizontal sweep and its mirrored counterpart.
+        /// </summary>
         protected override void Compose()
         {
             // Pattern defined once and reused: left-to-right sweep at 20% of the playfield height.

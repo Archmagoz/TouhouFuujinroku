@@ -41,6 +41,9 @@ namespace TouhouFuujinroku.UI.Hud.Score
             UpdateDisplay();
         }
 
+        /// <summary>
+        /// Loads the digit sprites and renders the initial score.
+        /// </summary>
         public override void _Ready()
         {
             LoadDigits();

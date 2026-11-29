@@ -19,11 +19,30 @@ namespace TouhouFuujinroku.Levels.Level01
     public sealed class Level01WaveScript : WaveScript
     {
         // Normalized coordinates just outside each playfield edge, where enemies enter and leave.
+
+        /// <summary>
+        /// Normalized horizontal coordinate beyond the left edge of the playfield.
+        /// </summary>
         private const float OffLeft = -0.1f;
+
+        /// <summary>
+        /// Normalized horizontal coordinate beyond the right edge of the playfield.
+        /// </summary>
         private const float OffRight = 1.1f;
+
+        /// <summary>
+        /// Normalized vertical coordinate above the playfield.
+        /// </summary>
         private const float OffTop = -0.1f;
+
+        /// <summary>
+        /// Normalized vertical coordinate below the playfield.
+        /// </summary>
         private const float OffBottom = 1.1f;
 
+        /// <summary>
+        /// Builds the stage schedule by composing its waves in order.
+        /// </summary>
         protected override void Compose()
         {
             Wave01();

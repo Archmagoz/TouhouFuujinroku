@@ -51,6 +51,9 @@ namespace TouhouFuujinroku.UI.Menu.OptionsMenu
 		/// <summary>True for the bright look, false for the dimmed one.</summary>
 		private bool _highlighted;
 
+		/// <summary>
+		/// Collects child digit sprites in decimal-place order and renders the current value.
+		/// </summary>
 		public override void _Ready()
 		{
 			var digits = new List<Sprite2D>();

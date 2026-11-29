@@ -7,6 +7,10 @@ namespace TouhouFuujinroku.Entities.Enemies.Spawning.Waves
     /// </summary>
     public sealed class EmptyWaveScript : WaveScript
     {
+
+        /// <summary>
+        /// Produces an empty schedule for a level without scripted spawns.
+        /// </summary>
         protected override void Compose()
         {
 

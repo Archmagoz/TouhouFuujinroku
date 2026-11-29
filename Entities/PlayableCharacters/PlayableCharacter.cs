@@ -109,12 +109,19 @@ namespace TouhouFuujinroku.Entities.PlayableCharacters
         /// </summary>
         private int _shootBuffer;
 
+        /// <summary>
+        /// Captures the initial global position for subsequent respawns.
+        /// </summary>
         public override void _Ready()
         {
             // Remembered once, so place the character at the desired start position in the level scene.
             _spawnPosition = GlobalPosition;
         }
 
+        /// <summary>
+        /// Updates invincibility, focus, movement, presentation, and shooting while the character is alive.
+        /// </summary>
+        /// <param name="delta">The elapsed physics time in seconds.</param>
         public override void _PhysicsProcess(double delta)
         {
             if (IsDead) return;

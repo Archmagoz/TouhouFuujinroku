@@ -40,9 +40,15 @@ namespace TouhouFuujinroku.Entities.PlayableCharacters.Reimu
 		/// <summary> Current fade animation, retained so a new one can take over from the current opacity. </summary>
 		private Tween _tween;
 
+		/// <summary>
+		/// Starts with the hitbox indicator hidden.
+		/// </summary>
 		public override void _Ready() =>
 			HideImmediately();
 
+		/// <summary>
+		/// Draws the indicator for the configured collision shape, if present.
+		/// </summary>
 		public override void _Draw()
 		{
 			// Always draws: visibility and opacity are controlled by the fade, not by the focus flag,

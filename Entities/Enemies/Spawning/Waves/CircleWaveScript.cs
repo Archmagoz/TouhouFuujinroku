@@ -8,6 +8,10 @@ namespace TouhouFuujinroku.Entities.Enemies.Spawning.Waves
     /// </summary>
     public sealed class CircleWaveScript : WaveScript
     {
+
+        /// <summary>
+        /// Schedules enemy formations that follow circular paths.
+        /// </summary>
         protected override void Compose()
         {
             // t = 1s: 10 enemies enter from the left, orbit the screen center for 1.5 turns (clockwise)

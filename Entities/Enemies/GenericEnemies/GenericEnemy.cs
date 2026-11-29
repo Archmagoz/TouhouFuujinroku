@@ -65,8 +65,16 @@ namespace TouhouFuujinroku.Entities.Enemies.GenericEnemies
 		/// </summary>
 		private bool _dying;
 
+		/// <summary>
+		/// Passes the projectile pool to the enemy weapon.
+		/// </summary>
+		/// <param name="projectilePool">The pool from which the weapon rents projectiles.</param>
 		public void SetProjectilePool(IProjectilePool projectilePool) => _weapon.SetProjectilePool(projectilePool);
 
+		/// <summary>
+		/// Advances along the path and attempts to fire while the enemy is outside its death sequence.
+		/// </summary>
+		/// <param name="delta">The elapsed physics time in seconds.</param>
 		public override void _PhysicsProcess(double delta)
 		{
 			if (_dying) return;

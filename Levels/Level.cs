@@ -47,6 +47,10 @@ namespace TouhouFuujinroku.Levels
         /// Single entry point for everything displayed on the HUD. Optional. The level never reaches into its widgets.
         /// </summary>
         [Export] private Hud _hud;
+
+        /// <summary>
+        /// Level-scoped pool shared by player and enemy weapons.
+        /// </summary>
         [Export] private ProjectilePool _projectilePool;
 
         /// <summary>Player bullet prefab, prewarmed in the projectile pool.</summary>
@@ -69,6 +73,9 @@ namespace TouhouFuujinroku.Levels
         [ExportGroup("Flow")]
         [Export] private float _clearDelay = 6f;
 
+        /// <summary>
+        /// Prewarms the projectile pool, connects wave notifications, reports the initial lives, and starts the wave script.
+        /// </summary>
         public override void _Ready()
         {
             PrewarmProjectilePool();
@@ -120,18 +127,28 @@ namespace TouhouFuujinroku.Levels
             LeaveLevel();
         }
 
+        /// <summary>
+        /// Gates the early exit in <see cref="OnEnemiesCleared"/>. The current flow leaves this flag false.
+        /// </summary>
         private bool _waitingForEnemies;
 
+        /// <summary>
+        /// Leaves the level if an exit is pending when the playfield clears.
+        /// </summary>
         private void OnEnemiesCleared()
         {
             if (_waitingForEnemies)
                 LeaveLevel();
         }
 
+        /// <summary>
+        /// Forwards the defeated enemy's point value to the HUD, if available.
+        /// </summary>
+        /// <param name="points">The score awarded for defeating the enemy.</param>
         private void OnEnemyDefeated(long points) => _hud?.ReportScore(points);
 
         /// <summary>
-        /// Handles the end of the wave script: waits for the playfield to clear, then leaves the level.
+        /// Starts the clear-delay timer after the final spawn and leaves the level if it is still in the scene tree when the timer expires.
         /// </summary>
         private async void OnScriptFinished()
         {

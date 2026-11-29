@@ -29,6 +29,10 @@ namespace TouhouFuujinroku.Levels.Tools
         /// Director that owns the level's enemies.
         /// </summary>
         [Export] private WaveDirector _waveDirector;
+
+        /// <summary>
+        /// Pool whose active projectiles are returned when the player dies.
+        /// </summary>
         [Export] private ProjectilePool _projectilePool;
 
         /// <summary>
@@ -68,6 +72,9 @@ namespace TouhouFuujinroku.Levels.Tools
         /// </summary>
         private Tween _tween;
 
+        /// <summary>
+        /// Builds the flash overlay and subscribes to the death event if a player is assigned.
+        /// </summary>
         public override void _Ready()
         {
             Layer = OverlayLayerIndex;
@@ -78,6 +85,9 @@ namespace TouhouFuujinroku.Levels.Tools
                 _reimu.Died += OnPlayerDied;
         }
 
+        /// <summary>
+        /// Disconnects the death handler and stops any active overlay animation.
+        /// </summary>
         public override void _ExitTree()
         {
             if (IsInstanceValid(_reimu))

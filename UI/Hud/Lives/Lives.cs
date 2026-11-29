@@ -18,6 +18,9 @@ namespace TouhouFuujinroku.UI.Hud.Lives
         /// </summary>
         private Sprite2D[] _stars;
 
+        /// <summary>
+        /// Loads the star sprites used to display the remaining lives.
+        /// </summary>
         public override void _Ready()
         {
             LoadStars();

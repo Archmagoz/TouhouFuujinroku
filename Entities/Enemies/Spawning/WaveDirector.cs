@@ -61,9 +61,20 @@ namespace TouhouFuujinroku.Entities.Enemies.Spawning
         /// Raised once the last enemy of the script has been spawned (not when the last one dies).
         /// </summary>
         public event Action ScriptFinished;
+
+        /// <summary>
+        /// Raised once per script after spawning finishes and all tracked enemies leave the scene tree.
+        /// </summary>
         public event Action AllEnemiesCleared;
+
+        /// <summary>
+        /// Raised with the point value when a tracked scoreable enemy reports its death.
+        /// </summary>
         public event Action<long> EnemyDefeated;
 
+        /// <summary>
+        /// Gets whether any spawned enemy remains tracked in the scene tree, including during its death animation.
+        /// </summary>
         public bool HasLiveEnemies => _liveEnemies > 0;
 
         /// <summary>Current script timeline, sorted by time.</summary>
@@ -77,18 +88,41 @@ namespace TouhouFuujinroku.Entities.Enemies.Spawning
 
         /// <summary>Seconds elapsed since <see cref="Play"/>, driven by physics delta.</summary>
         private float _elapsed;
+
+        /// <summary>
+        /// Counts spawned enemies whose departure from the scene tree has yet to be reported.
+        /// </summary>
         private int _liveEnemies;
+
+        /// <summary>
+        /// Indicates whether the current script has finished spawning enemies.
+        /// </summary>
         private bool _scriptFinished;
+
+        /// <summary>
+        /// Records whether the clear event has already been raised for the current script.
+        /// </summary>
         private bool _clearedReported;
 
+        /// <summary>
+        /// Sets the pool passed to enemies as they spawn.
+        /// </summary>
+        /// <param name="projectilePool">The pool from which the weapon rents projectiles.</param>
         public void SetProjectilePool(IProjectilePool projectilePool) => _projectilePool = projectilePool;
 
+        /// <summary>
+        /// Disables physics processing until a wave script starts.
+        /// </summary>
         public override void _Ready()
         {
             // Idle until a script is started.
             SetPhysicsProcess(false);
         }
 
+        /// <summary>
+        /// Advances the script clock, spawns scheduled enemies, and checks for completion.
+        /// </summary>
+        /// <param name="delta">The elapsed physics time in seconds.</param>
         public override void _PhysicsProcess(double delta)
         {
             _elapsed += (float)delta;
@@ -238,6 +272,9 @@ namespace TouhouFuujinroku.Entities.Enemies.Spawning
                 scoreable.Died += points => EnemyDefeated?.Invoke(points);
         }
 
+        /// <summary>
+        /// Raises the clear event once spawning and enemy tracking are both complete.
+        /// </summary>
         private void TryReportCleared()
         {
             if (_scriptFinished && _liveEnemies == 0 && !_clearedReported)

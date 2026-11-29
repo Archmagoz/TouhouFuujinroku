@@ -24,6 +24,9 @@ namespace TouhouFuujinroku.Global.Controllers
         /// <summary>Selection sound effect player, resolved from the <c>SelectSFX</c> child.</summary>
         private AudioStreamPlayer _selectSfxPlayer;
 
+        /// <summary>
+        /// Registers the controller instance and resolves the menu music and selection sound players.
+        /// </summary>
         public override void _Ready()
         {
             Instance = this;

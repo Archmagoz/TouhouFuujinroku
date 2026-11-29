@@ -36,6 +36,9 @@ namespace TouhouFuujinroku.UI.Menu.OptionsMenu
 		/// </summary>
 		[Export(PropertyHint.Range, "1,100,1")] private int _step = 5;
 
+		/// <summary>
+		/// Connects activation and focus handlers and displays the current channel volume.
+		/// </summary>
 		public override void _Ready()
 		{
 			// Connected in code, not in the editor, because these signals belong to this very node.
@@ -47,6 +50,10 @@ namespace TouhouFuujinroku.UI.Menu.OptionsMenu
 			Refresh();
 		}
 
+		/// <summary>
+		/// Adjusts the volume for left and right input and consumes the handled event.
+		/// </summary>
+		/// <param name="event">The GUI input event delivered to the button.</param>
 		public override void _GuiInput(InputEvent @event)
 		{
 			if (@event.IsActionPressed("ui_left"))

@@ -22,6 +22,9 @@ namespace TouhouFuujinroku.Entities.Projectile
 		/// </summary>
 		public PackedScene Prefab { get; set; }
 
+		/// <summary>
+		/// Gets or sets the pool that owns this projectile.
+		/// </summary>
 		internal IProjectilePool Pool { get; set; }
 
 		/// <summary>
@@ -48,6 +51,10 @@ namespace TouhouFuujinroku.Entities.Projectile
 		/// </summary>
 		private const float CullBoundary = 1000f;
 
+		/// <summary>
+		/// Moves the projectile and returns it to its pool when it crosses the culling bounds.
+		/// </summary>
+		/// <param name="delta">The elapsed frame time in seconds.</param>
 		public override void _Process(double delta)
 		{
 			Position += _direction * _speed.CurrentSpeed * (float)delta;

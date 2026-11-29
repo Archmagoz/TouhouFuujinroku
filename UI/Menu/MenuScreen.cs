@@ -34,7 +34,7 @@ namespace TouhouFuujinroku.UI.Menu
         private static readonly Vector2 FocusedRestScale = new(1.06f, 1.06f);
 
         /// <summary>
-        /// Multiplicative tint of an unfocused button (#333333). Each channel scales the texture color:
+        /// Multiplicative tint of an unfocused button, with each RGB channel set to 0.3. Each channel scales the texture color:
         /// 1 keeps it unchanged, 0 turns it fully black. Must match the value stored in the scenes.
         /// </summary>
         private static readonly Color UnfocusedTint = new(0.3f, 0.3f, 0.3f);
@@ -246,7 +246,7 @@ namespace TouhouFuujinroku.UI.Menu
 
         /// <summary>
         /// Cancels the tween stored on the button, if any, so rapid focus changes never leave
-        /// two tweens fighting over the same <c>scale</c> or <c>self_modulate</c> property.
+        /// two tweens animating the same <c>scale</c> property.
         /// </summary>
         /// <param name="button">Button whose running tween should be stopped.</param>
         private static void KillTween(BaseButton button)

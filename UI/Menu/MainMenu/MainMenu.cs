@@ -15,6 +15,10 @@ namespace TouhouFuujinroku.UI.Menu.MainMenu
 	/// </summary>
 	public partial class MainMenu : MenuScreen
 	{
+
+		/// <summary>
+		/// Starts the menu music if it is not already playing.
+		/// </summary>
 		public override void _Ready()
 		{
 			// Idempotent: does nothing if the music is already playing (first boot, or coming back
