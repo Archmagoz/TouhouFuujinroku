@@ -1,7 +1,11 @@
 [gd_scene format=3 uid="uid://br0xs61i5sfab"]
 
 [ext_resource type="Texture2D" uid="uid://bpo2qsweic4wa" path="res://Entities/Enemies/Bosses/Cirno/Assets/Spritesheet.png" id="1_pn5w4"]
-[ext_resource type="PackedScene" uid="uid://dxj0lkshro5gy" path="res://Components/SpeedComponent/SpeedComponent.tscn" id="2_xcw1q"]
+[ext_resource type="PackedScene" uid="uid://dxj0lkshro5gy" path="res://Components/SpeedComponent.tscn" id="2_xcw1q"]
+[ext_resource type="Script" uid="uid://dr3xcceksbdlk" path="res://Entities/Enemies/Bosses/Cirno/Cirno.cs" id="3_cirno"]
+[ext_resource type="Script" uid="uid://m2y5ngbnoikr" path="res://Entities/Enemies/Bosses/Cirno/CirnoShotgun.cs" id="4_shotgun"]
+[ext_resource type="Script" uid="uid://cfbir8gq80lfi" path="res://Entities/Enemies/Bosses/Cirno/CirnoRandomFlood.cs" id="5_flood"]
+[ext_resource type="PackedScene" uid="uid://bltjhi4vk5tf3" path="res://Entities/Enemies/GenericEnemies/Projectile/GreenDot.tscn" id="6_bullet"]
 
 [sub_resource type="Animation" id="Animation_xcw1q"]
 length = 0.001
@@ -41,10 +45,27 @@ _data = {
 &"default": SubResource("Animation_pn5w4")
 }
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_6rwum"]
-radius = 6.0827627
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3yea8"]
+radius = 8.0
+height = 46.0
 
-[node name="Cirno" type="Area2D" unique_id=1786382883]
+[node name="Cirno" type="Area2D" unique_id=1786382883 node_paths=PackedStringArray("_shotgun", "_randomFlood")]
+script = ExtResource("3_cirno")
+_shotgun = NodePath("CirnoShotgun")
+_randomFlood = NodePath("CirnoRandomFlood")
+
+[node name="CirnoShotgun" type="Node2D" parent="." unique_id=700782406]
+script = ExtResource("4_shotgun")
+_spread = 0.85
+_bulletPrefab = ExtResource("6_bullet")
+_fireRate = 1.1
+
+[node name="CirnoRandomFlood" type="Node2D" parent="." unique_id=1324098204]
+script = ExtResource("5_flood")
+_projectilesPerFlood = 32
+_randomSpread = 0.3
+_bulletPrefab = ExtResource("6_bullet")
+_fireRate = 0.25
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1958648167]
 texture = ExtResource("1_pn5w4")
@@ -59,8 +80,8 @@ libraries/ = SubResource("AnimationLibrary_xcw1q")
 autoplay = &"default"
 
 [node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=814275933]
-shape = SubResource("CircleShape2D_6rwum")
+position = Vector2(1, 0)
+shape = SubResource("CapsuleShape2D_3yea8")
 debug_color = Color(0.99999994, 0.017124055, 0.016496334, 0.41960785)
 
 [node name="SpeedComponent" parent="." unique_id=1458467243 instance=ExtResource("2_xcw1q")]
-_defaultSpeed = 20.0

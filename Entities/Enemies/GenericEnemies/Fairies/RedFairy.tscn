@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://ce7l62b4iwtvb"]
+
+[ext_resource type="Script" uid="uid://cayeg228t3472" path="res://Entities/Enemies/GenericEnemies/GenericEnemy.cs" id="1_17o3k"]
+[ext_resource type="Texture2D" uid="uid://td8dhft4ai7c" path="res://Entities/Enemies/Assets/Spritesheet.png" id="2_mavy2"]
+[ext_resource type="PackedScene" uid="uid://cv3x6sl4ju7vj" path="res://Entities/Enemies/GenericEnemies/Weapons/MachineGun.tscn" id="3_gfcu3"]
+[ext_resource type="PackedScene" uid="uid://dxj0lkshro5gy" path="res://Components/SpeedComponent.tscn" id="5_mlqn6"]
+[ext_resource type="PackedScene" uid="uid://qnkfyeixmb6m" path="res://Components/HealthComponent.tscn" id="6_nhn1a"]
+[ext_resource type="PackedScene" uid="uid://dn4gdcy8yree5" path="res://Components/DamageFlashComponent.tscn" id="7_ptggj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ft0qj"]
+atlas = ExtResource("2_mavy2")
+region = Rect2(305, 1575, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gveti"]
+atlas = ExtResource("2_mavy2")
+region = Rect2(337, 1575, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vvlg7"]
+atlas = ExtResource("2_mavy2")
+region = Rect2(369, 1575, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d6215"]
+atlas = ExtResource("2_mavy2")
+region = Rect2(401, 1575, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hveq0"]
+atlas = ExtResource("2_mavy2")
+region = Rect2(433, 1575, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bttch"]
+atlas = ExtResource("2_mavy2")
+region = Rect2(465, 1575, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vfavw"]
+atlas = ExtResource("2_mavy2")
+region = Rect2(497, 1575, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n1l08"]
+atlas = ExtResource("2_mavy2")
+region = Rect2(529, 1575, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gfcu3"]
+atlas = ExtResource("2_mavy2")
+region = Rect2(48, 1670, 32, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_17o3k"]
+atlas = ExtResource("2_mavy2")
+region = Rect2(80, 1670, 32, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mavy2"]
+atlas = ExtResource("2_mavy2")
+region = Rect2(112, 1670, 32, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1u6ft"]
+atlas = ExtResource("2_mavy2")
+region = Rect2(144, 1670, 32, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0my4h"]
+atlas = ExtResource("2_mavy2")
+region = Rect2(176, 1670, 32, 35)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wno3y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ft0qj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gveti")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vvlg7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d6215")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hveq0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bttch")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vfavw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n1l08")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gfcu3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_17o3k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mavy2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1u6ft")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0my4h")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p7e3w"]
+radius = 9.0
+
+[node name="RedFairy" type="Area2D" unique_id=111588079 node_paths=PackedStringArray("_weapon", "_sprite", "_health", "_speed", "_damageFlash") groups=["enemies"]]
+z_index = 1
+collision_layer = 16
+collision_mask = 5
+script = ExtResource("1_17o3k")
+_pointValue = 616
+_weapon = NodePath("MachineGun")
+_sprite = NodePath("AnimatedSprite")
+_health = NodePath("HealthComponent")
+_speed = NodePath("SpeedComponent")
+_damageFlash = NodePath("DamageFlashComponent")
+metadata/_custom_type_script = "uid://cayeg228t3472"
+
+[node name="AnimatedSprite" type="AnimatedSprite2D" parent="." unique_id=1203939961]
+sprite_frames = SubResource("SpriteFrames_wno3y")
+autoplay = "default"
+
+[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=208143053]
+shape = SubResource("CircleShape2D_p7e3w")
+
+[node name="MachineGun" parent="." unique_id=1609941345 instance=ExtResource("3_gfcu3")]
+
+[node name="SpeedComponent" parent="." unique_id=1899239882 instance=ExtResource("5_mlqn6")]
+DefaultSpeed = 100.0
+
+[node name="HealthComponent" parent="." unique_id=1821635083 instance=ExtResource("6_nhn1a")]
+MaxHealth = 10
+
+[node name="DamageFlashComponent" parent="." unique_id=1713472781 node_paths=PackedStringArray("_target") instance=ExtResource("7_ptggj")]
+_target = NodePath("../AnimatedSprite")

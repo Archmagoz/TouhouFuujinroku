@@ -47,6 +47,18 @@ namespace TouhouFuujinroku.Entities.Enemies.GenericEnemies.Weapons
         /// </summary>
         private float _cooldown;
 
+        /// <summary>Projectile configured by the scene, exposed to firing patterns.</summary>
+        protected PackedScene BulletPrefab => _bulletPrefab;
+
+        /// <summary>Seconds between accepted firing calls.</summary>
+        protected float FireRate => _fireRate;
+
+        /// <summary>Audio configured for this weapon.</summary>
+        protected AudioStreamPlayer2D ShotSound => _shotSound;
+
+        /// <summary>True when a derived repeating weapon can accept a shot.</summary>
+        protected bool ReadyToFire => _remainingShots > 0 && _cooldown <= 0f && _bulletPrefab != null;
+
         /// <summary>
         /// Gets the pool available to derived weapons when firing.
         /// </summary>
@@ -80,14 +92,24 @@ namespace TouhouFuujinroku.Entities.Enemies.GenericEnemies.Weapons
         /// is exhausted, or if no bullet prefab is assigned.
         /// Intended to be called every frame from the owning enemy's <c>_PhysicsProcess</c>.
         /// </summary>
-        public void TryFire()
+        public virtual void TryFire()
         {
             if (_remainingShots <= 0 || _cooldown > 0f || _bulletPrefab == null) return;
 
             _cooldown = _fireRate;
             _remainingShots--;
-            _shotSound.Play();
+            _shotSound?.Play();
             Fire(_bulletPrefab);
+        }
+
+        /// <summary>Replaces the finite quota for weapons whose pattern repeats indefinitely.</summary>
+        protected void ResetShotQuota(int amount) => _remainingShots = amount;
+
+        /// <summary>Returns the player angle from the weapon, or straight down when no player is available.</summary>
+        protected float GetPlayerAngle()
+        {
+            var player = GetTree().GetFirstNodeInGroup("player") as Node2D;
+            return player == null ? Mathf.Pi / 2f : GlobalPosition.AngleToPoint(player.GlobalPosition);
         }
 
         /// <summary>

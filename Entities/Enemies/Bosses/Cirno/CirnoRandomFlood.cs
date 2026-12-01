@@ -1,0 +1,33 @@
+using Godot;
+
+using TouhouFuujinroku.Entities.Enemies.GenericEnemies.Weapons;
+
+namespace TouhouFuujinroku.Entities.Enemies.Bosses.Cirno
+{
+	/// <summary>Cirno's chaotic spell: releases a dense ring of bullets with a changing random phase.</summary>
+	[GlobalClass]
+	public partial class CirnoRandomFlood : EnemyWeapon
+	{
+		[Export] private int _projectilesPerFlood = 30;
+		[Export] private float _randomSpread = 0.35f;
+		private readonly RandomNumberGenerator _random = new();
+
+		public override void _Ready()
+		{
+			base._Ready();
+			ResetShotQuota(int.MaxValue);
+			_random.Randomize();
+		}
+
+		protected override void Fire(PackedScene prefab)
+		{
+			float phase = _random.RandfRange(0f, Mathf.Tau);
+			for (int i = 0; i < _projectilesPerFlood; i++)
+			{
+				float angle = phase + Mathf.Tau * i / _projectilesPerFlood
+					+ _random.RandfRange(-_randomSpread, _randomSpread);
+				ProjectilePool?.Rent(prefab, GlobalPosition, angle);
+			}
+		}
+	}
+}

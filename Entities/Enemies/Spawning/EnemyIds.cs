@@ -11,5 +11,7 @@ namespace TouhouFuujinroku.Entities.Enemies.Spawning
         public const string Generic = "generic";
         /// <summary>Small fairy enemy, the common fodder unit.</summary>
         public const string SmallFairy = "SmallFairy";
+        /// <summary>Red fairy enemy, equipped with the machine gun.</summary>
+        public const string RedFairy = "RedFairy";
     }
 }

@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://chl47sroglray" path="res://Entities/Enemies/Spawning/WaveDirector.tscn" id="2_i4sge"]
 [ext_resource type="PackedScene" uid="uid://dr1xqi874edgh" path="res://Entities/Enemies/GenericEnemies/Fairies/SmallFairy.tscn" id="3_1aqau"]
 [ext_resource type="PackedScene" uid="uid://bltjhi4vk5tf3" path="res://Entities/Enemies/GenericEnemies/Projectile/GreenDot.tscn" id="3_1qgca"]
+[ext_resource type="PackedScene" uid="uid://ce7l62b4iwtvb" path="res://Entities/Enemies/GenericEnemies/Fairies/RedFairy.tscn" id="3_redfairy"]
 [ext_resource type="AudioStream" uid="uid://r55uke54y2vk" path="res://Levels/DebugLevel/Assets/DebugLevelSoundtrack.ogg" id="4_ysb1f"]
 [ext_resource type="PackedScene" uid="uid://b5rqan2nxnd3j" path="res://Levels/Level01/Assets/Background.tscn" id="5_8fwil"]
 [ext_resource type="PackedScene" uid="uid://ldiv54j5b0m3" path="res://Entities/PlayableCharacters/Reimu/Reimu.tscn" id="6_1qgca"]
@@ -35,6 +36,7 @@ _greenDotBulletPrefab = ExtResource("3_1qgca")
 
 [node name="WaveDirector" parent="." unique_id=1417191657 instance=ExtResource("2_i4sge")]
 _enemyPrefabs = Dictionary[String, PackedScene]({
+"RedFairy": ExtResource("3_redfairy"),
 "SmallFairy": ExtResource("3_1aqau"),
 "generic": ExtResource("3_1aqau")
 })

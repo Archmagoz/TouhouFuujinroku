@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://dr1xqi874edgh" path="res://Entities/Enemies/GenericEnemies/Fairies/SmallFairy.tscn" id="9_kpwub"]
 [ext_resource type="PackedScene" uid="uid://66mmcvf5xih1" path="res://Entities/Projectile/ProjectilePool.tscn" id="10_amjf5"]
 [ext_resource type="PackedScene" uid="uid://chlonc6jy2if0" path="res://UI/Menu/PauseMenu/PauseMenu.tscn" id="11_1ro0i"]
+[ext_resource type="PackedScene" uid="uid://br0xs61i5sfab" path="res://Entities/Enemies/Bosses/Cirno/Cirno.tscn" id="13_n0rhh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3beo8"]
 size = Vector2(26, 422)
@@ -22,12 +23,13 @@ size = Vector2(20, 422)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4tne8"]
 size = Vector2(314, 20)
 
-[node name="DebugLevel" type="Node2D" unique_id=641409104 node_paths=PackedStringArray("_waveDirector", "_player", "_hud", "_projectilePool")]
+[node name="DebugLevel" type="Node2D" unique_id=641409104 node_paths=PackedStringArray("_waveDirector", "_player", "_hud", "_projectilePool", "_boss")]
 script = ExtResource("1_r64kg")
 _waveDirector = NodePath("WaveDirector")
 _player = NodePath("Reimu")
 _hud = NodePath("Hud")
 _projectilePool = NodePath("ProjectilePool")
+_boss = NodePath("Cirno")
 _reimuBulletPrefab = ExtResource("2_amjf5")
 _greenDotBulletPrefab = ExtResource("3_axnee")
 
@@ -93,6 +95,11 @@ offset_bottom = -291.0
 [node name="Camera" type="Camera2D" parent="." unique_id=1545325962]
 z_index = 3
 zoom = Vector2(1.7, 1.7)
+
+[node name="Cirno" parent="." unique_id=1786382883 instance=ExtResource("13_n0rhh")]
+position = Vector2(-104, -158)
+_horizontalRange = 100.0
+_movementSpeed = 0.8
 
 [connection signal="GameOver" from="Reimu" to="." method="OnGameOver"]
 [connection signal="LivesChanged" from="Reimu" to="." method="OnPlayerLivesChanged"]

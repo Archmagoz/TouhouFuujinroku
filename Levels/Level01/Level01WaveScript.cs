@@ -64,7 +64,7 @@ namespace TouhouFuujinroku.Levels.Level01
         {
             var sweep = PathPattern.Line(new Vector2(OffLeft, 0.18f), new Vector2(OffRight, 0.18f));
 
-            Spawn(time: 2f, count: 4, interval: 0.6f, path: sweep);
+            SpawnInterleaved(time: 2f, count: 4, interval: 0.6f, path: sweep);
         }
 
         /// <summary>
@@ -74,7 +74,7 @@ namespace TouhouFuujinroku.Levels.Level01
         {
             var sweep = PathPattern.Line(new Vector2(OffLeft, 0.3f), new Vector2(OffRight, 0.3f));
 
-            Spawn(time: 8f, count: 6, interval: 0.5f, path: sweep.Mirrored());
+            SpawnInterleaved(time: 8f, count: 6, interval: 0.5f, path: sweep.Mirrored());
         }
 
         /// <summary>
@@ -84,7 +84,7 @@ namespace TouhouFuujinroku.Levels.Level01
         {
             var snake = PathPattern.Sine(new Vector2(0.5f, OffTop), new Vector2(0.5f, OffBottom), amplitude: 0.15f, cycles: 2f);
 
-            Spawn(time: 15f, count: 8, interval: 0.45f, path: snake);
+            SpawnInterleaved(time: 15f, count: 8, interval: 0.45f, path: snake);
         }
 
         /// <summary>
@@ -94,8 +94,8 @@ namespace TouhouFuujinroku.Levels.Level01
         {
             var diagonal = PathPattern.Line(new Vector2(OffLeft, OffTop), new Vector2(OffRight, OffBottom));
 
-            Spawn(time: 23f, count: 5, interval: 0.45f, path: diagonal);
-            Spawn(time: 23f, count: 5, interval: 0.45f, path: diagonal.Mirrored());
+            SpawnInterleaved(time: 23f, count: 5, interval: 0.45f, path: diagonal);
+            SpawnInterleaved(time: 23f, count: 5, interval: 0.45f, path: diagonal.Mirrored());
         }
 
         /// <summary>
@@ -111,7 +111,7 @@ namespace TouhouFuujinroku.Levels.Level01
                 new Vector2(0.1f, 0.8f),
                 new Vector2(0.5f, OffBottom));
 
-            Spawn(time: 31f, count: 12, interval: 0.4f, path: zigzag);
+            SpawnInterleaved(time: 31f, count: 12, interval: 0.4f, path: zigzag);
         }
 
         /// <summary>
@@ -120,7 +120,7 @@ namespace TouhouFuujinroku.Levels.Level01
         /// </summary>
         private void Wave06()
         {
-            Spawn(time: 40f, count: 14, interval: 0.3f, path: CenterOrbit(turns: 1.5f));
+            SpawnInterleaved(time: 40f, count: 14, interval: 0.3f, path: CenterOrbit(turns: 1.5f));
         }
 
         /// <summary>
@@ -131,8 +131,8 @@ namespace TouhouFuujinroku.Levels.Level01
         {
             var topSweep = PathPattern.Line(new Vector2(OffLeft, 0.12f), new Vector2(OffRight, 0.12f));
 
-            Spawn(time: 49f, count: 8, interval: 0.35f, path: CenterOrbit(turns: 1.5f).Mirrored());
-            Spawn(time: 52f, count: 8, interval: 0.4f, path: topSweep);
+            SpawnInterleaved(time: 49f, count: 8, interval: 0.35f, path: CenterOrbit(turns: 1.5f).Mirrored());
+            SpawnInterleaved(time: 52f, count: 8, interval: 0.4f, path: topSweep);
         }
 
         /// <summary>
@@ -142,8 +142,8 @@ namespace TouhouFuujinroku.Levels.Level01
         {
             var weave = PathPattern.Sine(new Vector2(OffLeft, 0.25f), new Vector2(OffRight, 0.25f), amplitude: 0.08f, cycles: 3f);
 
-            Spawn(time: 59f, count: 9, interval: 0.3f, path: weave);
-            Spawn(time: 59f, count: 9, interval: 0.3f, path: weave.Mirrored());
+            SpawnInterleaved(time: 59f, count: 9, interval: 0.3f, path: weave);
+            SpawnInterleaved(time: 59f, count: 9, interval: 0.3f, path: weave.Mirrored());
         }
 
         /// <summary>
@@ -158,8 +158,8 @@ namespace TouhouFuujinroku.Levels.Level01
                 turns: 1f,
                 to: new Vector2(0.3f, OffTop));
 
-            Spawn(time: 69f, count: 10, interval: 0.3f, path: ring);
-            Spawn(time: 69f, count: 10, interval: 0.3f, path: ring.Mirrored());
+            SpawnInterleaved(time: 69f, count: 10, interval: 0.3f, path: ring);
+            SpawnInterleaved(time: 69f, count: 10, interval: 0.3f, path: ring.Mirrored());
         }
 
         /// <summary>
@@ -170,8 +170,8 @@ namespace TouhouFuujinroku.Levels.Level01
         {
             var orbit = CenterOrbit(turns: 2.5f);
 
-            Spawn(time: 80f, count: 12, interval: 0.3f, path: orbit);
-            Spawn(time: 80f, count: 12, interval: 0.3f, path: orbit.Mirrored());
+            SpawnInterleaved(time: 80f, count: 12, interval: 0.3f, path: orbit);
+            SpawnInterleaved(time: 80f, count: 12, interval: 0.3f, path: orbit.Mirrored());
         }
 
         /// <summary>
@@ -186,5 +186,17 @@ namespace TouhouFuujinroku.Levels.Level01
             radius: 0.2f,
             turns: turns,
             to: new Vector2(OffRight, 0.4f));
+
+        /// <summary>
+        /// Schedules the same formation with small and red fairies alternating one spawn at a time.
+        /// </summary>
+        private void SpawnInterleaved(float time, int count, float interval, PathPattern path)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                string enemyId = i % 2 == 0 ? EnemyIds.SmallFairy : EnemyIds.RedFairy;
+                Spawn(time: time + i * interval, count: 1, interval: 0f, path: path, enemyId: enemyId);
+            }
+        }
     }
 }
