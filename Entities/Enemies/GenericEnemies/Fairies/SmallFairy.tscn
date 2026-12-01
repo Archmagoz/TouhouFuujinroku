@@ -120,7 +120,7 @@ z_index = 1
 collision_layer = 16
 collision_mask = 5
 script = ExtResource("1_rxwda")
-_pointValue = 616
+_pointValue = 341
 _weapon = NodePath("Shotgun")
 _sprite = NodePath("AnimatedSprite")
 _health = NodePath("HealthComponent")
@@ -143,7 +143,9 @@ _shotCount = 3
 DefaultSpeed = 100.0
 
 [node name="HealthComponent" parent="." unique_id=1821635083 instance=ExtResource("7_gveti")]
-MaxHealth = 10
+MaxHealth = 8
 
 [node name="DamageFlashComponent" parent="." unique_id=1713472781 node_paths=PackedStringArray("_target") instance=ExtResource("7_rbmy3")]
 _target = NodePath("../AnimatedSprite")
+
+[connection signal="Death" from="HealthComponent" to="." method="OnDeath"]
