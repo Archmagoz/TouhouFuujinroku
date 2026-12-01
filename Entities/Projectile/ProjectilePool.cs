@@ -97,8 +97,9 @@ namespace TouhouFuujinroku.Entities.Projectile
 
 			_rented.Add(projectile);
 
-			SetProjectileActive(projectile, true);
 			projectile.Initialize(position, angle);
+			SetProjectileActive(projectile, true);
+
 			return projectile;
 		}
 
