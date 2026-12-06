@@ -1,16 +1,23 @@
 using Godot;
 
+using System;
+
+using TouhouFuujinroku.Components;
 using TouhouFuujinroku.Interfaces;
 
 namespace TouhouFuujinroku.Entities.Enemies.Bosses.Cirno
 {
 	/// <summary>Cirno boss controller that alternates between her two spell patterns.</summary>
 	[GlobalClass]
-	public partial class Cirno : Area2D
+	public partial class Cirno : Area2D, IDamageable, IScoreable
 	{
+		[Export] private long _pointValue;
+
 		[ExportGroup("Components")]
 		[Export] private CirnoShotgun _shotgun;
 		[Export] private CirnoRandomFlood _randomFlood;
+		[Export] private HealthComponent _health;
+		[Export] private DamageFlashComponent _damageFlash;
 
 		[ExportGroup("Attack Cycle")]
 		[Export] private float _shotgunDuration = 8f;
@@ -20,7 +27,9 @@ namespace TouhouFuujinroku.Entities.Enemies.Bosses.Cirno
 		[Export] private float _horizontalRange = 150f;
 		[Export] private float _movementSpeed = 1.2f;
 
-		private IProjectilePool _projectilePool;
+		public event Action<long> Died;
+
+		public long PointValue => _pointValue;
 		private float _attackTime;
 		private float _movementTime;
 		private Vector2 _startingPosition;
@@ -28,7 +37,6 @@ namespace TouhouFuujinroku.Entities.Enemies.Bosses.Cirno
 
 		public void SetProjectilePool(IProjectilePool projectilePool)
 		{
-			_projectilePool = projectilePool;
 			_shotgun.SetProjectilePool(projectilePool);
 			_randomFlood.SetProjectilePool(projectilePool);
 		}
@@ -59,10 +67,31 @@ namespace TouhouFuujinroku.Entities.Enemies.Bosses.Cirno
 				_attackTime = 0f;
 			}
 
-			if (_projectilePool == null) return;
 			if (_flooding) _randomFlood.TryFire();
 			else _shotgun.TryFire();
 		}
 
+		/// <summary>Reveals the boss and enables combat after the waves clear.</summary>
+		public void StartEncounter()
+		{
+			ProcessMode = ProcessModeEnum.Inherit;
+			Show();
+		}
+
+		public void ApplyDamage(int amount)
+		{
+			if (ProcessMode == ProcessModeEnum.Disabled || _health.IsDead) return;
+
+			_health.ApplyDamage(amount);
+			if (!_health.IsDead)
+				_damageFlash.Flash();
+		}
+
+		private void OnDeath()
+		{
+			SetPhysicsProcess(false);
+			QueueFree();
+			Died?.Invoke(PointValue);
+		}
 	}
 }

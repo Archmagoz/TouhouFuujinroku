@@ -7,12 +7,13 @@
 [ext_resource type="PackedScene" uid="uid://dr1xqi874edgh" path="res://Entities/Enemies/GenericEnemies/Fairies/SmallFairy.tscn" id="3_1aqau"]
 [ext_resource type="PackedScene" uid="uid://bltjhi4vk5tf3" path="res://Entities/Enemies/GenericEnemies/Projectile/GreenDot.tscn" id="3_1qgca"]
 [ext_resource type="PackedScene" uid="uid://ce7l62b4iwtvb" path="res://Entities/Enemies/GenericEnemies/Fairies/RedFairy.tscn" id="3_redfairy"]
-[ext_resource type="AudioStream" uid="uid://r55uke54y2vk" path="res://Levels/DebugLevel/Assets/DebugLevelSoundtrack.ogg" id="4_ysb1f"]
+[ext_resource type="AudioStream" uid="uid://dcbtytkoeudq4" path="res://Levels/Level01/Assets/Level01Soundtrack.ogg" id="4_ysb1f"]
 [ext_resource type="PackedScene" uid="uid://b5rqan2nxnd3j" path="res://Levels/Level01/Assets/Background.tscn" id="5_8fwil"]
 [ext_resource type="PackedScene" uid="uid://ldiv54j5b0m3" path="res://Entities/PlayableCharacters/Reimu/Reimu.tscn" id="6_1qgca"]
 [ext_resource type="PackedScene" uid="uid://cljfb1nrmidxw" path="res://UI/Hud/Hud.tscn" id="7_6dskc"]
 [ext_resource type="PackedScene" uid="uid://bc6ya2toky3oe" path="res://Levels/Tools/PlayFieldClearer.tscn" id="11_8fwil"]
 [ext_resource type="PackedScene" uid="uid://chlonc6jy2if0" path="res://UI/Menu/PauseMenu/PauseMenu.tscn" id="12_1qgca"]
+[ext_resource type="PackedScene" uid="uid://br0xs61i5sfab" path="res://Entities/Enemies/Bosses/Cirno/Cirno.tscn" id="13_cirno"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3beo8"]
 size = Vector2(26, 422)
@@ -23,22 +24,23 @@ size = Vector2(20, 422)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4tne8"]
 size = Vector2(314, 20)
 
-[node name="Level01" type="Node2D" unique_id=641409104 node_paths=PackedStringArray("_waveDirector", "_player", "_hud", "_projectilePool")]
+[node name="Level01" type="Node2D" unique_id=641409104 node_paths=PackedStringArray("_waveDirector", "_player", "_hud", "_projectilePool", "_boss")]
 script = ExtResource("1_i4sge")
 _waveDirector = NodePath("WaveDirector")
 _player = NodePath("Reimu")
 _hud = NodePath("Hud")
 _projectilePool = NodePath("ProjectilePool")
+_boss = NodePath("Cirno")
 _reimuBulletPrefab = ExtResource("2_8fwil")
 _greenDotBulletPrefab = ExtResource("3_1qgca")
+_clearDelay = 2.0
 
 [node name="ProjectilePool" parent="." unique_id=93427511 instance=ExtResource("1_ml27q")]
 
 [node name="WaveDirector" parent="." unique_id=1417191657 instance=ExtResource("2_i4sge")]
 _enemyPrefabs = Dictionary[String, PackedScene]({
 "RedFairy": ExtResource("3_redfairy"),
-"SmallFairy": ExtResource("3_1aqau"),
-"generic": ExtResource("3_1aqau")
+"SmallFairy": ExtResource("3_1aqau")
 })
 
 [node name="PlayfieldClearer" parent="." unique_id=246317081 node_paths=PackedStringArray("_reimu", "_waveDirector", "_projectilePool") instance=ExtResource("11_8fwil")]
@@ -95,6 +97,13 @@ offset_bottom = -291.0
 [node name="Camera" type="Camera2D" parent="." unique_id=1545325962]
 z_index = 3
 zoom = Vector2(1.7, 1.7)
+
+[node name="Cirno" parent="." unique_id=1054262499 instance=ExtResource("13_cirno")]
+process_mode = 4
+visible = false
+position = Vector2(-98, -150)
+_horizontalRange = 100.0
+_movementSpeed = 0.8
 
 [connection signal="GameOver" from="Reimu" to="." method="OnGameOver"]
 [connection signal="LivesChanged" from="Reimu" to="." method="OnPlayerLivesChanged"]

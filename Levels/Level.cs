@@ -73,8 +73,7 @@ namespace TouhouFuujinroku.Levels
         [Export] private int _greenDotBulletPoolSize = 128;
 
         /// <summary>
-        /// Seconds to wait after the last enemy spawns before the level ends. The script ends when the last enemy
-        /// appears, not when it dies, so this gives the player time to clear the playfield.
+        /// Seconds before leaving after the boss dies, or after the final spawn in levels without a boss.
         /// </summary>
         [ExportGroup("Flow")]
         [Export] private float _clearDelay = 6f;
@@ -86,13 +85,20 @@ namespace TouhouFuujinroku.Levels
         {
             PrewarmProjectilePool();
             _player?.SetProjectilePool(_projectilePool);
-            _boss?.SetProjectilePool(_projectilePool);
+            if (_boss != null)
+            {
+                _boss.SetProjectilePool(_projectilePool);
+                _boss.Died += OnBossDefeated;
+                _waveDirector.AllEnemiesCleared += OnEnemiesCleared;
+            }
+            else
+            {
+                _waveDirector.ScriptFinished += LeaveAfterClearDelay;
+            }
+
             _waveDirector.SetProjectilePool(_projectilePool);
             _waveDirector.EnemyDefeated += OnEnemyDefeated;
-            _waveDirector.AllEnemiesCleared += OnEnemiesCleared;
             ReportInitialLives();
-
-            _waveDirector.ScriptFinished += OnScriptFinished;
             _waveDirector.Play(CreateWaveScript());
         }
 
@@ -103,9 +109,8 @@ namespace TouhouFuujinroku.Levels
         protected abstract WaveScript CreateWaveScript();
 
         /// <summary>
-        /// Ends the level, both when the wave script finishes and after the clear delay, and when the player loses
-        /// the last life. Returns to the main menu by default. Override it to show a level clear screen, load the
-        /// next level, or, in sandbox levels, to stay where you are.
+        /// Ends the level after the clear delay or when the player loses the last life. Returns to the main menu by default.
+        /// Override it to show a clear screen, load another level, or stay in a sandbox.
         /// </summary>
         protected virtual void LeaveLevel()
         {
@@ -135,17 +140,25 @@ namespace TouhouFuujinroku.Levels
         }
 
         /// <summary>
-        /// Gates the early exit in <see cref="OnEnemiesCleared"/>. The current flow leaves this flag false.
-        /// </summary>
-        private bool _waitingForEnemies;
-
-        /// <summary>
-        /// Leaves the level if an exit is pending when the playfield clears.
+        /// Starts the boss encounter once the last wave has left the playfield.
         /// </summary>
         private void OnEnemiesCleared()
         {
-            if (_waitingForEnemies)
-                LeaveLevel();
+            if (!IsInstanceValid(_boss) || !_boss.IsInsideTree() || _boss.IsQueuedForDeletion()) return;
+            if (_boss.ProcessMode != ProcessModeEnum.Disabled) return;
+
+            _projectilePool.ReturnAll();
+            _boss.StartEncounter();
+        }
+
+        /// <summary>
+        /// Awards the boss score, clears the remaining shots, and finishes the level.
+        /// </summary>
+        private void OnBossDefeated(long points)
+        {
+            OnEnemyDefeated(points);
+            Callable.From(_projectilePool.ReturnAll).CallDeferred();
+            LeaveAfterClearDelay();
         }
 
         /// <summary>
@@ -155,9 +168,10 @@ namespace TouhouFuujinroku.Levels
         private void OnEnemyDefeated(long points) => _hud?.ReportScore(points);
 
         /// <summary>
-        /// Starts the clear-delay timer after the final spawn and leaves the level if it is still in the scene tree when the timer expires.
+        /// Starts the clear delay after the final spawn or boss defeat. Leaves the level if it is still active
+        /// when the timer expires.
         /// </summary>
-        private async void OnScriptFinished()
+        private async void LeaveAfterClearDelay()
         {
             await ToSignal(GetTree().CreateTimer(_clearDelay, processAlways: false), SceneTreeTimer.SignalName.Timeout);
 
