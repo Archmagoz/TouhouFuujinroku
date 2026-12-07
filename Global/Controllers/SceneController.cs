@@ -138,7 +138,7 @@ namespace TouhouFuujinroku.Global.Controllers
 
 			// Fire-and-forget: the result is stored in _cache by the loading routine.
 			foreach (var id in _warmupScenes)
-				_ = GetSceneAsync(id);
+				_inFlight[id] = GetSceneAsync(id);
 		}
 
 		/// <summary>
@@ -156,7 +156,7 @@ namespace TouhouFuujinroku.Global.Controllers
 		/// Prefer <see cref="TransitionToAsync"/> when the caller needs to await completion.
 		/// </summary>
 		/// <param name="id">Scene to transition to.</param>
-		public void TransitionTo(Scene id) => _ = TransitionToAsync(id);
+		public async Task TransitionTo(Scene id) => await TransitionToAsync(id);
 
 		/// <summary>
 		/// Changes to the given scene with a fade transition.
@@ -238,7 +238,7 @@ namespace TouhouFuujinroku.Global.Controllers
 		/// Call this ahead of time (e.g. when hovering a "Play" button).
 		/// </summary>
 		/// <param name="id">Scene to load in advance.</param>
-		public void Preload(Scene id) => _ = GetSceneAsync(id);
+		public async Task Preload(Scene id) => await GetSceneAsync(id);
 
 		/// <summary>
 		/// Returns a cached scene, joins a load already in progress, or starts a new one.
