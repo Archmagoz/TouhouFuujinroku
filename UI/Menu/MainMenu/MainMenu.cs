@@ -26,23 +26,17 @@ namespace TouhouFuujinroku.UI.Menu.MainMenu
 			MenuAudioController.Instance.PlayMusic();
 		}
 
-		/// <summary>
-		/// Handles the start button: stops the menu music and transitions to the gameplay level.
-		/// </summary>
-		private static void OnGameStartPressed()
-		{
-			MenuAudioController.Instance.StopMusic();
-			SceneController.Instance.TransitionTo(Scene.Level01);
-		}
+		/// <summary>Transitions to the gameplay level.</summary>
+		private void OnGameStartPressed() => SceneController.Instance.TransitionTo(Scene.Level01);
 
 		/// <summary>
 		/// Handles the options button: transitions to the options menu. The menu music keeps playing.
 		/// </summary>
-		private static void OnOptionsPressed() => SceneController.Instance.TransitionTo(Scene.OptionsMenu);
+		private void OnOptionsPressed() => SceneController.Instance.TransitionTo(Scene.OptionsMenu);
 
 		/// <summary>
 		/// Handles the quit button: fades out and closes the game.
 		/// </summary>
-		private static void OnQuitPressed() => SceneController.Instance.QuitGame();
+		private void OnQuitPressed() => SceneController.Instance.QuitGame();
 	}
 }

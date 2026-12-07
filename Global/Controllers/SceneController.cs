@@ -43,6 +43,17 @@ namespace TouhouFuujinroku.Global.Controllers
 	public partial class SceneController : Node
 	{
 		/// <summary>
+		/// Raised on the main thread when a navigation request begins, with the target scene.
+		/// Useful for pausing gameplay, disabling input, and so on.
+		/// </summary>
+		public event Action<Scene> TransitionStarted;
+
+		/// <summary>
+		/// Raised on the main thread when navigation ends, successfully or not, with the target scene.
+		/// </summary>
+		public event Action<Scene> TransitionFinished;
+
+		/// <summary>
 		/// Singleton instance, assigned in <c>_Ready</c> and cleared in <c>_ExitTree</c>.
 		/// </summary>
 		public static SceneController Instance { get; private set; }
@@ -63,17 +74,6 @@ namespace TouhouFuujinroku.Global.Controllers
 		/// Canvas layer of the fade overlay. High enough to draw above any gameplay or UI CanvasLayer.
 		/// </summary>
 		private const int FadeLayerIndex = 128;
-
-		/// <summary>
-		/// Raised on the main thread when a transition begins, with the target scene.
-		/// Useful for pausing gameplay, disabling input, and so on.
-		/// </summary>
-		public event Action<Scene> TransitionStarted;
-
-		/// <summary>
-		/// Raised on the main thread when a transition ends, successfully or not, with the target scene.
-		/// </summary>
-		public event Action<Scene> TransitionFinished;
 
 		/// <summary>
 		/// Single source of truth for scene paths. Every scene is loaded the same way (threaded request),
@@ -116,9 +116,6 @@ namespace TouhouFuujinroku.Global.Controllers
 		/// <summary>True while a scene transition is in progress.</summary>
 		public bool IsTransitioning => _isTransitioning;
 
-		/// <summary>
-		/// Registers the singleton, builds the fade overlay, and starts preloading configured scenes.
-		/// </summary>
 		public override void _Ready()
 		{
 			// Enforce a single instance by evicting any duplicate that gets added to the tree.
@@ -135,15 +132,13 @@ namespace TouhouFuujinroku.Global.Controllers
 			ProcessMode = ProcessModeEnum.Always;
 
 			BuildFadeOverlay();
+			SetProcessInput(false);
 
 			// Fire-and-forget: the result is stored in _cache by the loading routine.
 			foreach (var id in _warmupScenes)
-				_ = GetSceneAsync(id);
+				Preload(id);
 		}
 
-		/// <summary>
-		/// Clears the shared instance reference when the active controller leaves the scene tree.
-		/// </summary>
 		public override void _ExitTree()
 		{
 			// Avoid leaving a dangling reference to a freed node.
@@ -151,94 +146,118 @@ namespace TouhouFuujinroku.Global.Controllers
 				Instance = null;
 		}
 
-		/// <summary>
-		/// Fire-and-forget entry point, convenient for signal handlers and button callbacks.
-		/// Prefer <see cref="TransitionToAsync"/> when the caller needs to await completion.
-		/// </summary>
-		/// <param name="id">Scene to transition to.</param>
-		public async Task TransitionTo(Scene id) => await TransitionToAsync(id);
+		/// <summary>Requests a scene change from a Godot callback.</summary>
+		public void TransitionTo(Scene id) => _ = TransitionToAsync(id);
 
 		/// <summary>
-		/// Changes to the given scene with a fade transition.
-		/// Requests made while another transition is running are rejected rather than queued,
-		/// which avoids double-clicks stacking transitions.
-		/// If the scene fails to load, the current scene is kept and the screen simply fades back in.
+		/// Changes scenes and waits for the fade-in. Returns false if the request is busy or fails.
 		/// </summary>
-		/// <param name="id">Scene to transition to.</param>
-		/// <returns>A task that completes when the fade-in has finished.</returns>
-		public async Task TransitionToAsync(Scene id)
+		public Task<bool> TransitionToAsync(Scene id) => ChangeSceneAsync(id);
+
+		/// <summary>Requests a restart of the current scene from a Godot callback.</summary>
+		public void RestartScene() => _ = RestartSceneAsync();
+
+		/// <summary>Restarts the current scene with the same fade and busy guard as navigation.</summary>
+		public Task<bool> RestartSceneAsync() => ChangeSceneAsync(null);
+
+		private async Task<bool> ChangeSceneAsync(Scene? destination)
 		{
 			if (_isTransitioning)
-			{
-				GD.PushWarning($"[SceneController] Ignoring transition to '{id}': another transition is in progress.");
-				return;
-			}
+				return false;
 
 			_isTransitioning = true;
-			TransitionStarted?.Invoke(id);
+			string target = destination?.ToString() ?? "current scene";
+			SceneTree tree = GetTree();
 
 			try
 			{
 				ShowOverlay();
+				if (destination is Scene id)
+					TransitionStarted?.Invoke(id);
 
-				// Start loading BEFORE fading so both run concurrently.
-				// Task<T> is only awaited after the fade, so no frame is blocked.
-				Task<PackedScene> loadTask = GetSceneAsync(id);
+				// Start loading before the fade so both can make progress together.
+				Task<PackedScene> loadTask = destination.HasValue ? GetSceneAsync(destination.Value) : null;
+
+				if (FadeOutDuration <= 0f)
+				{
+					// Leave the originating callback before changing the tree, even without a tween.
+					await ToSignal(tree, SceneTree.SignalName.ProcessFrame);
+				}
 
 				await FadeAsync(1f, FadeOutDuration);
+				PackedScene packed = loadTask is null ? null : await loadTask;
+				bool changed = false;
 
-				PackedScene packed = await loadTask;
-
-				// On failure, keep the current scene alive and just fade back in.
-				if (packed != null)
+				if (loadTask is null || packed is not null)
 				{
-					SwapScene(packed);
-
-					// Let the new scene render at least one frame under the overlay so
-					// its first (potentially heavy) frame is never visible to the player.
-					await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+					Error error = packed is null ? tree.ReloadCurrentScene() : tree.ChangeSceneToPacked(packed);
+					if (error == Error.Ok)
+					{
+						await ToSignal(tree, SceneTree.SignalName.SceneChanged);
+						changed = true;
+					}
+					else
+					{
+						GD.PushError($"[SceneController] Could not change to '{target}': {error}.");
+					}
 				}
 
 				await FadeAsync(0f, FadeInDuration);
+				return changed;
 			}
 			catch (Exception e)
 			{
-				// This method is usually fire-and-forget; an unobserved exception would vanish silently.
-				GD.PushError($"[SceneController] Transition to '{id}' failed: {e}");
+				GD.PushError($"[SceneController] Transition to '{target}' failed: {e}");
+				return false;
 			}
 			finally
 			{
-				// Always restore a clean state, even if something above threw.
-				HideOverlay();
-				_isTransitioning = false;
-				TransitionFinished?.Invoke(id);
+				EndTransition();
+				if (destination is Scene id)
+				{
+					try
+					{
+						TransitionFinished?.Invoke(id);
+					}
+					catch (Exception e)
+					{
+						GD.PushError($"[SceneController] TransitionFinished handler failed: {e}");
+					}
+				}
 			}
 		}
 
-		/// <summary>
-		/// Quits the game from any scene, including the main menu, after fading the screen out.
-		/// Ignored while a transition is running.
-		/// </summary>
-		public async void QuitGame()
+		/// <summary>Requests application shutdown after fading out.</summary>
+		public void QuitGame() => _ = QuitGameAsync();
+
+		/// <summary>Fades out and requests application shutdown. Returns false if busy or on failure.</summary>
+		public async Task<bool> QuitGameAsync()
 		{
 			if (_isTransitioning)
-				return;
+				return false;
 
 			_isTransitioning = true;
-			ShowOverlay();
 
-			// Hook for future work: save game, flush settings, play a farewell sound, etc.
-			await FadeAsync(1f, FadeOutDuration);
-
-			GetTree().Quit();
+			try
+			{
+				ShowOverlay();
+				await FadeAsync(1f, FadeOutDuration);
+				GetTree().Quit();
+				return true;
+			}
+			catch (Exception e)
+			{
+				GD.PushError($"[SceneController] Could not quit: {e}");
+				EndTransition();
+				return false;
+			}
 		}
 
-		/// <summary>
-		/// Requests a scene in the background without transitioning to it.
-		/// Call this ahead of time (e.g. when hovering a "Play" button).
-		/// </summary>
-		/// <param name="id">Scene to load in advance.</param>
-		public async Task Preload(Scene id) => await GetSceneAsync(id);
+		/// <summary>Requests a background load without transitioning.</summary>
+		public void Preload(Scene id) => _ = GetSceneAsync(id);
+
+		/// <summary>Waits for a background load and reports whether the scene is available.</summary>
+		public async Task<bool> PreloadAsync(Scene id) => await GetSceneAsync(id) is not null;
 
 		/// <summary>
 		/// Returns a cached scene, joins a load already in progress, or starts a new one.
@@ -289,12 +308,9 @@ namespace TouhouFuujinroku.Global.Controllers
 					return null;
 				}
 
-				// Reused across polls to avoid allocating a new Array every frame.
-				var progress = new Godot.Collections.Array();
-
 				while (true)
 				{
-					var status = ResourceLoader.LoadThreadedGetStatus(path, progress);
+					var status = ResourceLoader.LoadThreadedGetStatus(path);
 
 					switch (status)
 					{
@@ -313,43 +329,27 @@ namespace TouhouFuujinroku.Global.Controllers
 							_cache[id] = packed;
 							return packed;
 
-						default: // Failed or InvalidResource
+						case ResourceLoader.ThreadLoadStatus.Failed:
+							// Retrieve the terminal result so Godot releases this threaded request.
+							ResourceLoader.LoadThreadedGet(path);
+							goto default;
+
+						default:
 							GD.PushError($"[SceneController] Threaded load of '{path}' ended with status '{status}'. " +
 										 "Verify the file exists and is exported.");
 							return null;
 					}
 				}
 			}
+			catch (Exception e)
+			{
+				GD.PushError($"[SceneController] Loading '{id}' failed: {e}");
+				return null;
+			}
 			finally
 			{
 				_inFlight.Remove(id);
 			}
-		}
-
-		/// <summary>
-		/// Replaces the current scene with a new instance of the given one.
-		/// The current scene is removed from the tree BEFORE the incoming one is added.
-		/// <c>QueueFree</c> alone only defers destruction to the end of the frame, so both scenes would coexist
-		/// for a frame. Removing first makes "one scene alive" actually true (the old node is still freed
-		/// safely at end of frame).
-		/// </summary>
-		/// <param name="packed">Scene to instantiate and make current.</param>
-		private void SwapScene(PackedScene packed)
-		{
-			SceneTree tree = GetTree();
-			Node current = tree.CurrentScene;
-
-			if (IsInstanceValid(current))
-			{
-				tree.Root.RemoveChild(current);
-				current.QueueFree();
-			}
-
-			// Instantiate() runs on the main thread: scene nodes are not thread-safe to build and
-			// attach. If a specific scene becomes heavy here, split its setup into stages.
-			Node incoming = packed.Instantiate();
-			tree.Root.AddChild(incoming);
-			tree.CurrentScene = incoming;
 		}
 
 		/// <summary>
@@ -386,6 +386,8 @@ namespace TouhouFuujinroku.Global.Controllers
 		{
 			_fadeRect.Color = new Color(FadeColor, _fadeRect.Color.A);
 
+			SetProcessInput(true);
+
 			// Stop swallows clicks so the player cannot interact with the old scene mid-fade.
 			_fadeRect.MouseFilter = Control.MouseFilterEnum.Stop;
 			_fadeRect.Visible = true;
@@ -394,12 +396,16 @@ namespace TouhouFuujinroku.Global.Controllers
 		/// <summary>
 		/// Resets the overlay to its idle state: transparent, hidden, and not intercepting input.
 		/// </summary>
-		private void HideOverlay()
+		private void EndTransition()
 		{
 			_fadeRect.Color = new Color(FadeColor, 0f);
 			_fadeRect.MouseFilter = Control.MouseFilterEnum.Ignore;
 			_fadeRect.Visible = false;
+			_isTransitioning = false;
+			SetProcessInput(false);
 		}
+
+		public override void _Input(InputEvent @event) => GetViewport().SetInputAsHandled();
 
 		/// <summary>
 		/// Animates the overlay alpha to the target value. Keeps running while the tree is paused.

@@ -8,6 +8,7 @@ namespace TouhouFuujinroku.Entities.Enemies.GenericEnemies.Weapons
 	{
 		[Export] private float _activeDuration = 2f;
 		[Export] private float _restDuration = 1f;
+
 		private float _activeTime;
 		private float _restTime;
 

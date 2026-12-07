@@ -55,9 +55,6 @@ namespace TouhouFuujinroku.Components
         /// </summary>
         private int _respawnToken;
 
-        /// <summary>
-        /// Initializes health and lives and clamps the respawn delay to a non-negative value.
-        /// </summary>
         public override void _Ready()
         {
             base._Ready();

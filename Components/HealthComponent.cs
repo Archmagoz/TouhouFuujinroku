@@ -44,9 +44,6 @@ namespace TouhouFuujinroku.Components
 		/// <summary> True once health has reached zero. </summary>
 		public bool IsDead => CurrentHealth <= 0;
 
-		/// <summary>
-		/// Clamps maximum health to at least one and initializes full health without emitting a signal.
-		/// </summary>
 		public override void _Ready()
 		{
 			// Clamp the configured value to a valid range so the component never spawns dead by misconfiguration.
@@ -56,25 +53,6 @@ namespace TouhouFuujinroku.Components
 			CurrentHealth = MaxHealth;
 		}
 
-		/// <summary>
-		/// Restores the entity to full health, undoing any runtime modification. Also revives a dead entity,
-		/// so <see cref="Death"/> may be emitted again on a later lethal hit.
-		/// </summary>
-		public void Reset() =>
-			UpdateHealth(MaxHealth);
-
-		/// <summary>
-		/// Overrides the current health value directly. Works on dead entities too, acting as a revive when above zero.
-		/// </summary>
-		/// <param name="value">New health value. Clamped to 0 and <see cref="MaxHealth"/>.</param>
-		public void SetHealth(int value) =>
-			UpdateHealth(value);
-
-		/// <summary>
-		/// Reduces health by the given amount. Negative values are ignored.
-		/// Ignored if the entity is already dead.
-		/// </summary>
-		/// <param name="damage">Amount of damage to apply.</param>
 		public void ApplyDamage(int damage)
 		{
 			if (IsDead) return;
@@ -82,11 +60,6 @@ namespace TouhouFuujinroku.Components
 			UpdateHealth(CurrentHealth - Mathf.Max(0, damage));
 		}
 
-		/// <summary>
-		/// Increases health by the given amount, capped at <see cref="MaxHealth"/>. Negative values are ignored.
-		/// Ignored if the entity is already dead; use <see cref="Reset"/> or <see cref="SetHealth"/> to revive.
-		/// </summary>
-		/// <param name="amount">Amount of health to restore.</param>
 		public void Heal(int amount)
 		{
 			if (IsDead) return;
@@ -94,10 +67,13 @@ namespace TouhouFuujinroku.Components
 			UpdateHealth(CurrentHealth + Mathf.Max(0, amount));
 		}
 
-		/// <summary>
-		/// Forces the dead state regardless of remaining health. Ignored if already dead,
-		/// which guarantees <see cref="Death"/> is emitted only once.
-		/// </summary>
+		public void SetHealth(int value) =>
+			UpdateHealth(value);
+
+		public void Reset() =>
+			UpdateHealth(MaxHealth);
+
+
 		public void Kill()
 		{
 			if (IsDead) return;
@@ -105,11 +81,6 @@ namespace TouhouFuujinroku.Components
 			UpdateHealth(0);
 		}
 
-		/// <summary>
-		/// Single write point for the health state. Clamps the value, emits <see cref="HealthChanged"/>
-		/// only when it actually changed, and triggers <see cref="OnDeath"/> on the alive-to-dead transition.
-		/// </summary>
-		/// <param name="value">Requested health value, clamped to 0 and <see cref="MaxHealth"/>.</param>
 		private void UpdateHealth(int value)
 		{
 			var oldHealth = CurrentHealth;
@@ -126,11 +97,6 @@ namespace TouhouFuujinroku.Components
 				OnDeath();
 		}
 
-		/// <summary>
-		/// Death hook, invoked exactly once on the alive-to-dead transition.
-		/// Derived components must call <c>base.OnDeath()</c> first so <see cref="Death"/>
-		/// is always emitted before any derived logic runs.
-		/// </summary>
 		protected virtual void OnDeath() =>
 			EmitSignal(SignalName.Death);
 	}

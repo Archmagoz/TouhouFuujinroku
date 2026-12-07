@@ -59,6 +59,8 @@ namespace TouhouFuujinroku.UI.Menu.PauseMenu
         /// </summary>
         public override void _ExitTree()
         {
+            base._ExitTree();
+
             // Safety net: leaving the level while paused (e.g. via a quit button) must not leave the next
             // scene frozen, since SceneTree.Paused survives scene changes.
             if (IsOpen)
@@ -104,21 +106,13 @@ namespace TouhouFuujinroku.UI.Menu.PauseMenu
         /// quit button's <c>Pressed</c> signal. It is an instance method on purpose: 
         /// editor-connected handlers must not be static. 
         /// </summary>
-        private void OnQuitPressed()
-        {
-            GetTree().Paused = false;
-            SceneController.Instance.TransitionTo(Scene.MainMenu);
-        }
+        private void OnQuitPressed() => SceneController.Instance.TransitionTo(Scene.MainMenu);
 
         /// <summary>
         /// Restarts the current level. Connected in the editor to the retry button's <c>Pressed</c> signal.
         /// It is an instance method on purpose: editor-connected handlers must not be static.
         /// </summary>
-        private void OnRetryPressed()
-        {
-            GetTree().Paused = false;
-            GetTree().ReloadCurrentScene();
-        }
+        private void OnRetryPressed() => SceneController.Instance.RestartScene();
 
         /// <summary>
         /// Opens the menu if it is closed, closes it otherwise.

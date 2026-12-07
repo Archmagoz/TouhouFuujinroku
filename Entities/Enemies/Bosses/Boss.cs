@@ -10,16 +10,17 @@ namespace TouhouFuujinroku.Entities.Enemies.Bosses
     /// <summary>Runs the encounter lifecycle and delegates movement and attacks to each boss.</summary>
     public abstract partial class Boss : Area2D, IDamageable, IScoreable
     {
+        public event Action<long> Died;
+
         [Export] private long _pointValue;
 
         [ExportGroup("Components")]
         [Export] private HealthComponent _health;
         [Export] private DamageFlashComponent _damageFlash;
 
-        public event Action<long> Died;
+        protected Vector2 StartingPosition { get; private set; }
 
         public long PointValue => _pointValue;
-        protected Vector2 StartingPosition { get; private set; }
 
         public override void _Ready()
         {

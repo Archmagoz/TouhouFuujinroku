@@ -72,9 +72,6 @@ namespace TouhouFuujinroku.Components
         /// </summary>
         private Tween _tween;
 
-        /// <summary>
-        /// Assigns a dedicated flash material to the configured target, if present.
-        /// </summary>
         public override void _Ready()
         {
             if (_target == null) return;

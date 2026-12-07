@@ -15,6 +15,6 @@ namespace TouhouFuujinroku.UI.Menu.OptionsMenu
         /// Handles the exit button: transitions back to the main menu.
         /// Despite its name, it does not quit the game.
         /// </summary>
-        private static void OnQuitPressed() => SceneController.Instance.TransitionTo(Scene.MainMenu);
+        private void OnQuitPressed() => SceneController.Instance.TransitionTo(Scene.MainMenu);
     }
 }

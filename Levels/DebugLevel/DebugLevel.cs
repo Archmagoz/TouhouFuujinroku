@@ -1,4 +1,3 @@
-using TouhouFuujinroku.Global.Controllers;
 using TouhouFuujinroku.Entities.Enemies.Spawning;
 using TouhouFuujinroku.Entities.Enemies.Spawning.Waves;
 
@@ -10,15 +9,6 @@ namespace TouhouFuujinroku.Levels.DebugLevel
 	/// </summary>
 	public partial class DebugLevel : Level
 	{
-
-		/// <summary>
-		/// Initializes the level and stops the menu music.
-		/// </summary>
-		public override void _Ready()
-		{
-			base._Ready();
-			MenuAudioController.Instance.StopMusic();
-		}
 
 		/// <inheritdoc/>
 		protected override WaveScript CreateWaveScript() => new EmptyWaveScript();

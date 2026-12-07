@@ -32,7 +32,7 @@ namespace TouhouFuujinroku.Entities.Enemies.GenericEnemies.Weapons
         [Export] private float _fireRate;
 
         /// <summary>
-        /// Sound played on every shot. Required: <see cref="TryFire"/> assumes it is assigned.
+        /// Optional audio player used by the default shot playback.
         /// </summary>
         [ExportGroup("Components")]
         [Export] private AudioStreamPlayer2D _shotSound;

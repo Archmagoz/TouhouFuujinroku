@@ -8,6 +8,7 @@ namespace TouhouFuujinroku.Entities.Enemies.GenericEnemies.Weapons
 	{
 		[Export] private int _roundsPerBurst = 5;
 		[Export] private float _burstRest = 1.25f;
+
 		private int _roundsFired;
 		private float _restTime;
 

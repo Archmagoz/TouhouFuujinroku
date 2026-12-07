@@ -40,26 +40,22 @@ namespace TouhouFuujinroku.Components
 		[Export] public float MaxSpeed { get; private set; } = 100f;
 
 		/// <summary>
-		/// Gets the effective speed after applying <see cref="SpeedMultiplier"/> and clamping
-		/// the result to the inclusive range from zero to <see cref="MaxSpeed"/>.
-		/// </summary>
-		public float CurrentSpeed { get; private set; }
-
-		/// <summary>
 		/// Gets the non-negative factor applied to the base speed before the effective speed is clamped.
 		/// </summary>
 		/// <value>The active multiplier. The initial value is 1.</value>
 		public float SpeedMultiplier { get; private set; } = 1f;
 
 		/// <summary>
+		/// Gets the effective speed after applying <see cref="SpeedMultiplier"/> and clamping
+		/// the result to the inclusive range from zero to <see cref="MaxSpeed"/>.
+		/// </summary>
+		public float CurrentSpeed { get; private set; }
+
+		/// <summary>
 		/// Stores the speed before the multiplier is applied.
 		/// </summary>
 		private float _baseSpeed;
 
-		/// <summary>
-		/// Normalizes the exported speed settings and initializes the base and effective speeds
-		/// to <see cref="DefaultSpeed"/> without emitting the speed change signal.
-		/// </summary>
 		public override void _Ready()
 		{
 			MaxSpeed = Mathf.Max(0f, MaxSpeed);
@@ -69,56 +65,30 @@ namespace TouhouFuujinroku.Components
 			CurrentSpeed = _baseSpeed;
 		}
 
-		/// <summary>
-		/// Restores the base speed to <see cref="DefaultSpeed"/> and the multiplier to 1.
-		/// </summary>
-		public void Reset()
-		{
-			_baseSpeed = DefaultSpeed;
-			SetMultiplier(1f);
-		}
+		public void AddSpeed(float amount) =>
+			SetSpeed(_baseSpeed + Mathf.Max(0f, amount));
 
-		/// <summary>
-		/// Replaces the active multiplier and recalculates the effective speed using the existing base speed.
-		/// </summary>
-		/// <param name="multiplier">The new factor. Negative values are treated as zero.</param>
-		public void SetMultiplier(float multiplier)
-		{
-			SpeedMultiplier = Mathf.Max(0f, multiplier);
-			UpdateSpeed(_baseSpeed * SpeedMultiplier);
-		}
+		public void ReduceSpeed(float amount) =>
+			SetSpeed(_baseSpeed - Mathf.Max(0f, amount));
 
-		/// <summary>
-		/// Sets the base speed and recalculates the effective speed using the active multiplier.
-		/// </summary>
-		/// <param name="value">
-		/// The requested base speed, clamped to the inclusive range from zero to <see cref="MaxSpeed"/>.
-		/// </param>
 		public void SetSpeed(float value)
 		{
 			_baseSpeed = Mathf.Clamp(value, 0f, MaxSpeed);
 			UpdateSpeed(_baseSpeed * SpeedMultiplier);
 		}
 
-		/// <summary>
-		/// Increases the base speed and recalculates the effective speed.
-		/// </summary>
-		/// <param name="amount">The amount to add to the base speed. Negative values are treated as zero.</param>
-		public void AddSpeed(float amount) =>
-			SetSpeed(_baseSpeed + Mathf.Max(0f, amount));
+		public void SetMultiplier(float multiplier)
+		{
+			SpeedMultiplier = Mathf.Max(0f, multiplier);
+			UpdateSpeed(_baseSpeed * SpeedMultiplier);
+		}
 
-		/// <summary>
-		/// Decreases the base speed and recalculates the effective speed.
-		/// </summary>
-		/// <param name="amount">The amount to subtract from the base speed. Negative values are treated as zero.</param>
-		public void ReduceSpeed(float amount) =>
-			SetSpeed(_baseSpeed - Mathf.Max(0f, amount));
+		public void Reset()
+		{
+			_baseSpeed = DefaultSpeed;
+			SetMultiplier(1f);
+		}
 
-		/// <summary>
-		/// Stores the clamped effective speed and emits the speed change signal when the previous
-		/// and new values differ beyond Godot's approximate equality tolerance.
-		/// </summary>
-		/// <param name="value">The requested effective speed before clamping.</param>
 		private void UpdateSpeed(float value)
 		{
 			var oldSpeed = CurrentSpeed;

@@ -8,6 +8,7 @@ namespace TouhouFuujinroku.Entities.Enemies.GenericEnemies.Weapons
 	{
 		[Export] private int _projectilesPerSalvo = 6;
 		[Export] private float _angleStep = 0.22f;
+
 		private float _rotation;
 
 		public override void _Ready()

@@ -8,7 +8,6 @@ namespace TouhouFuujinroku.Entities.Enemies.Spawning.Waves
     /// </summary>
     public sealed class PincerWaveScript : WaveScript
     {
-
         /// <summary>
         /// Schedules opposing diagonal formations followed by a descending zigzag formation.
         /// </summary>

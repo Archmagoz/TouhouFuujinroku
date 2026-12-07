@@ -10,7 +10,6 @@ namespace TouhouFuujinroku.Entities.PlayableCharacters.Reimu
 	/// </summary>
 	public partial class Reimu : PlayableCharacter
 	{
-
 		/// <summary>
 		/// Passes the projectile pool to Reimu's weapon.
 		/// </summary>

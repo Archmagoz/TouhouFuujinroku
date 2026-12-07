@@ -10,13 +10,16 @@ namespace TouhouFuujinroku.Entities.Enemies.Bosses.Cirno
 	{
 		[Export] private int _projectilesPerFlood = 30;
 		[Export] private float _randomSpread = 0.35f;
+
 		private readonly RandomNumberGenerator _random = new();
 
 		public override void _Ready()
 		{
 			base._Ready();
-			ResetShotQuota(int.MaxValue);
+
 			_random.Randomize();
+
+			ResetShotQuota(int.MaxValue);
 		}
 
 		protected override void Fire(PackedScene prefab)

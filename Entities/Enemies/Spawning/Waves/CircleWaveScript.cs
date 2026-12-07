@@ -8,7 +8,6 @@ namespace TouhouFuujinroku.Entities.Enemies.Spawning.Waves
     /// </summary>
     public sealed class CircleWaveScript : WaveScript
     {
-
         /// <summary>
         /// Schedules enemy formations that follow circular paths.
         /// </summary>

@@ -3,9 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://bpo2qsweic4wa" path="res://Entities/Enemies/Bosses/Cirno/Assets/Spritesheet.png" id="1_pn5w4"]
 [ext_resource type="PackedScene" uid="uid://qnkfyeixmb6m" path="res://Components/HealthComponent.tscn" id="2_health"]
 [ext_resource type="Script" uid="uid://dr3xcceksbdlk" path="res://Entities/Enemies/Bosses/Cirno/Cirno.cs" id="3_cirno"]
-[ext_resource type="Script" uid="uid://m2y5ngbnoikr" path="res://Entities/Enemies/Bosses/Cirno/CirnoShotgun.cs" id="4_shotgun"]
-[ext_resource type="Script" uid="uid://cfbir8gq80lfi" path="res://Entities/Enemies/Bosses/Cirno/CirnoRandomFlood.cs" id="5_flood"]
-[ext_resource type="PackedScene" uid="uid://bltjhi4vk5tf3" path="res://Entities/Enemies/GenericEnemies/Projectile/GreenDot.tscn" id="6_bullet"]
+[ext_resource type="PackedScene" path="res://Entities/Enemies/Bosses/Cirno/CirnoShotgun.tscn" id="4_shotgun"]
+[ext_resource type="PackedScene" path="res://Entities/Enemies/Bosses/Cirno/CirnoRandomFlood.tscn" id="5_flood"]
 [ext_resource type="PackedScene" uid="uid://dn4gdcy8yree5" path="res://Components/DamageFlashComponent.tscn" id="7_flash"]
 
 [sub_resource type="Animation" id="Animation_xcw1q"]
@@ -55,24 +54,15 @@ collision_layer = 16
 collision_mask = 0
 monitoring = false
 script = ExtResource("3_cirno")
-_pointValue = 10000
 _shotgun = NodePath("CirnoShotgun")
 _randomFlood = NodePath("CirnoRandomFlood")
+_pointValue = 10000
 _health = NodePath("HealthComponent")
 _damageFlash = NodePath("DamageFlashComponent")
 
-[node name="CirnoShotgun" type="Node2D" parent="." unique_id=700782406]
-script = ExtResource("4_shotgun")
-_spread = 0.85
-_bulletPrefab = ExtResource("6_bullet")
-_fireRate = 1.1
+[node name="CirnoShotgun" parent="." unique_id=700782406 instance=ExtResource("4_shotgun")]
 
-[node name="CirnoRandomFlood" type="Node2D" parent="." unique_id=1324098204]
-script = ExtResource("5_flood")
-_projectilesPerFlood = 32
-_randomSpread = 0.3
-_bulletPrefab = ExtResource("6_bullet")
-_fireRate = 0.25
+[node name="CirnoRandomFlood" parent="." unique_id=1324098204 instance=ExtResource("5_flood")]
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1958648167]
 texture = ExtResource("1_pn5w4")

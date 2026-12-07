@@ -83,6 +83,7 @@ namespace TouhouFuujinroku.Levels
         /// </summary>
         public override void _Ready()
         {
+            MenuAudioController.Instance.StopMusic();
             PrewarmProjectilePool();
             _player?.SetProjectilePool(_projectilePool);
             if (_boss != null)
@@ -112,10 +113,7 @@ namespace TouhouFuujinroku.Levels
         /// Ends the level after the clear delay or when the player loses the last life. Returns to the main menu by default.
         /// Override it to show a clear screen, load another level, or stay in a sandbox.
         /// </summary>
-        protected virtual void LeaveLevel()
-        {
-            SceneController.Instance.TransitionTo(Scene.MainMenu);
-        }
+        protected virtual void LeaveLevel() => SceneController.Instance.TransitionTo(Scene.MainMenu);
 
         /// <summary>
         /// Mirrors the player's remaining lives on the HUD.
@@ -176,7 +174,7 @@ namespace TouhouFuujinroku.Levels
             await ToSignal(GetTree().CreateTimer(_clearDelay, processAlways: false), SceneTreeTimer.SignalName.Timeout);
 
             // The level may have been left in the meantime (e.g. by a game over transition).
-            if (!IsInsideTree()) return;
+            if (!IsInstanceValid(this) || !IsInsideTree()) return;
 
             LeaveLevel();
         }

@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://cfbir8gq80lfi" path="res://Entities/Enemies/Bosses/Cirno/CirnoRandomFlood.cs" id="1_weapon"]
+[ext_resource type="PackedScene" uid="uid://bltjhi4vk5tf3" path="res://Entities/Enemies/GenericEnemies/Projectile/GreenDot.tscn" id="2_bullet"]
+[ext_resource type="AudioStream" uid="uid://cxu5am01eiop" path="res://Entities/Enemies/GenericEnemies/Projectile/Assets/GenericShotSFX.wav" id="3_sound"]
+
+[node name="CirnoRandomFlood" type="Node2D" unique_id=1324098204 node_paths=PackedStringArray("_shotSound")]
+script = ExtResource("1_weapon")
+_projectilesPerFlood = 32
+_randomSpread = 0.3
+_bulletPrefab = ExtResource("2_bullet")
+_fireRate = 0.25
+_shotSound = NodePath("ShotSound")
+
+[node name="ShotSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_sound")
+volume_db = -8.0
+bus = &"SE"
