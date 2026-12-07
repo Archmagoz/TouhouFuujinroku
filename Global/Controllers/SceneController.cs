@@ -138,7 +138,7 @@ namespace TouhouFuujinroku.Global.Controllers
 
 			// Fire-and-forget: the result is stored in _cache by the loading routine.
 			foreach (var id in _warmupScenes)
-				_inFlight[id] = GetSceneAsync(id);
+				_ = GetSceneAsync(id);
 		}
 
 		/// <summary>
