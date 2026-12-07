@@ -3,7 +3,7 @@ using Godot;
 using SystemDict = System.Collections.Generic.Dictionary<Godot.PackedScene, int>;
 
 using TouhouFuujinroku.Entities.Enemies.Spawning;
-using TouhouFuujinroku.Entities.Enemies.Bosses.Cirno;
+using TouhouFuujinroku.Entities.Enemies.Bosses;
 using TouhouFuujinroku.Entities.PlayableCharacters.Reimu;
 using TouhouFuujinroku.Entities.Projectile;
 using TouhouFuujinroku.Global.Controllers;
@@ -57,7 +57,7 @@ namespace TouhouFuujinroku.Levels
         /// <summary>
         /// Optional boss present in the level. Bosses use the same projectile pool as regular enemies.
         /// </summary>
-        [Export] private Cirno _boss;
+        [Export] private Boss _boss;
 
         /// <summary>Player bullet prefab, prewarmed in the projectile pool.</summary>
         [ExportGroup("Projectiles")]
