@@ -135,13 +135,15 @@ autoplay = "default"
 shape = SubResource("CircleShape2D_p7e3w")
 
 [node name="Shotgun" parent="." unique_id=2111850642 instance=ExtResource("5_tx7gd")]
+_spreadDegrees = 40.0
 _shotCount = 3
 
 [node name="SpeedComponent" parent="." unique_id=1899239882 instance=ExtResource("6_ft0qj")]
-DefaultSpeed = 100.0
+DefaultSpeed = 125.0
+MaxSpeed = 125.0
 
 [node name="HealthComponent" parent="." unique_id=1821635083 instance=ExtResource("7_gveti")]
-MaxHealth = 8
+MaxHealth = 4
 
 [node name="DamageFlashComponent" parent="." unique_id=1713472781 node_paths=PackedStringArray("_target") instance=ExtResource("7_rbmy3")]
 _target = NodePath("../AnimatedSprite")

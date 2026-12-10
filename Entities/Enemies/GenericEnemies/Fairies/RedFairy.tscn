@@ -7,37 +7,37 @@
 [ext_resource type="PackedScene" uid="uid://qnkfyeixmb6m" path="res://Components/HealthComponent.tscn" id="6_nhn1a"]
 [ext_resource type="PackedScene" uid="uid://dn4gdcy8yree5" path="res://Components/DamageFlashComponent.tscn" id="7_ptggj"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ft0qj"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_mlqn6"]
 atlas = ExtResource("2_mavy2")
-region = Rect2(305, 1575, 32, 32)
+region = Rect2(305, 1515, 32, 26)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_gveti"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_nhn1a"]
 atlas = ExtResource("2_mavy2")
-region = Rect2(337, 1575, 32, 32)
+region = Rect2(337, 1515, 32, 26)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_vvlg7"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ptggj"]
 atlas = ExtResource("2_mavy2")
-region = Rect2(369, 1575, 32, 32)
+region = Rect2(369, 1515, 32, 26)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_d6215"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_2djbt"]
 atlas = ExtResource("2_mavy2")
-region = Rect2(401, 1575, 32, 32)
+region = Rect2(401, 1515, 32, 26)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_hveq0"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_bvxc6"]
 atlas = ExtResource("2_mavy2")
-region = Rect2(433, 1575, 32, 32)
+region = Rect2(433, 1515, 32, 26)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_bttch"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_1l157"]
 atlas = ExtResource("2_mavy2")
-region = Rect2(465, 1575, 32, 32)
+region = Rect2(465, 1515, 32, 26)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_vfavw"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_4jjb5"]
 atlas = ExtResource("2_mavy2")
-region = Rect2(497, 1575, 32, 32)
+region = Rect2(497, 1515, 32, 26)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_n1l08"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_5rb2f"]
 atlas = ExtResource("2_mavy2")
-region = Rect2(529, 1575, 32, 32)
+region = Rect2(529, 1515, 32, 26)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gfcu3"]
 atlas = ExtResource("2_mavy2")
@@ -63,28 +63,28 @@ region = Rect2(176, 1670, 32, 35)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ft0qj")
+"texture": SubResource("AtlasTexture_mlqn6")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_gveti")
+"texture": SubResource("AtlasTexture_nhn1a")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_vvlg7")
+"texture": SubResource("AtlasTexture_ptggj")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_d6215")
+"texture": SubResource("AtlasTexture_2djbt")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_hveq0")
+"texture": SubResource("AtlasTexture_bvxc6")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_bttch")
+"texture": SubResource("AtlasTexture_1l157")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_vfavw")
+"texture": SubResource("AtlasTexture_4jjb5")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_n1l08")
+"texture": SubResource("AtlasTexture_5rb2f")
 }],
 "loop": 0,
 "name": &"death",
@@ -135,12 +135,15 @@ autoplay = "default"
 shape = SubResource("CircleShape2D_p7e3w")
 
 [node name="MachineGun" parent="." unique_id=1609941345 instance=ExtResource("3_gfcu3")]
+_activeDuration = 1.2
+_restDuration = 2.0
 
 [node name="SpeedComponent" parent="." unique_id=1899239882 instance=ExtResource("5_mlqn6")]
-DefaultSpeed = 100.0
+DefaultSpeed = 125.0
+MaxSpeed = 125.0
 
 [node name="HealthComponent" parent="." unique_id=1821635083 instance=ExtResource("6_nhn1a")]
-MaxHealth = 4
+MaxHealth = 2
 
 [node name="DamageFlashComponent" parent="." unique_id=1713472781 node_paths=PackedStringArray("_target") instance=ExtResource("7_ptggj")]
 _target = NodePath("../AnimatedSprite")
