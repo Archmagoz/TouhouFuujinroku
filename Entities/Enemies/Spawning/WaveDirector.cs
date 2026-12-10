@@ -17,34 +17,29 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
         /// <summary>
         /// Emitted when the timeline has no pending spawn groups.
         /// </summary>
-        [Signal]
-        public delegate void ScriptFinishedEventHandler();
+        [Signal] public delegate void ScriptFinishedEventHandler();
 
         /// <summary>
         /// Emitted once per script after spawning ends and every tracked enemy exits the tree.
         /// </summary>
-        [Signal]
-        public delegate void AllEnemiesClearedEventHandler();
+        [Signal] public delegate void AllEnemiesClearedEventHandler();
 
         /// <summary>
         /// Emitted for a kill. Enemies that exit the tree along their path award no points.
         /// </summary>
-        [Signal]
-        public delegate void EnemyDefeatedEventHandler(long points);
+        [Signal] public delegate void EnemyDefeatedEventHandler(long points);
 
         /// <summary>
         /// Maps <see cref="EnemyIds"/> keys to prefabs. Every id used by a script must be registered here.
         /// </summary>
         [ExportGroup("Spawning")]
-        [Export]
-        private EnemySceneMap _enemyPrefabs = [];
+        [Export] private EnemySceneMap _enemyPrefabs = [];
 
         /// <summary>
         /// Rectangle, in level-local coordinates, that normalized path points are mapped onto.
         /// Adjust it to match the actual gameplay area.
         /// </summary>
-        [Export]
-        private Rect2 _playfield = new(-254f, -212f, 312f, 424f);
+        [Export] private Rect2 _playfield = new(-254f, -212f, 312f, 424f);
 
         /// <summary>
         /// Gets whether any spawned enemy remains tracked in the scene tree, including during its death animation.

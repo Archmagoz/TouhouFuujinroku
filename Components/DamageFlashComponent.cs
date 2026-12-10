@@ -37,21 +37,18 @@ namespace NighthalkCoven.TouhouFuujinroku.Components
         /// Visual node that blinks. Typically the enemy's <see cref="AnimatedSprite2D"/>.
         /// </summary>
         [ExportGroup("Target")]
-        [Export]
-        private CanvasItem _target;
+        [Export] private CanvasItem _target;
 
         /// <summary>
         /// Color the target blends toward at the peak of the flash. Its alpha channel is ignored.
         /// </summary>
         [ExportGroup("Flash")]
-        [Export]
-        private Color _flashColor = Colors.White;
+        [Export] private Color _flashColor = Colors.White;
 
         /// <summary>
         /// Seconds the flash takes to fade back to the normal look. Keep it short so rapid hits stay readable.
         /// </summary>
-        [Export(PropertyHint.Range, "0.02,0.5,0.01")]
-        private float _duration = 0.08f;
+        [Export(PropertyHint.Range, "0.02,0.5,0.01")] private float _duration = 0.08f;
 
         /// <summary>
         /// Material owned by this component and assigned to the target.

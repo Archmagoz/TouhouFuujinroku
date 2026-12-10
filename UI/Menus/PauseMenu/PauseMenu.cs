@@ -16,8 +16,7 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus.PauseMenu
         /// Button that receives focus when the menu opens, so keyboard and gamepad navigation work immediately.
         /// </summary>
         [ExportGroup("Initial Focus")]
-        [Export]
-        private TextureButton _resumeButton;
+        [Export] private TextureButton _resumeButton;
 
         /// <summary>Whether the pause menu is currently open and the game is paused by it.</summary>
         public bool IsOpen => Visible;

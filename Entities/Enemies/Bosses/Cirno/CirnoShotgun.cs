@@ -9,14 +9,11 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Bosses.Cirno
     public partial class CirnoShotgun : EnemyWeapon
     {
         [ExportGroup("Spread Pattern")]
-        [Export]
-        private int _rows = 3;
+        [Export] private int _rows = 3;
 
-        [Export]
-        private int _roundsPerRow = 7;
+        [Export] private int _roundsPerRow = 7;
 
-        [Export]
-        private float _spread = 0.8f;
+        [Export] private float _spread = 0.8f;
 
         public override void _Ready()
         {

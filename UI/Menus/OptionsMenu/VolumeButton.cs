@@ -15,21 +15,18 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus.OptionsMenu
         /// Audio channel whose volume this button edits.
         /// </summary>
         [ExportGroup("Volume Control")]
-        [Export]
-        private VolumeChannel _channel = VolumeChannel.Bgm;
+        [Export] private VolumeChannel _channel = VolumeChannel.Bgm;
 
         /// <summary>
         /// Percentage added or removed per step.
         /// </summary>
-        [Export(PropertyHint.Range, "1,100,1")]
-        private int _step = 5;
+        [Export(PropertyHint.Range, "1,100,1")] private int _step = 5;
 
         /// <summary>
         /// Digit display that shows the current volume. Usually a child of this button.
         /// </summary>
         [ExportGroup("Display")]
-        [Export]
-        private DigitDisplay _display;
+        [Export] private DigitDisplay _display;
 
         public override void _Ready() => Refresh();
 

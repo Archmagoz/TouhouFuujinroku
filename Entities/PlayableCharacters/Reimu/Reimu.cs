@@ -12,12 +12,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters.Reimu
     {
         /// <summary>Sprite that reflects movement direction and plays the death animation.</summary>
         [ExportGroup("Character Nodes")]
-        [Export]
-        private ReimuAnimatedSprite _sprite;
+        [Export] private ReimuAnimatedSprite _sprite;
 
         /// <summary>Weapon fired by the shoot input and switched between normal and focus modes.</summary>
-        [Export]
-        private ReimuWeapon _weapon;
+        [Export] private ReimuWeapon _weapon;
 
         private ReimuHitbox _hitbox;
 

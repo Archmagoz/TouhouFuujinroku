@@ -7,11 +7,9 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Weapons
     public partial class MachineGun : EnemyWeapon
     {
         [ExportGroup("Firing Cycle")]
-        [Export]
-        private float _activeDuration = 2f;
+        [Export] private float _activeDuration = 2f;
 
-        [Export]
-        private float _restDuration = 1f;
+        [Export] private float _restDuration = 1f;
 
         private float _activeTime;
 

@@ -9,11 +9,9 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Bosses.Cirno
     public partial class CirnoRandomFlood : EnemyWeapon
     {
         [ExportGroup("Flood Pattern")]
-        [Export]
-        private int _projectilesPerFlood = 30;
+        [Export] private int _projectilesPerFlood = 30;
 
-        [Export]
-        private float _randomSpread = 0.35f;
+        [Export] private float _randomSpread = 0.35f;
 
         private readonly RandomNumberGenerator _random = new();
 

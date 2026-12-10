@@ -6,12 +6,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Weapons
     public partial class Shotgun : EnemyWeapon
     {
         [ExportGroup("Spread Pattern")]
-        [Export(PropertyHint.Range, "1,32,1")]
-        private int _projectilesPerShot = 5;
+        [Export(PropertyHint.Range, "1,32,1")] private int _projectilesPerShot = 5;
 
         /// <summary>Total angle between the outermost projectiles, in degrees.</summary>
-        [Export(PropertyHint.Range, "0,180,0.1,suffix:°")]
-        private float _spreadDegrees = 43.6f;
+        [Export(PropertyHint.Range, "0,180,0.1,suffix:°")] private float _spreadDegrees = 43.6f;
 
         protected override void Fire(PackedScene prefab)
         {

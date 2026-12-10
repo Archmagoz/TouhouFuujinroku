@@ -9,25 +9,19 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Bosses.Cirno
     public partial class Cirno : Boss
     {
         [ExportGroup("Attack Weapons")]
-        [Export]
-        private CirnoShotgun _shotgun;
+        [Export] private CirnoShotgun _shotgun;
 
-        [Export]
-        private CirnoRandomFlood _randomFlood;
+        [Export] private CirnoRandomFlood _randomFlood;
 
         [ExportGroup("Attack Cycle")]
-        [Export]
-        private float _shotgunDuration = 8f;
+        [Export] private float _shotgunDuration = 8f;
 
-        [Export]
-        private float _floodDuration = 4f;
+        [Export] private float _floodDuration = 4f;
 
         [ExportGroup("Movement")]
-        [Export]
-        private float _horizontalRange = 150f;
+        [Export] private float _horizontalRange = 150f;
 
-        [Export]
-        private float _movementSpeed = 1.2f;
+        [Export] private float _movementSpeed = 1.2f;
 
         private float _attackTime;
 

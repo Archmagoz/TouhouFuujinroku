@@ -21,21 +21,17 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters.Reimu
     {
         /// <summary> Color of the core, which matches the real collision shape. </summary>
         [ExportGroup("Appearance")]
-        [Export]
-        public Color FillColor { get; private set; } = Colors.White;
+        [Export] public Color FillColor { get; private set; } = Colors.White;
 
         /// <summary> Color of the border drawn around the core. </summary>
-        [Export]
-        public Color BorderColor { get; private set; } = new(1f, 0.1f, 0.1f);
+        [Export] public Color BorderColor { get; private set; } = new(1f, 0.1f, 0.1f);
 
         /// <summary> Thickness of the border in pixels, measured outward from the collision shape's edge. </summary>
-        [Export(PropertyHint.Range, "0,8,0.25")]
-        public float BorderThickness { get; private set; } = 2f;
+        [Export(PropertyHint.Range, "0,8,0.25")] public float BorderThickness { get; private set; } = 2f;
 
         /// <summary> Seconds to fade in and out when focus starts or ends. </summary>
         [ExportGroup("Animation")]
-        [Export]
-        public float FadeDuration { get; private set; } = 0.1f;
+        [Export] public float FadeDuration { get; private set; } = 0.1f;
 
         /// <summary> Whether focus mode is active, meaning the shape is shown or fading in. </summary>
         private bool _focused;

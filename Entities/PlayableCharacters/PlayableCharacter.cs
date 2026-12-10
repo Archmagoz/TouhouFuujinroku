@@ -15,26 +15,22 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters
         /// Read <see cref="Lives"/> for the initial value before any changes are emitted.
         /// </summary>
         /// <param name="current">Remaining lives after the change.</param>
-        [Signal]
-        public delegate void LivesChangedEventHandler(int current);
+        [Signal] public delegate void LivesChangedEventHandler(int current);
 
         /// <summary>
         /// Emitted before a life is consumed. Listeners must defer collision changes because a hit can be reported during physics query flushing.
         /// </summary>
-        [Signal]
-        public delegate void DiedEventHandler();
+        [Signal] public delegate void DiedEventHandler();
 
         /// <summary>
         /// Emitted when the player comes back to life, already at the respawn position and invincible.
         /// </summary>
-        [Signal]
-        public delegate void RespawnedEventHandler();
+        [Signal] public delegate void RespawnedEventHandler();
 
         /// <summary>
         /// Emitted when the last life is lost. The player stays dead.
         /// </summary>
-        [Signal]
-        public delegate void GameOverEventHandler();
+        [Signal] public delegate void GameOverEventHandler();
 
         /// <summary>
         /// Number of frames the shoot input stays active after the button is released (about 0.1 s at 60 fps).
@@ -53,24 +49,20 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters
 
         /// <summary>Lives and one-hit health state. Its signals drive the death, respawn, lives, and game over handlers.</summary>
         [ExportGroup("Health and Movement")]
-        [Export]
-        private PlayerHealthComponent _health;
+        [Export] private PlayerHealthComponent _health;
 
         /// <summary>Source of the movement speed. Halved while focus is held.</summary>
-        [Export]
-        private SpeedComponent _speed;
+        [Export] private SpeedComponent _speed;
 
         /// <summary>Death sound played when the player dies, before the respawn delay.</summary>
         [ExportGroup("Death Audio")]
-        [Export]
-        private AudioStreamPlayer2D _deathSound;
+        [Export] private AudioStreamPlayer2D _deathSound;
 
         /// <summary>
         /// Seconds of invincibility granted after each respawn.
         /// </summary>
         [ExportGroup("Respawn Protection")]
-        [Export]
-        private float _invincibilityDuration = 3f;
+        [Export] private float _invincibilityDuration = 3f;
 
         /// <summary>True while the player has no health.</summary>
         public bool IsDead => _health.IsDead;

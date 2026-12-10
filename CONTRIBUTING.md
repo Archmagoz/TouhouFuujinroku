@@ -15,6 +15,8 @@ Match each source filename to its primary type and use a block-scoped namespace 
 
 Use four spaces, Allman braces, UTF-8, LF endings, and a final newline. Use expression bodies for simple members. Document public contracts and protected hooks where initialization order, units, side effects, or signal timing matter.
 
+Place `[Signal]` on the same line as its delegate declaration and `[Export]` on the same line as its field or property declaration. Place `[GlobalClass]` and `[ExportGroup]` on their own lines above the declaration.
+
 ## Member order
 
 1. Signals and events

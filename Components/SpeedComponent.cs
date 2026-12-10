@@ -21,8 +21,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Components
         /// Read <see cref="CurrentSpeed"/> after <see cref="_Ready"/> for the initial value.
         /// </remarks>
         /// <param name="current">The new effective speed after clamping.</param>
-        [Signal]
-        public delegate void SpeedChangedEventHandler(float current);
+        [Signal] public delegate void SpeedChangedEventHandler(float current);
 
         /// <summary>
         /// Gets the editor-configured base speed used during initialization and by <see cref="Reset"/>.
@@ -31,8 +30,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Components
         /// <see cref="_Ready"/> clamps this value to the inclusive range from zero to <see cref="MaxSpeed"/>.
         /// </remarks>
         [ExportGroup("Movement Speed")]
-        [Export]
-        public float DefaultSpeed { get; private set; } = 10f;
+        [Export] public float DefaultSpeed { get; private set; } = 10f;
 
         /// <summary>
         /// Gets the editor-configured inclusive upper bound for both base and effective speed.
@@ -40,8 +38,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Components
         /// <remarks>
         /// <see cref="_Ready"/> normalizes negative values to zero.
         /// </remarks>
-        [Export]
-        public float MaxSpeed { get; private set; } = 100f;
+        [Export] public float MaxSpeed { get; private set; } = 100f;
 
         /// <summary>
         /// Gets the non-negative factor applied to the base speed before the effective speed is clamped.

@@ -14,14 +14,12 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Hud
         /// Widget that displays and accumulates the player's score.
         /// </summary>
         [ExportGroup("Hud Widgets")]
-        [Export]
-        private ScoreDisplay _score;
+        [Export] private ScoreDisplay _score;
 
         /// <summary>
         /// Widget that displays the player's remaining lives as stars.
         /// </summary>
-        [Export]
-        private LivesDisplay _lives;
+        [Export] private LivesDisplay _lives;
 
         public void ReportScore(long points) => _score.AddScore(points);
 

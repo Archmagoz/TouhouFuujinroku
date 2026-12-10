@@ -17,39 +17,33 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels.Tools
         private const int OverlayLayerIndex = 100;
 
         [ExportGroup("Playfield Nodes")]
-        [Export]
-        private WaveDirector _waveDirector;
+        [Export] private WaveDirector _waveDirector;
 
         /// <summary>
         /// Pool whose active projectiles are returned when the player dies.
         /// </summary>
-        [Export]
-        private ProjectilePool _projectilePool;
+        [Export] private ProjectilePool _projectilePool;
 
         /// <summary>
         /// Color of the flash. Its alpha channel is ignored.
         /// </summary>
         [ExportGroup("Flash Overlay")]
-        [Export]
-        private Color _flashColor = Colors.White;
+        [Export] private Color _flashColor = Colors.White;
 
         /// <summary>
         /// Maximum opacity of the flash, from 0 (invisible) to 1 (fully opaque).
         /// </summary>
-        [Export(PropertyHint.Range, "0,1,0.05")]
-        private float _peakAlpha = 0.85f;
+        [Export(PropertyHint.Range, "0,1,0.05")] private float _peakAlpha = 0.85f;
 
         /// <summary>
         /// Seconds to reach the peak opacity.
         /// </summary>
-        [Export]
-        private float _fadeInDuration = 0.05f;
+        [Export] private float _fadeInDuration = 0.05f;
 
         /// <summary>
         /// Seconds to fade back to transparent.
         /// </summary>
-        [Export]
-        private float _fadeOutDuration = 0.5f;
+        [Export] private float _fadeOutDuration = 0.5f;
 
         /// <summary>
         /// Full-screen rectangle whose opacity is animated.

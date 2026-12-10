@@ -30,46 +30,39 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters.Reimu
         /// Seconds between shots.
         /// </summary>
         [ExportGroup("Firing")]
-        [Export]
-        private float _fireRate = 0.1f;
+        [Export] private float _fireRate = 0.1f;
 
         /// <summary>
         /// Bullet prefab rented from the projectile pool on each shot.
         /// </summary>
-        [Export]
-        private PackedScene _bulletPrefab;
+        [Export] private PackedScene _bulletPrefab;
 
         /// <summary>
         /// Audio played on each shot. Optional, may be null.
         /// </summary>
         [ExportGroup("Shot Audio")]
-        [Export]
-        private AudioStreamPlayer2D _shotSound;
+        [Export] private AudioStreamPlayer2D _shotSound;
 
         /// <summary>
         /// How fast each sprite chases its target position. Higher is snappier.
         /// </summary>
         [ExportGroup("Formation")]
-        [Export]
-        private float _followSpeed = 64f;
+        [Export] private float _followSpeed = 64f;
 
         /// <summary>
         /// How fast the offsets transition between the normal and focus formations.
         /// </summary>
-        [Export]
-        private float _focusTransitionSpeed = 10f;
+        [Export] private float _focusTransitionSpeed = 10f;
 
         /// <summary>
         /// Horizontal distance, in pixels, the side sprites shift inward on focus.
         /// </summary>
-        [Export]
-        private float _focusInwardX = 10f;
+        [Export] private float _focusInwardX = 10f;
 
         /// <summary>
         /// Vertical distance, in pixels, the bottom sprites shift forward on focus. Negative is up.
         /// </summary>
-        [Export]
-        private float _focusForwardY = -15f;
+        [Export] private float _focusForwardY = -15f;
 
         /// <summary>
         /// Option sprites, collected in <c>_Ready</c>. Order: 0 bottom-left, 1 top-left, 2 top-right, 3 bottom-right.

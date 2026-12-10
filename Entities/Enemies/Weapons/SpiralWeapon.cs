@@ -7,11 +7,9 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Weapons
     public partial class SpiralWeapon : EnemyWeapon
     {
         [ExportGroup("Spiral Pattern")]
-        [Export]
-        private int _projectilesPerSalvo = 6;
+        [Export] private int _projectilesPerSalvo = 6;
 
-        [Export]
-        private float _angleStep = 0.22f;
+        [Export] private float _angleStep = 0.22f;
 
         private float _rotation;
 

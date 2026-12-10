@@ -7,11 +7,9 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Weapons
     public partial class SemiAutomaticRifle : EnemyWeapon
     {
         [ExportGroup("Burst Pattern")]
-        [Export]
-        private int _roundsPerBurst = 5;
+        [Export] private int _roundsPerBurst = 5;
 
-        [Export]
-        private float _burstRest = 1.25f;
+        [Export] private float _burstRest = 1.25f;
 
         private int _roundsFired;
 

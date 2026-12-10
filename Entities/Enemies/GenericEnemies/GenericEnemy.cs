@@ -16,41 +16,34 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.GenericEnemies
         /// Raised once on death, carrying the point value. Subscribed to by score listeners (e.g. the HUD).
         /// Not raised when the enemy despawns by reaching the end of its path.
         /// </summary>
-        [Signal]
-        public delegate void DiedEventHandler(long points);
+        [Signal] public delegate void DiedEventHandler(long points);
 
         /// <summary>
         /// Points awarded to the player on death. Each variant declares its own value directly in the scene.
         /// </summary>
         [ExportGroup("Scoring")]
-        [Export]
-        private long _pointValue;
+        [Export] private long _pointValue;
 
         /// <summary>
         /// Weapon node composed directly into this scene — configured entirely on the weapon side.
         /// </summary>
         [ExportGroup("Combat Components")]
-        [Export]
-        private EnemyWeapon _weapon;
+        [Export] private EnemyWeapon _weapon;
 
         /// <summary>Sprite that plays the movement visuals and the "death" animation.</summary>
-        [Export]
-        private AnimatedSprite2D _sprite;
+        [Export] private AnimatedSprite2D _sprite;
 
         /// <summary>Health state. Its Death signal drives <see cref="OnDeath"/>.</summary>
-        [Export]
-        private HealthComponent _health;
+        [Export] private HealthComponent _health;
 
         /// <summary>Source of the movement speed, in path pixels per second.</summary>
-        [Export]
-        private SpeedComponent _speed;
+        [Export] private SpeedComponent _speed;
 
         /// <summary>
         /// Blinks the sprite on every hit that does not kill the enemy. Optional: variants without it
         /// simply give no hit feedback.
         /// </summary>
-        [Export]
-        private DamageFlashComponent _damageFlash;
+        [Export] private DamageFlashComponent _damageFlash;
 
         /// <summary>Points awarded to the player on death.</summary>
         public long PointValue => _pointValue;

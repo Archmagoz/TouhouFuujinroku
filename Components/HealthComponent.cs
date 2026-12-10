@@ -14,15 +14,13 @@ namespace NighthalkCoven.TouhouFuujinroku.Components
         /// </summary>
         /// <param name="current">Health value after the change.</param>
         /// <param name="max">Maximum health value.</param>
-        [Signal]
-        public delegate void HealthChangedEventHandler(int current, int max);
+        [Signal] public delegate void HealthChangedEventHandler(int current, int max);
 
         /// <summary>
         /// Emitted exactly once each time health transitions from alive to dead.
         /// Emitted after <see cref="HealthChanged"/> for the same change.
         /// </summary>
-        [Signal]
-        public delegate void DeathEventHandler();
+        [Signal] public delegate void DeathEventHandler();
 
         /// <summary>
         /// Maximum health value, assigned via the editor. Also the initial value on spawn
@@ -30,8 +28,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Components
         /// Derived components may override it before <c>base._Ready()</c> runs.
         /// </summary>
         [ExportGroup("Health")]
-        [Export]
-        public int MaxHealth { get; protected set; } = 100;
+        [Export] public int MaxHealth { get; protected set; } = 100;
 
         /// <summary>
         /// Runtime health state, managed exclusively by this component.

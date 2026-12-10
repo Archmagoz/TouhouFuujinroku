@@ -28,14 +28,12 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Projectiles
         /// Travel speed in pixels per second.
         /// </summary>
         [ExportGroup("Projectile Behavior")]
-        [Export]
-        private SpeedComponent _speed;
+        [Export] private SpeedComponent _speed;
 
         /// <summary>
         /// Damage applied to each <see cref="IDamageable"/> on contact.
         /// </summary>
-        [Export]
-        private int _damage = 1;
+        [Export] private int _damage = 1;
 
         /// <summary>
         /// Prefab this instance was created from. Stamped by <c>ProjectilePool.CreateProjectile()</c> and used to

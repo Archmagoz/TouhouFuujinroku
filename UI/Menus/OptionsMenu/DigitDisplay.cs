@@ -15,8 +15,7 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus.OptionsMenu
         /// while they would be a leading zero. With 2, 5 is shown as "05", 50 as "50" and 100 as "100".
         /// </summary>
         [ExportGroup("Digit Layout")]
-        [Export(PropertyHint.Range, "1,9,1")]
-        private int _minimumVisibleDigits = 1;
+        [Export(PropertyHint.Range, "1,9,1")] private int _minimumVisibleDigits = 1;
 
         /// <summary>
         /// Frame offset from a bright digit to its dimmed counterpart. 10 when the dim row sits right below the
@@ -24,15 +23,13 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus.OptionsMenu
         /// produced with <c>_dimTint</c>. A frame outside the strip is treated the same way.
         /// </summary>
         [ExportGroup("Unfocused Appearance")]
-        [Export]
-        private int _dimFrameOffset = 10;
+        [Export] private int _dimFrameOffset = 10;
 
         /// <summary>
         /// Multiplicative tint applied to the value digits so they match the darker look of the button.
         /// Each channel scales the texture color: 1 keeps it unchanged, 0 turns it fully black.
         /// </summary>
-        [Export]
-        private Color _dimTint = new(0.2f, 0.2f, 0.2f);
+        [Export] private Color _dimTint = new(0.2f, 0.2f, 0.2f);
 
         /// <summary>
         /// Digit sprites indexed by decimal place: index 0 shows the units digit.

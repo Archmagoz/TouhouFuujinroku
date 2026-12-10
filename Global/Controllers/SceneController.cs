@@ -45,14 +45,12 @@ namespace NighthalkCoven.TouhouFuujinroku.Global.Controllers
         /// <summary>
         /// Emitted before fading out, with the target <see cref="Scene"/> identifier.
         /// </summary>
-        [Signal]
-        public delegate void TransitionStartedEventHandler(int scene);
+        [Signal] public delegate void TransitionStartedEventHandler(int scene);
 
         /// <summary>
         /// Emitted after transition cleanup, including failed navigation, with the target <see cref="Scene"/> identifier.
         /// </summary>
-        [Signal]
-        public delegate void TransitionFinishedEventHandler(int scene);
+        [Signal] public delegate void TransitionFinishedEventHandler(int scene);
 
         /// <summary>
         /// Canvas layer of the fade overlay. High enough to draw above any gameplay or UI CanvasLayer.

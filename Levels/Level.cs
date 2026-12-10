@@ -18,45 +18,38 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels
         /// Executes the timeline returned by <see cref="CreateWaveScript"/>.
         /// </summary>
         [ExportGroup("Level Nodes")]
-        [Export]
-        private WaveDirector _waveDirector;
+        [Export] private WaveDirector _waveDirector;
 
         /// <summary>
         /// Level-scoped pool shared by player and enemy weapons.
         /// </summary>
-        [Export]
-        private ProjectilePool _projectilePool;
+        [Export] private ProjectilePool _projectilePool;
 
         /// <summary>
         /// Playable character. Optional. Queried once for the initial lives, then observed through its
         /// <c>LivesChanged</c> signal (connected in the editor).
         /// </summary>
-        [Export]
-        private PlayableCharacter _player;
+        [Export] private PlayableCharacter _player;
 
         /// <summary>
         /// Optional boss present in the level. Bosses use the same projectile pool as regular enemies.
         /// </summary>
-        [Export]
-        private Boss _boss;
+        [Export] private Boss _boss;
 
         /// <summary>
         /// Single entry point for everything displayed on the HUD. Optional. The level never reaches into its widgets.
         /// </summary>
-        [Export]
-        private Hud _hud;
+        [Export] private Hud _hud;
 
         /// <summary>Projectile scenes and the number of inactive instances to create for each at startup.</summary>
         [ExportGroup("Projectile Pool Prewarm")]
-        [Export]
-        private Godot.Collections.Dictionary<PackedScene, int> _projectilePrewarm = [];
+        [Export] private Godot.Collections.Dictionary<PackedScene, int> _projectilePrewarm = [];
 
         /// <summary>
         /// Seconds before leaving after the boss dies, or after the final spawn in levels without a boss.
         /// </summary>
         [ExportGroup("Clear Timing")]
-        [Export]
-        private float _clearDelay = 6f;
+        [Export] private float _clearDelay = 6f;
 
         public override void _Ready()
         {
