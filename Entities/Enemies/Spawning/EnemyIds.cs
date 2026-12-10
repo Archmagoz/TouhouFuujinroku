@@ -9,8 +9,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
     {
         /// <summary>Default enemy type, backed by <c>GenericEnemy</c>.</summary>
         public const string Generic = "generic";
+
         /// <summary>Small fairy enemy, the common fodder unit.</summary>
         public const string SmallFairy = "SmallFairy";
+
         /// <summary>Red fairy enemy, equipped with the machine gun.</summary>
         public const string RedFairy = "RedFairy";
     }

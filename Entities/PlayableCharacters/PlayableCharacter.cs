@@ -15,51 +15,26 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters
         /// Read <see cref="Lives"/> for the initial value before any changes are emitted.
         /// </summary>
         /// <param name="current">Remaining lives after the change.</param>
-        [Signal] public delegate void LivesChangedEventHandler(int current);
+        [Signal]
+        public delegate void LivesChangedEventHandler(int current);
 
         /// <summary>
         /// Emitted before a life is consumed. Listeners must defer collision changes because a hit can be reported during physics query flushing.
         /// </summary>
-        [Signal] public delegate void DiedEventHandler();
+        [Signal]
+        public delegate void DiedEventHandler();
 
         /// <summary>
         /// Emitted when the player comes back to life, already at the respawn position and invincible.
         /// </summary>
-        [Signal] public delegate void RespawnedEventHandler();
+        [Signal]
+        public delegate void RespawnedEventHandler();
 
         /// <summary>
         /// Emitted when the last life is lost. The player stays dead.
         /// </summary>
-        [Signal] public delegate void GameOverEventHandler();
-
-        /// <summary>Lives and one-hit health state. Its signals drive the death, respawn, lives, and game over handlers.</summary>
-        [ExportGroup("Health and Movement")]
-        [Export] private PlayerHealthComponent _health;
-
-        /// <summary>Source of the movement speed. Halved while focus is held.</summary>
-        [Export] private SpeedComponent _speed;
-
-        /// <summary>Dead SE: played when the player dies, before the respawn delay.</summary>
-        [ExportGroup("Death Audio")]
-        [Export] private AudioStreamPlayer2D _deathSound;
-
-        /// <summary>
-        /// Seconds of invincibility granted after each respawn.
-        /// </summary>
-        [ExportGroup("Respawn Protection")]
-        [Export] private float _invincibilityDuration = 3f;
-
-        /// <summary>True while the player has no health.</summary>
-        public bool IsDead => _health.IsDead;
-
-        /// <summary>True while the player ignores damage after a respawn.</summary>
-        public bool IsInvincible => _invincibilityTimeLeft > 0f;
-
-        /// <summary>Remaining lives, including the one currently in play.</summary>
-        public int Lives => _health.CurrentLives;
-
-        /// <summary>Maximum number of lives.</summary>
-        public int MaxLives => _health.MaxLives;
+        [Signal]
+        public delegate void GameOverEventHandler();
 
         /// <summary>
         /// Number of frames the shoot input stays active after the button is released (about 0.1 s at 60 fps).
@@ -76,10 +51,43 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters
         /// </summary>
         private const float FadedAlpha = 0.35f;
 
+        /// <summary>Lives and one-hit health state. Its signals drive the death, respawn, lives, and game over handlers.</summary>
+        [ExportGroup("Health and Movement")]
+        [Export]
+        private PlayerHealthComponent _health;
+
+        /// <summary>Source of the movement speed. Halved while focus is held.</summary>
+        [Export]
+        private SpeedComponent _speed;
+
+        /// <summary>Death sound played when the player dies, before the respawn delay.</summary>
+        [ExportGroup("Death Audio")]
+        [Export]
+        private AudioStreamPlayer2D _deathSound;
+
         /// <summary>
-        /// Raw directional input, rebuilt every physics frame.
+        /// Seconds of invincibility granted after each respawn.
         /// </summary>
-        private Vector2 _movementInput;
+        [ExportGroup("Respawn Protection")]
+        [Export]
+        private float _invincibilityDuration = 3f;
+
+        /// <summary>True while the player has no health.</summary>
+        public bool IsDead => _health.IsDead;
+
+        /// <summary>True while the player ignores damage after a respawn.</summary>
+        public bool IsInvincible => _invincibilityTimeLeft > 0f;
+
+        /// <summary>Remaining lives, including the one currently in play.</summary>
+        public int Lives => _health.CurrentLives;
+
+        /// <summary>Maximum number of lives.</summary>
+        public int MaxLives => _health.MaxLives;
+
+        /// <summary>
+        /// Current movement input vector.
+        /// </summary>
+        static private Vector2 MovementInput => Input.GetVector("left", "right", "up", "down");
 
         /// <summary>
         /// Position the player had when the level started. Every respawn returns here.
@@ -110,8 +118,8 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters
 
             UpdateInvincibility(delta);
             HandleFocus(delta);
-            HandleMovement();
-            UpdatePresentation(_movementInput.X);
+            HandleMovement(MovementInput);
+            UpdatePresentation(MovementInput.X);
             HandleShooting();
         }
 
@@ -126,6 +134,9 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters
 
             _health.ApplyDamage(amount);
         }
+
+        /// <summary>Supplies the level-owned pool before the character can fire.</summary>
+        public abstract void SetProjectilePool(IProjectilePool projectilePool);
 
         /// <summary>
         /// Runs before <see cref="Died"/> so listeners observe the character in its death state.
@@ -194,16 +205,9 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters
             EmitSignal(SignalName.GameOver);
         }
 
-        private void HandleMovement()
+        private void HandleMovement(Vector2 movementInput)
         {
-            _movementInput = Vector2.Zero;
-
-            if (Input.IsActionPressed("up")) _movementInput.Y -= 1;
-            if (Input.IsActionPressed("down")) _movementInput.Y += 1;
-            if (Input.IsActionPressed("left")) _movementInput.X -= 1;
-            if (Input.IsActionPressed("right")) _movementInput.X += 1;
-
-            Velocity = _movementInput.Normalized() * _speed.CurrentSpeed;
+            Velocity = movementInput * _speed.CurrentSpeed;
             MoveAndSlide();
         }
 

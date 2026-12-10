@@ -1,11 +1,11 @@
-using System;
 using System.Collections.Generic;
-using Godot;
 
-using GodotPrefabDict = Godot.Collections.Dictionary<string, Godot.PackedScene>;
+using Godot;
 
 using NighthalkCoven.TouhouFuujinroku.Entities.Enemies.GenericEnemies;
 using NighthalkCoven.TouhouFuujinroku.Interfaces;
+
+using EnemySceneMap = Godot.Collections.Dictionary<string, Godot.PackedScene>;
 
 namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
 {
@@ -17,29 +17,34 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
         /// <summary>
         /// Emitted when the timeline has no pending spawn groups.
         /// </summary>
-        [Signal] public delegate void ScriptFinishedEventHandler();
+        [Signal]
+        public delegate void ScriptFinishedEventHandler();
 
         /// <summary>
         /// Emitted once per script after spawning ends and every tracked enemy exits the tree.
         /// </summary>
-        [Signal] public delegate void AllEnemiesClearedEventHandler();
+        [Signal]
+        public delegate void AllEnemiesClearedEventHandler();
 
         /// <summary>
         /// Emitted for a kill. Enemies that exit the tree along their path award no points.
         /// </summary>
-        [Signal] public delegate void EnemyDefeatedEventHandler(long points);
+        [Signal]
+        public delegate void EnemyDefeatedEventHandler(long points);
 
         /// <summary>
         /// Maps <see cref="EnemyIds"/> keys to prefabs. Every id used by a script must be registered here.
         /// </summary>
         [ExportGroup("Spawning")]
-        [Export] private GodotPrefabDict _enemyPrefabs = [];
+        [Export]
+        private EnemySceneMap _enemyPrefabs = [];
 
         /// <summary>
         /// Rectangle, in level-local coordinates, that normalized path points are mapped onto.
         /// Adjust it to match the actual gameplay area.
         /// </summary>
-        [Export] private Rect2 _playfield = new(-254f, -212f, 312f, 424f);
+        [Export]
+        private Rect2 _playfield = new(-254f, -212f, 312f, 424f);
 
         /// <summary>
         /// Gets whether any spawned enemy remains tracked in the scene tree, including during its death animation.
@@ -78,8 +83,6 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
         /// </summary>
         private bool _clearedReported;
 
-        public void SetProjectilePool(IProjectilePool projectilePool) => _projectilePool = projectilePool;
-
         public override void _Ready()
         {
             SetPhysicsProcess(false);
@@ -93,6 +96,8 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
             SpawnDueEnemies();
             CheckCompletion();
         }
+
+        public void SetProjectilePool(IProjectilePool projectilePool) => _projectilePool = projectilePool;
 
         /// <summary>
         /// Starts a timeline from time zero and discards pending spawn groups.
@@ -245,10 +250,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
         private sealed class ActiveGroup
         {
             /// <summary>Scripted event this group is playing.</summary>
-            public WaveEvent Event;
+            public WaveEvent Event { get; init; }
 
             /// <summary>Number of enemies already spawned.</summary>
-            public int Spawned;
+            public int Spawned { get; set; }
 
             /// <summary>
             /// Absolute script time at which the next enemy is due.

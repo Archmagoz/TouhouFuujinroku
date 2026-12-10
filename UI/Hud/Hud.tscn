@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://cf0aii5e28tvs" path="res://UI/Hud/Hud.cs" id="1_hdg5h"]
 [ext_resource type="Texture2D" uid="uid://bhesd5w5ub3or" path="res://UI/Hud/Assets/Hud.png" id="1_pa3cw"]
-[ext_resource type="PackedScene" uid="uid://jugsva0n4t4k" path="res://UI/Hud/Score/Score.tscn" id="2_rt2hf"]
+[ext_resource type="PackedScene" uid="uid://jugsva0n4t4k" path="res://UI/Hud/Score/ScoreDisplay.tscn" id="2_rt2hf"]
 [ext_resource type="PackedScene" uid="uid://coecwvo04wi0e" path="res://UI/Hud/HiScore/HiScore.tscn" id="3_d3x5k"]
-[ext_resource type="PackedScene" uid="uid://dael2bp6eygmh" path="res://UI/Hud/Lives/Lives.tscn" id="4_7ha4p"]
+[ext_resource type="PackedScene" uid="uid://dael2bp6eygmh" path="res://UI/Hud/Lives/LivesDisplay.tscn" id="4_7ha4p"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pa3cw"]
 atlas = ExtResource("1_pa3cw")

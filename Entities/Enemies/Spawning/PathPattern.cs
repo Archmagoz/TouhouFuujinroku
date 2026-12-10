@@ -1,4 +1,5 @@
 using System;
+
 using Godot;
 
 namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
@@ -26,6 +27,11 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
 
         /// <summary>Deferred point generator that resolves the pattern for a given playfield.</summary>
         private readonly Func<Rect2, Vector2[]> _generator;
+
+        private PathPattern(Func<Rect2, Vector2[]> generator)
+        {
+            _generator = generator;
+        }
 
         /// <summary>
         /// Resolves the pattern into level-local points for the given playfield.
@@ -143,11 +149,6 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
 
                 return points;
             });
-        }
-
-        private PathPattern(Func<Rect2, Vector2[]> generator)
-        {
-            _generator = generator;
         }
 
         private static Vector2 ToWorld(Vector2 normalized, Rect2 playfield)

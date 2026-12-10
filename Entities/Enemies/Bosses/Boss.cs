@@ -8,15 +8,19 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Bosses
     /// <summary>Runs the encounter lifecycle and delegates movement and attacks to each boss.</summary>
     public abstract partial class Boss : Area2D, IDamageable, IScoreable
     {
-        [Signal] public delegate void DiedEventHandler(long points);
+        [Signal]
+        public delegate void DiedEventHandler(long points);
 
         [ExportGroup("Scoring")]
-        [Export] private long _pointValue;
+        [Export]
+        private long _pointValue;
 
         [ExportGroup("Combat Components")]
-        [Export] private HealthComponent _health;
+        [Export]
+        private HealthComponent _health;
 
-        [Export] private DamageFlashComponent _damageFlash;
+        [Export]
+        private DamageFlashComponent _damageFlash;
 
         public long PointValue => _pointValue;
 

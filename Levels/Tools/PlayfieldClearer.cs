@@ -1,7 +1,7 @@
 using Godot;
 
 using NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning;
-using NighthalkCoven.TouhouFuujinroku.Entities.Projectile;
+using NighthalkCoven.TouhouFuujinroku.Entities.Projectiles;
 
 namespace NighthalkCoven.TouhouFuujinroku.Levels.Tools
 {
@@ -11,19 +11,27 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels.Tools
     [GlobalClass]
     public partial class PlayfieldClearer : CanvasLayer
     {
+        /// <summary>
+        /// Overlay layer: above gameplay and HUD, below the scene transition fade (128).
+        /// </summary>
+        private const int OverlayLayerIndex = 100;
+
         [ExportGroup("Playfield Nodes")]
-        [Export] private WaveDirector _waveDirector;
+        [Export]
+        private WaveDirector _waveDirector;
 
         /// <summary>
         /// Pool whose active projectiles are returned when the player dies.
         /// </summary>
-        [Export] private ProjectilePool _projectilePool;
+        [Export]
+        private ProjectilePool _projectilePool;
 
         /// <summary>
         /// Color of the flash. Its alpha channel is ignored.
         /// </summary>
         [ExportGroup("Flash Overlay")]
-        [Export] private Color _flashColor = Colors.White;
+        [Export]
+        private Color _flashColor = Colors.White;
 
         /// <summary>
         /// Maximum opacity of the flash, from 0 (invisible) to 1 (fully opaque).
@@ -34,17 +42,14 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels.Tools
         /// <summary>
         /// Seconds to reach the peak opacity.
         /// </summary>
-        [Export] private float _fadeInDuration = 0.05f;
+        [Export]
+        private float _fadeInDuration = 0.05f;
 
         /// <summary>
         /// Seconds to fade back to transparent.
         /// </summary>
-        [Export] private float _fadeOutDuration = 0.5f;
-
-        /// <summary>
-        /// Overlay layer: above gameplay and HUD, below the scene transition fade (128).
-        /// </summary>
-        private const int OverlayLayerIndex = 100;
+        [Export]
+        private float _fadeOutDuration = 0.5f;
 
         /// <summary>
         /// Full-screen rectangle whose opacity is animated.

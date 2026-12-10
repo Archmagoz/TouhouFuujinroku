@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b6la2jobdl0tv"]
 
 [ext_resource type="Texture2D" uid="uid://jveli1y7vv" path="res://Entities/PlayableCharacters/Reimu/Assets/PlayableCharacters.png" id="1_70rho"]
-[ext_resource type="Script" uid="uid://c5fkupb13gquw" path="res://Entities/Projectile/Projectile.cs" id="1_r1q6k"]
+[ext_resource type="Script" uid="uid://c5fkupb13gquw" path="res://Entities/Projectiles/Projectile.cs" id="1_r1q6k"]
 [ext_resource type="PackedScene" uid="uid://dxj0lkshro5gy" path="res://Components/SpeedComponent.tscn" id="3_c0ix7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r1q6k"]

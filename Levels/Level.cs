@@ -1,12 +1,10 @@
 using Godot;
 
-using SystemDict = System.Collections.Generic.Dictionary<Godot.PackedScene, int>;
-
-using NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning;
-using NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Bosses;
-using NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters.Reimu;
-using NighthalkCoven.TouhouFuujinroku.Entities.Projectile;
 using NighthalkCoven.TouhouFuujinroku.Global.Controllers;
+using NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Bosses;
+using NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning;
+using NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters;
+using NighthalkCoven.TouhouFuujinroku.Entities.Projectiles;
 using NighthalkCoven.TouhouFuujinroku.UI.Hud;
 
 namespace NighthalkCoven.TouhouFuujinroku.Levels
@@ -17,55 +15,53 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels
     public abstract partial class Level : Node2D
     {
         /// <summary>
-        /// Plays the level's enemy script. The level only chooses WHICH script runs.
+        /// Executes the timeline returned by <see cref="CreateWaveScript"/>.
         /// </summary>
         [ExportGroup("Level Nodes")]
-        [Export] private WaveDirector _waveDirector;
+        [Export]
+        private WaveDirector _waveDirector;
+
+        /// <summary>
+        /// Level-scoped pool shared by player and enemy weapons.
+        /// </summary>
+        [Export]
+        private ProjectilePool _projectilePool;
 
         /// <summary>
         /// Playable character. Optional. Queried once for the initial lives, then observed through its
         /// <c>LivesChanged</c> signal (connected in the editor).
         /// </summary>
-        [Export] private Reimu _player;
-
-        /// <summary>
-        /// Single entry point for everything displayed on the HUD. Optional. The level never reaches into its widgets.
-        /// </summary>
-        [Export] private Hud _hud;
-
-        /// <summary>
-        /// Level-scoped pool shared by player and enemy weapons.
-        /// </summary>
-        [Export] private ProjectilePool _projectilePool;
+        [Export]
+        private PlayableCharacter _player;
 
         /// <summary>
         /// Optional boss present in the level. Bosses use the same projectile pool as regular enemies.
         /// </summary>
-        [Export] private Boss _boss;
+        [Export]
+        private Boss _boss;
 
-        /// <summary>Player bullet prefab, prewarmed in the projectile pool.</summary>
+        /// <summary>
+        /// Single entry point for everything displayed on the HUD. Optional. The level never reaches into its widgets.
+        /// </summary>
+        [Export]
+        private Hud _hud;
+
+        /// <summary>Projectile scenes and the number of inactive instances to create for each at startup.</summary>
         [ExportGroup("Projectile Pool Prewarm")]
-        [Export] private PackedScene _reimuBulletPrefab;
-
-        /// <summary>Common enemy bullet prefab, prewarmed in the projectile pool.</summary>
-        [Export] private PackedScene _greenDotBulletPrefab;
-
-        /// <summary>Inactive player bullets created up front. The player fires fast, so this is usually high.</summary>
-        [Export] private int _reimuBulletPoolSize = 128;
-
-        /// <summary>Inactive common enemy bullets created up front. Raise it for levels that put many enemies on screen at once.</summary>
-        [Export] private int _greenDotBulletPoolSize = 128;
+        [Export]
+        private Godot.Collections.Dictionary<PackedScene, int> _projectilePrewarm = [];
 
         /// <summary>
         /// Seconds before leaving after the boss dies, or after the final spawn in levels without a boss.
         /// </summary>
         [ExportGroup("Clear Timing")]
-        [Export] private float _clearDelay = 6f;
+        [Export]
+        private float _clearDelay = 6f;
 
         public override void _Ready()
         {
             MenuAudioController.Instance.StopMusic();
-            PrewarmProjectilePool();
+            _projectilePool.Initialize(_projectilePrewarm);
             _player?.SetProjectilePool(_projectilePool);
             _boss?.SetProjectilePool(_projectilePool);
 
@@ -85,17 +81,9 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels
         /// </summary>
         protected virtual void LeaveLevel() => SceneController.Instance.TransitionTo(Scene.MainMenu);
 
-        private void OnPlayerLivesChanged(int current)
-        {
-            if (_hud == null) return;
+        private void OnPlayerLivesChanged(int current) => _hud?.ReportLives(current);
 
-            _hud.ReportLives(current);
-        }
-
-        private void OnGameOver()
-        {
-            LeaveLevel();
-        }
+        private void OnGameOver() => LeaveLevel();
 
         /// <summary>
         /// Clears remaining projectiles before enabling a boss staged with disabled processing.
@@ -133,21 +121,6 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels
             if (!IsInstanceValid(this) || !IsInsideTree()) return;
 
             LeaveLevel();
-        }
-
-        /// <summary>
-        /// Populates the projectile pool with inactive instances of each prefab, so the first shots
-        /// do not allocate during gameplay.
-        /// </summary>
-        private void PrewarmProjectilePool()
-        {
-            var prewarmConfig = new SystemDict
-            {
-                { _reimuBulletPrefab, _reimuBulletPoolSize },
-                { _greenDotBulletPrefab, _greenDotBulletPoolSize }
-            };
-
-            _projectilePool.Initialize(prewarmConfig);
         }
 
         /// <summary>

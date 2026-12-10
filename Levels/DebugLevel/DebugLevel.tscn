@@ -3,15 +3,16 @@
 [ext_resource type="Script" uid="uid://di8lk710vvgtk" path="res://Levels/DebugLevel/DebugLevel.cs" id="1_r64kg"]
 [ext_resource type="PackedScene" uid="uid://b6la2jobdl0tv" path="res://Entities/PlayableCharacters/Reimu/ReimuProjectile.tscn" id="2_amjf5"]
 [ext_resource type="PackedScene" uid="uid://bltjhi4vk5tf3" path="res://Entities/Enemies/Projectiles/GreenDot.tscn" id="3_axnee"]
+[ext_resource type="PackedScene" uid="uid://b6ujcbh1esqmc" path="res://Entities/Enemies/Projectiles/RedDot.tscn" id="4_4i2cl"]
 [ext_resource type="PackedScene" uid="uid://ldiv54j5b0m3" path="res://Entities/PlayableCharacters/Reimu/Reimu.tscn" id="5_n0rhh"]
 [ext_resource type="PackedScene" uid="uid://chl47sroglray" path="res://Entities/Enemies/Spawning/WaveDirector.tscn" id="5_r64kg"]
 [ext_resource type="AudioStream" uid="uid://dcbtytkoeudq4" path="res://Levels/Level01/Assets/Level01Soundtrack.ogg" id="6_4i2cl"]
-[ext_resource type="PackedScene" uid="uid://bc6ya2toky3oe" path="res://Levels/Tools/PlayFieldClearer.tscn" id="7_axnee"]
+[ext_resource type="PackedScene" uid="uid://c20a3y6bcxa7s" path="res://Levels/Tools/PlayfieldClearer.tscn" id="7_axnee"]
 [ext_resource type="PackedScene" uid="uid://cljfb1nrmidxw" path="res://UI/Hud/Hud.tscn" id="7_ljaqd"]
 [ext_resource type="PackedScene" uid="uid://b5rqan2nxnd3j" path="res://Levels/Level01/Assets/Background.tscn" id="8_n0rhh"]
 [ext_resource type="PackedScene" uid="uid://dr1xqi874edgh" path="res://Entities/Enemies/GenericEnemies/Fairies/SmallFairy.tscn" id="9_kpwub"]
-[ext_resource type="PackedScene" uid="uid://66mmcvf5xih1" path="res://Entities/Projectile/ProjectilePool.tscn" id="10_amjf5"]
-[ext_resource type="PackedScene" uid="uid://chlonc6jy2if0" path="res://UI/Menu/PauseMenu/PauseMenu.tscn" id="11_1ro0i"]
+[ext_resource type="PackedScene" uid="uid://66mmcvf5xih1" path="res://Entities/Projectiles/ProjectilePool.tscn" id="10_amjf5"]
+[ext_resource type="PackedScene" uid="uid://chlonc6jy2if0" path="res://UI/Menus/PauseMenu/PauseMenu.tscn" id="11_1ro0i"]
 [ext_resource type="PackedScene" uid="uid://br0xs61i5sfab" path="res://Entities/Enemies/Bosses/Cirno/Cirno.tscn" id="13_n0rhh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3beo8"]
@@ -30,8 +31,11 @@ _player = NodePath("Reimu")
 _hud = NodePath("Hud")
 _projectilePool = NodePath("ProjectilePool")
 _boss = NodePath("Cirno")
-_reimuBulletPrefab = ExtResource("2_amjf5")
-_greenDotBulletPrefab = ExtResource("3_axnee")
+_projectilePrewarm = Dictionary[PackedScene, int]({
+ExtResource("2_amjf5"): 128,
+ExtResource("3_axnee"): 128,
+ExtResource("4_4i2cl"): 128
+})
 
 [node name="ProjectilePool" parent="." unique_id=93427511 instance=ExtResource("10_amjf5")]
 

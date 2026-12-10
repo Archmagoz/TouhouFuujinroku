@@ -1,7 +1,7 @@
-using Godot;
-
-using System;
 using System.Collections.Generic;
+using System;
+
+using Godot;
 
 namespace NighthalkCoven.TouhouFuujinroku.Global.Settings.Audio
 {
@@ -46,7 +46,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Global.Settings.Audio
         /// Name of the audio bus of each channel. Every player of a channel must be routed to its bus,
         /// and the buses are created in the editor's Audio panel.
         /// </summary>
-        private static readonly Dictionary<VolumeChannel, string> _busNames = new()
+        private static readonly Dictionary<VolumeChannel, string> BusNames = new()
         {
             { VolumeChannel.Bgm, "BGM" },
             { VolumeChannel.Se,  "SE" },
@@ -55,7 +55,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Global.Settings.Audio
         /// <summary>
         /// Key under which the volume of each channel is stored in the settings file.
         /// </summary>
-        private static readonly Dictionary<VolumeChannel, string> _settingsKeys = new()
+        private static readonly Dictionary<VolumeChannel, string> SettingsKeys = new()
         {
             { VolumeChannel.Bgm, "bgm_volume" },
             { VolumeChannel.Se,  "se_volume" },
@@ -82,7 +82,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Global.Settings.Audio
             foreach (var channel in Enum.GetValues<VolumeChannel>())
             {
                 if (hasFile)
-                    _volumes[channel] = Mathf.Clamp(config.GetValue(Section, _settingsKeys[channel], MaxVolume).AsInt32(), 0, MaxVolume);
+                    _volumes[channel] = Mathf.Clamp(config.GetValue(Section, SettingsKeys[channel], MaxVolume).AsInt32(), 0, MaxVolume);
 
                 ApplyVolume(channel);
             }
@@ -110,7 +110,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Global.Settings.Audio
         /// <param name="channel">Channel whose bus should be updated.</param>
         private static void ApplyVolume(VolumeChannel channel)
         {
-            string busName = _busNames[channel];
+            string busName = BusNames[channel];
             int bus = AudioServer.GetBusIndex(busName);
 
             if (bus < 0)
@@ -137,7 +137,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Global.Settings.Audio
             config.Load(SettingsPath);
 
             foreach (var (channel, volume) in _volumes)
-                config.SetValue(Section, _settingsKeys[channel], volume);
+                config.SetValue(Section, SettingsKeys[channel], volume);
 
             Error error = config.Save(SettingsPath);
             if (error != Error.Ok)

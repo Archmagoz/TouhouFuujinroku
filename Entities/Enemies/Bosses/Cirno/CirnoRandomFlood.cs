@@ -4,34 +4,37 @@ using NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Weapons;
 
 namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Bosses.Cirno
 {
-	/// <summary>Cirno's chaotic spell: releases a dense ring of bullets with a changing random phase.</summary>
-	[GlobalClass]
-	public partial class CirnoRandomFlood : EnemyWeapon
-	{
-		[ExportGroup("Flood Pattern")]
-		[Export] private int _projectilesPerFlood = 30;
-		[Export] private float _randomSpread = 0.35f;
+    /// <summary>Cirno's chaotic spell: releases a dense ring of bullets with a changing random phase.</summary>
+    [GlobalClass]
+    public partial class CirnoRandomFlood : EnemyWeapon
+    {
+        [ExportGroup("Flood Pattern")]
+        [Export]
+        private int _projectilesPerFlood = 30;
 
-		private readonly RandomNumberGenerator _random = new();
+        [Export]
+        private float _randomSpread = 0.35f;
 
-		public override void _Ready()
-		{
-			base._Ready();
+        private readonly RandomNumberGenerator _random = new();
 
-			_random.Randomize();
+        public override void _Ready()
+        {
+            base._Ready();
 
-			ResetShotQuota(int.MaxValue);
-		}
+            _random.Randomize();
 
-		protected override void Fire(PackedScene prefab)
-		{
-			float phase = _random.RandfRange(0f, Mathf.Tau);
-			for (int i = 0; i < _projectilesPerFlood; i++)
-			{
-				float angle = phase + Mathf.Tau * i / _projectilesPerFlood
-					+ _random.RandfRange(-_randomSpread, _randomSpread);
-				ProjectilePool?.Rent(prefab, GlobalPosition, angle);
-			}
-		}
-	}
+            ResetShotQuota(int.MaxValue);
+        }
+
+        protected override void Fire(PackedScene prefab)
+        {
+            float phase = _random.RandfRange(0f, Mathf.Tau);
+            for (int i = 0; i < _projectilesPerFlood; i++)
+            {
+                float angle = phase + Mathf.Tau * i / _projectilesPerFlood
+                    + _random.RandfRange(-_randomSpread, _randomSpread);
+                ProjectilePool?.Rent(prefab, GlobalPosition, angle);
+            }
+        }
+    }
 }

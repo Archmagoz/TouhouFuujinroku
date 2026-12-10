@@ -8,7 +8,6 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
     /// </summary>
     public abstract class WaveScript
     {
-
         /// <summary>Events collected while <see cref="Compose"/> runs.</summary>
         private readonly List<WaveEvent> _events = [];
 

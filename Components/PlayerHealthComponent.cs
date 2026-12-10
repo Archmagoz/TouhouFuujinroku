@@ -13,31 +13,36 @@ namespace NighthalkCoven.TouhouFuujinroku.Components
         /// Not emitted on initialization, so listeners should read <see cref="CurrentLives"/> once when connecting.
         /// </summary>
         /// <param name="current">Remaining lives after the change.</param>
-        [Signal] public delegate void LivesChangedEventHandler(int current);
+        [Signal]
+        public delegate void LivesChangedEventHandler(int current);
 
         /// <summary>
         /// Emitted after the respawn delay, once health has been fully restored.
         /// </summary>
-        [Signal] public delegate void RespawnedEventHandler();
+        [Signal]
+        public delegate void RespawnedEventHandler();
 
         /// <summary>
         /// Emitted when the last life is lost. No respawn follows and the entity stays dead
         /// until <see cref="Restart"/> is called.
         /// </summary>
-        [Signal] public delegate void GameOverEventHandler();
+        [Signal]
+        public delegate void GameOverEventHandler();
 
         /// <summary>
         /// Number of lives the player starts with, assigned via the editor.
         /// Also the baseline restored by <see cref="Restart"/>. Clamped to at least 1 on ready.
         /// </summary>
         [ExportGroup("Lives and Respawn")]
-        [Export] public int MaxLives { get; private set; } = 5;
+        [Export]
+        public int MaxLives { get; private set; } = 5;
 
         /// <summary>
         /// Seconds the entity stays dead before reviving, assigned via the editor.
         /// Negative values are treated as zero.
         /// </summary>
-        [Export] public float RespawnDelay { get; private set; } = 1.5f;
+        [Export]
+        public float RespawnDelay { get; private set; } = 1.5f;
 
         /// <summary>
         /// Runtime lives state, managed exclusively by this component.

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bj2q78ktn0k6h"]
+
+[ext_resource type="Script" uid="uid://dfcb1w1vs3ljl" path="res://Entities/Enemies/Weapons/SpiralWeapon.cs" id="1"]
+[ext_resource type="PackedScene" uid="uid://b6ujcbh1esqmc" path="res://Entities/Enemies/Projectiles/RedDot.tscn" id="2_qtgsw"]
+[ext_resource type="AudioStream" uid="uid://cxu5am01eiop" path="res://Entities/Enemies/Assets/GenericShotSFX.wav" id="3_fxq70"]
+
+[node name="SpiralWeapon" type="Node2D" unique_id=263670395 node_paths=PackedStringArray("_shotSound")]
+script = ExtResource("1")
+_bulletPrefab = ExtResource("2_qtgsw")
+_fireRate = 0.8
+_shotSound = NodePath("ShotSound")
+
+[node name="ShotSound" type="AudioStreamPlayer2D" parent="." unique_id=1883747905]
+stream = ExtResource("3_fxq70")
+volume_db = -8.0
+bus = &"SE"

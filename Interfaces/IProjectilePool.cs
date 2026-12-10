@@ -1,6 +1,6 @@
 using Godot;
 
-using NighthalkCoven.TouhouFuujinroku.Entities.Projectile;
+using NighthalkCoven.TouhouFuujinroku.Entities.Projectiles;
 
 namespace NighthalkCoven.TouhouFuujinroku.Interfaces
 {
@@ -10,7 +10,6 @@ namespace NighthalkCoven.TouhouFuujinroku.Interfaces
     /// </summary>
     public interface IProjectilePool
     {
-
         /// <summary>
         /// Activates a projectile at the requested position and angle.
         /// </summary>

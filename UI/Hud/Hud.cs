@@ -1,5 +1,8 @@
 using Godot;
 
+using NighthalkCoven.TouhouFuujinroku.UI.Hud.Lives;
+using NighthalkCoven.TouhouFuujinroku.UI.Hud.Score;
+
 namespace NighthalkCoven.TouhouFuujinroku.UI.Hud
 {
     /// <summary>
@@ -10,13 +13,15 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Hud
         /// <summary>
         /// Widget that displays and accumulates the player's score.
         /// </summary>
-        [ExportGroup("HUD Widgets")]
-        [Export] private Score.Score _score;
+        [ExportGroup("Hud Widgets")]
+        [Export]
+        private ScoreDisplay _score;
 
         /// <summary>
         /// Widget that displays the player's remaining lives as stars.
         /// </summary>
-        [Export] private Lives.Lives _lives;
+        [Export]
+        private LivesDisplay _lives;
 
         public void ReportScore(long points) => _score.AddScore(points);
 

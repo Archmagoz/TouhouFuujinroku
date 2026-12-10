@@ -13,23 +13,27 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Weapons
         /// Projectile scene passed to the firing pattern when a shot is accepted.
         /// </summary>
         [ExportGroup("Firing")]
-        [Export] private PackedScene _bulletPrefab;
+        [Export]
+        private PackedScene _bulletPrefab;
 
         /// <summary>
         /// Total shots fired before this weapon goes silent. A value of 0 disables the weapon.
         /// </summary>
-        [Export] private int _shotCount;
+        [Export]
+        private int _shotCount;
 
         /// <summary>
         /// Seconds between shots.
         /// </summary>
-        [Export] private float _fireRate;
+        [Export]
+        private float _fireRate;
 
         /// <summary>
         /// Optional audio player used by the default shot playback.
         /// </summary>
         [ExportGroup("Shot Audio")]
-        [Export] private AudioStreamPlayer2D _shotSound;
+        [Export]
+        private AudioStreamPlayer2D _shotSound;
 
         /// <summary>Projectile configured by the scene, exposed to firing patterns.</summary>
         protected PackedScene BulletPrefab => _bulletPrefab;
@@ -58,8 +62,6 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Weapons
         /// </summary>
         private float _cooldown;
 
-        public void SetProjectilePool(IProjectilePool projectilePool) => ProjectilePool = projectilePool;
-
         public override void _Ready()
         {
             _remainingShots = _shotCount;
@@ -70,12 +72,14 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Weapons
             if (_cooldown > 0f) _cooldown -= (float)delta;
         }
 
+        public void SetProjectilePool(IProjectilePool projectilePool) => ProjectilePool = projectilePool;
+
         /// <summary>
         /// Consumes one unit of the shot quota and starts the cooldown only when the weapon can fire.
         /// </summary>
         public virtual void TryFire()
         {
-            if (_remainingShots <= 0 || _cooldown > 0f || _bulletPrefab == null) return;
+            if (!ReadyToFire) return;
 
             _cooldown = _fireRate;
             _remainingShots--;
