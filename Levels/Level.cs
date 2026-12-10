@@ -1,4 +1,5 @@
 using Godot;
+using Godot.Collections;
 
 using NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Bosses;
 using NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning;
@@ -43,7 +44,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels
 
         /// <summary>Projectile scenes and the number of inactive instances to create for each at startup.</summary>
         [ExportGroup("Projectile Pool Prewarm")]
-        [Export] private Godot.Collections.Dictionary<PackedScene, int> _projectilePrewarm = [];
+        [Export] private Dictionary<PackedScene, int> _projectilePrewarm = [];
 
         /// <summary>
         /// Seconds before leaving after the boss dies, or after the final spawn in levels without a boss.
