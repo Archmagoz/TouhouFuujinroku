@@ -3,8 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://bpo2qsweic4wa" path="res://Entities/Enemies/Bosses/Cirno/Assets/Cirno.png" id="1_pn5w4"]
 [ext_resource type="PackedScene" uid="uid://qnkfyeixmb6m" path="res://Components/HealthComponent.tscn" id="2_health"]
 [ext_resource type="Script" uid="uid://dr3xcceksbdlk" path="res://Entities/Enemies/Bosses/Cirno/Cirno.cs" id="3_cirno"]
-[ext_resource type="PackedScene" path="res://Entities/Enemies/Bosses/Cirno/CirnoShotgun.tscn" id="4_shotgun"]
-[ext_resource type="PackedScene" path="res://Entities/Enemies/Bosses/Cirno/CirnoRandomFlood.tscn" id="5_flood"]
+[ext_resource type="PackedScene" uid="uid://nyrhs1ujbbth" path="res://Entities/Enemies/Bosses/Cirno/CirnoShotgun.tscn" id="4_shotgun"]
+[ext_resource type="PackedScene" uid="uid://clfg5xr73mynj" path="res://Entities/Enemies/Bosses/Cirno/CirnoRandomFlood.tscn" id="5_flood"]
 [ext_resource type="PackedScene" uid="uid://dn4gdcy8yree5" path="res://Components/DamageFlashComponent.tscn" id="7_flash"]
 
 [sub_resource type="Animation" id="Animation_xcw1q"]

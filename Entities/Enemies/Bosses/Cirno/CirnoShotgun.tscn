@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://nyrhs1ujbbth"]
 
 [ext_resource type="Script" uid="uid://m2y5ngbnoikr" path="res://Entities/Enemies/Bosses/Cirno/CirnoShotgun.cs" id="1_weapon"]
 [ext_resource type="PackedScene" uid="uid://bltjhi4vk5tf3" path="res://Entities/Enemies/Projectiles/GreenDot.tscn" id="2_bullet"]
@@ -11,7 +11,7 @@ _bulletPrefab = ExtResource("2_bullet")
 _fireRate = 1.1
 _shotSound = NodePath("ShotSound")
 
-[node name="ShotSound" type="AudioStreamPlayer2D" parent="."]
+[node name="ShotSound" type="AudioStreamPlayer2D" parent="." unique_id=503279575]
 stream = ExtResource("3_sound")
 volume_db = -8.0
 bus = &"SE"
