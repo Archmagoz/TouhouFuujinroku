@@ -1,33 +1,17 @@
 using Godot;
 
 using TouhouFuujinroku.Entities.Enemies.Spawning;
-using TouhouFuujinroku.Entities.PlayableCharacters.Reimu;
 using TouhouFuujinroku.Entities.Projectile;
 
 namespace TouhouFuujinroku.Levels.Tools
 {
     /// <summary>
-    /// Clears the playfield and plays a full-screen flash whenever the player dies.
-    /// Every enemy is removed and every projectile is returned to the pool, so the player
-    /// respawns into an empty screen.
-    /// <para>
-    /// Reusable in any level: add the node to the scene and assign the required references.
-    /// The overlay is created automatically.
-    /// The flash can also be triggered from any script through <see cref="Flash"/>.
-    /// </para>
+    /// Connect the player death signal in the level scene to cancel active spawns, return projectiles and flash the overlay.
     /// </summary>
     [GlobalClass]
     public partial class PlayfieldClearer : CanvasLayer
     {
-        /// <summary>
-        /// Player whose death triggers the clear and flash.
-        /// </summary>
         [ExportGroup("Dependencies")]
-        [Export] private Reimu _reimu;
-
-        /// <summary>
-        /// Director that owns the level's enemies.
-        /// </summary>
         [Export] private WaveDirector _waveDirector;
 
         /// <summary>
@@ -72,43 +56,20 @@ namespace TouhouFuujinroku.Levels.Tools
         /// </summary>
         private Tween _tween;
 
-        /// <summary>
-        /// Builds the flash overlay and subscribes to the death event if a player is assigned.
-        /// </summary>
         public override void _Ready()
         {
             Layer = OverlayLayerIndex;
 
             BuildOverlay();
-
-            if (_reimu != null)
-                _reimu.Died += OnPlayerDied;
         }
 
-        /// <summary>
-        /// Disconnects the death handler and stops any active overlay animation.
-        /// </summary>
         public override void _ExitTree()
         {
-            if (IsInstanceValid(_reimu))
-                _reimu.Died -= OnPlayerDied;
-
             _tween?.Kill();
         }
 
         /// <summary>
-        /// Handles the player's death. Defers the clear because death can occur inside
-        /// a collision callback, where changing collision state is restricted.
-        /// </summary>
-        private void OnPlayerDied()
-        {
-            Flash();
-            Callable.From(ClearPlayfield).CallDeferred();
-        }
-
-        /// <summary>
-        /// Plays the flash. An existing flash is restarted from transparent.
-        /// Can also be called manually, for example when activating a bomb.
+        /// Restarts the overlay animation from zero opacity when called during an active flash.
         /// </summary>
         public void Flash()
         {
@@ -135,16 +96,20 @@ namespace TouhouFuujinroku.Levels.Tools
             .SetTrans(Tween.TransitionType.Quad)
             .SetEase(Tween.EaseType.Out);
 
-            // Hide the overlay when finished to avoid unnecessary drawing.
             _tween.TweenCallback(
                 Callable.From(() => _overlay.Visible = false)
             );
         }
 
         /// <summary>
-        /// Cancels the current wave, removes every enemy, and returns every projectile,
-        /// including the player's, to the pool.
+        /// Defers the playfield clear because Godot restricts collision changes while flushing physics queries.
         /// </summary>
+        private void OnPlayerDied()
+        {
+            Flash();
+            Callable.From(ClearPlayfield).CallDeferred();
+        }
+
         private void ClearPlayfield()
         {
             _waveDirector.CancelCurrentWave();
@@ -153,9 +118,6 @@ namespace TouhouFuujinroku.Levels.Tools
             _projectilePool?.ReturnAll();
         }
 
-        /// <summary>
-        /// Creates a transparent, hidden, mouse-transparent rectangle covering the screen.
-        /// </summary>
         private void BuildOverlay()
         {
             _overlay = new ColorRect

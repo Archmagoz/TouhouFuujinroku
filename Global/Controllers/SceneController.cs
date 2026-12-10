@@ -43,15 +43,14 @@ namespace TouhouFuujinroku.Global.Controllers
 	public partial class SceneController : Node
 	{
 		/// <summary>
-		/// Raised on the main thread when a navigation request begins, with the target scene.
-		/// Useful for pausing gameplay, disabling input, and so on.
+		/// Emitted before fading out, with the target <see cref="Scene"/> identifier.
 		/// </summary>
-		public event Action<Scene> TransitionStarted;
+		[Signal] public delegate void TransitionStartedEventHandler(int scene);
 
 		/// <summary>
-		/// Raised on the main thread when navigation ends, successfully or not, with the target scene.
+		/// Emitted after transition cleanup, including failed navigation, with the target <see cref="Scene"/> identifier.
 		/// </summary>
-		public event Action<Scene> TransitionFinished;
+		[Signal] public delegate void TransitionFinishedEventHandler(int scene);
 
 		/// <summary>
 		/// Singleton instance, assigned in <c>_Ready</c> and cleared in <c>_ExitTree</c>.
@@ -69,6 +68,9 @@ namespace TouhouFuujinroku.Global.Controllers
 
 		/// <summary>Color of the transition overlay.</summary>
 		public Color FadeColor { get; set; } = Colors.Black;
+
+		/// <summary>True while a scene transition is in progress.</summary>
+		public bool IsTransitioning => _isTransitioning;
 
 		/// <summary>
 		/// Canvas layer of the fade overlay. High enough to draw above any gameplay or UI CanvasLayer.
@@ -113,12 +115,8 @@ namespace TouhouFuujinroku.Global.Controllers
 		/// <summary>True while a transition (or a quit) is running. Further requests are rejected.</summary>
 		private bool _isTransitioning;
 
-		/// <summary>True while a scene transition is in progress.</summary>
-		public bool IsTransitioning => _isTransitioning;
-
 		public override void _Ready()
 		{
-			// Enforce a single instance by evicting any duplicate that gets added to the tree.
 			if (Instance != null)
 			{
 				QueueFree();
@@ -141,7 +139,6 @@ namespace TouhouFuujinroku.Global.Controllers
 
 		public override void _ExitTree()
 		{
-			// Avoid leaving a dangling reference to a freed node.
 			if (Instance == this)
 				Instance = null;
 		}
@@ -160,6 +157,40 @@ namespace TouhouFuujinroku.Global.Controllers
 		/// <summary>Restarts the current scene with the same fade and busy guard as navigation.</summary>
 		public Task<bool> RestartSceneAsync() => ChangeSceneAsync(null);
 
+		/// <summary>Requests application shutdown after fading out.</summary>
+		public void QuitGame() => _ = QuitGameAsync();
+
+		/// <summary>Fades out and requests application shutdown. Returns false if busy or on failure.</summary>
+		public async Task<bool> QuitGameAsync()
+		{
+			if (_isTransitioning)
+				return false;
+
+			_isTransitioning = true;
+
+			try
+			{
+				ShowOverlay();
+				await FadeAsync(1f, FadeOutDuration);
+				GetTree().Quit();
+				return true;
+			}
+			catch (Exception e)
+			{
+				GD.PushError($"[SceneController] Could not quit: {e}");
+				EndTransition();
+				return false;
+			}
+		}
+
+		/// <summary>Requests a background load without transitioning.</summary>
+		public void Preload(Scene id) => _ = GetSceneAsync(id);
+
+		/// <summary>Waits for a background load and reports whether the scene is available.</summary>
+		public async Task<bool> PreloadAsync(Scene id) => await GetSceneAsync(id) is not null;
+
+		public override void _Input(InputEvent @event) => GetViewport().SetInputAsHandled();
+
 		private async Task<bool> ChangeSceneAsync(Scene? destination)
 		{
 			if (_isTransitioning)
@@ -173,7 +204,7 @@ namespace TouhouFuujinroku.Global.Controllers
 			{
 				ShowOverlay();
 				if (destination is Scene id)
-					TransitionStarted?.Invoke(id);
+					EmitSignal(SignalName.TransitionStarted, (int)id);
 
 				// Start loading before the fade so both can make progress together.
 				Task<PackedScene> loadTask = destination.HasValue ? GetSceneAsync(destination.Value) : null;
@@ -217,7 +248,7 @@ namespace TouhouFuujinroku.Global.Controllers
 				{
 					try
 					{
-						TransitionFinished?.Invoke(id);
+						EmitSignal(SignalName.TransitionFinished, (int)id);
 					}
 					catch (Exception e)
 					{
@@ -226,38 +257,6 @@ namespace TouhouFuujinroku.Global.Controllers
 				}
 			}
 		}
-
-		/// <summary>Requests application shutdown after fading out.</summary>
-		public void QuitGame() => _ = QuitGameAsync();
-
-		/// <summary>Fades out and requests application shutdown. Returns false if busy or on failure.</summary>
-		public async Task<bool> QuitGameAsync()
-		{
-			if (_isTransitioning)
-				return false;
-
-			_isTransitioning = true;
-
-			try
-			{
-				ShowOverlay();
-				await FadeAsync(1f, FadeOutDuration);
-				GetTree().Quit();
-				return true;
-			}
-			catch (Exception e)
-			{
-				GD.PushError($"[SceneController] Could not quit: {e}");
-				EndTransition();
-				return false;
-			}
-		}
-
-		/// <summary>Requests a background load without transitioning.</summary>
-		public void Preload(Scene id) => _ = GetSceneAsync(id);
-
-		/// <summary>Waits for a background load and reports whether the scene is available.</summary>
-		public async Task<bool> PreloadAsync(Scene id) => await GetSceneAsync(id) is not null;
 
 		/// <summary>
 		/// Returns a cached scene, joins a load already in progress, or starts a new one.
@@ -315,7 +314,6 @@ namespace TouhouFuujinroku.Global.Controllers
 					switch (status)
 					{
 						case ResourceLoader.ThreadLoadStatus.InProgress:
-							// Yield to the engine; resume next frame on the main thread.
 							await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
 							break;
 
@@ -405,8 +403,6 @@ namespace TouhouFuujinroku.Global.Controllers
 			SetProcessInput(false);
 		}
 
-		public override void _Input(InputEvent @event) => GetViewport().SetInputAsHandled();
-
 		/// <summary>
 		/// Animates the overlay alpha to the target value. Keeps running while the tree is paused.
 		/// </summary>
@@ -423,7 +419,6 @@ namespace TouhouFuujinroku.Global.Controllers
 
 			Tween tween = CreateTween();
 
-			// Keep animating even if the tree is paused.
 			tween.SetPauseMode(Tween.TweenPauseMode.Process);
 
 			tween.TweenProperty(_fadeRect, "color:a", targetAlpha, duration)

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c20nd4cbspcaf" path="res://Entities/Enemies/GenericEnemies/Weapons/SemiAutomaticRifle.cs" id="1"]
 [ext_resource type="PackedScene" uid="uid://bltjhi4vk5tf3" path="res://Entities/Enemies/GenericEnemies/Projectile/GreenDot.tscn" id="2_gj3vs"]
-[ext_resource type="AudioStream" uid="uid://cxu5am01eiop" path="res://Entities/Enemies/GenericEnemies/Projectile/Assets/GenericShotSFX.wav" id="2_tdmt6"]
+[ext_resource type="AudioStream" uid="uid://cxu5am01eiop" path="res://Entities/Enemies/Assets/GenericShotSFX.wav" id="2_tdmt6"]
 
 [node name="SemiAutomaticRifle" type="Node2D" unique_id=589009247 node_paths=PackedStringArray("_shotSound")]
 script = ExtResource("1")

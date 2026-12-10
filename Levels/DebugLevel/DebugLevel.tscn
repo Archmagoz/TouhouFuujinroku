@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bltjhi4vk5tf3" path="res://Entities/Enemies/GenericEnemies/Projectile/GreenDot.tscn" id="3_axnee"]
 [ext_resource type="PackedScene" uid="uid://ldiv54j5b0m3" path="res://Entities/PlayableCharacters/Reimu/Reimu.tscn" id="5_n0rhh"]
 [ext_resource type="PackedScene" uid="uid://chl47sroglray" path="res://Entities/Enemies/Spawning/WaveDirector.tscn" id="5_r64kg"]
-[ext_resource type="AudioStream" uid="uid://r55uke54y2vk" path="res://Levels/DebugLevel/Assets/DebugLevelSoundtrack.ogg" id="6_4i2cl"]
+[ext_resource type="AudioStream" uid="uid://dcbtytkoeudq4" path="res://Levels/Level01/Assets/Level01Soundtrack.ogg" id="6_4i2cl"]
 [ext_resource type="PackedScene" uid="uid://bc6ya2toky3oe" path="res://Levels/Tools/PlayFieldClearer.tscn" id="7_axnee"]
 [ext_resource type="PackedScene" uid="uid://cljfb1nrmidxw" path="res://UI/Hud/Hud.tscn" id="7_ljaqd"]
 [ext_resource type="PackedScene" uid="uid://b5rqan2nxnd3j" path="res://Levels/Level01/Assets/Background.tscn" id="8_n0rhh"]
@@ -41,8 +41,7 @@ _enemyPrefabs = Dictionary[String, PackedScene]({
 "generic": ExtResource("9_kpwub")
 })
 
-[node name="PlayfieldClearer" parent="." unique_id=246317081 node_paths=PackedStringArray("_reimu", "_waveDirector", "_projectilePool") instance=ExtResource("7_axnee")]
-_reimu = NodePath("../Reimu")
+[node name="PlayfieldClearer" parent="." unique_id=246317081 node_paths=PackedStringArray("_waveDirector", "_projectilePool") instance=ExtResource("7_axnee")]
 _waveDirector = NodePath("../WaveDirector")
 _projectilePool = NodePath("../ProjectilePool")
 
@@ -101,5 +100,9 @@ position = Vector2(-104, -158)
 _horizontalRange = 100.0
 _movementSpeed = 0.8
 
+[connection signal="AllEnemiesCleared" from="WaveDirector" to="." method="OnEnemiesCleared"]
+[connection signal="EnemyDefeated" from="WaveDirector" to="." method="OnEnemyDefeated"]
+[connection signal="Died" from="Reimu" to="PlayfieldClearer" method="OnPlayerDied"]
 [connection signal="GameOver" from="Reimu" to="." method="OnGameOver"]
 [connection signal="LivesChanged" from="Reimu" to="." method="OnPlayerLivesChanged"]
+[connection signal="Died" from="Cirno" to="." method="OnBossDefeated"]

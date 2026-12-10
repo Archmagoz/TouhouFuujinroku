@@ -1,8 +1,7 @@
 namespace TouhouFuujinroku.Entities.Enemies.Spawning
 {
     /// <summary>
-    /// Immutable description of a single scripted spawn group.
-    /// Pure data: it knows nothing about nodes, prefabs, or the scene tree.
+    /// Describes a group of enemies that share a trajectory and spawn interval.
     /// </summary>
     /// <param name="Time">Time in seconds, since the script started, when the group starts spawning.</param>
     /// <param name="Count">Number of enemies in the group.</param>

@@ -11,7 +11,7 @@ namespace TouhouFuujinroku.Entities.Enemies.Spawning
     /// enemies enter and leave the playfield (e.g. x = -0.1 is just past the left edge).
     /// </para>
     /// <para>
-    /// A pattern is lazy: it only becomes world-space points when <see cref="GetPoints"/> is called
+    /// A pattern is lazy: it only becomes level-local points when <see cref="GetPoints"/> is called
     /// with the actual playfield rectangle. Lengths such as radii and amplitudes are fractions of the
     /// playfield's smaller side, so circles stay circular regardless of the aspect ratio.
     /// </para>
@@ -28,19 +28,10 @@ namespace TouhouFuujinroku.Entities.Enemies.Spawning
         private readonly Func<Rect2, Vector2[]> _generator;
 
         /// <summary>
-        /// Creates a pattern from a deferred point generator. Use the static factories instead.
-        /// </summary>
-        /// <param name="generator">Function mapping a playfield rectangle to world-space points.</param>
-        private PathPattern(Func<Rect2, Vector2[]> generator)
-        {
-            _generator = generator;
-        }
-
-        /// <summary>
-        /// Resolves the pattern into world-space points for the given playfield.
+        /// Resolves the pattern into level-local points for the given playfield.
         /// </summary>
         /// <param name="playfield">Rectangle, in level-local coordinates, that normalized points are mapped onto.</param>
-        /// <returns>Ordered world-space points describing the trajectory.</returns>
+        /// <returns>Ordered level-local points describing the trajectory.</returns>
         public Vector2[] GetPoints(Rect2 playfield) => _generator(playfield);
 
         /// <summary>
@@ -72,7 +63,7 @@ namespace TouhouFuujinroku.Entities.Enemies.Spawning
         /// <param name="waypoints">Ordered waypoints, in playfield-normalized coordinates.</param>
         public static PathPattern Polyline(params Vector2[] waypoints)
         {
-            // Defensive copy — the caller's array must not be able to mutate the pattern later.
+            // Snapshot the waypoints so caller mutations cannot change a scheduled trajectory.
             var copy = (Vector2[])waypoints.Clone();
 
             return new PathPattern(playfield =>
@@ -154,12 +145,11 @@ namespace TouhouFuujinroku.Entities.Enemies.Spawning
             });
         }
 
-        /// <summary>
-        /// Maps a playfield-normalized coordinate into world space.
-        /// </summary>
-        /// <param name="normalized">Point in playfield-normalized coordinates.</param>
-        /// <param name="playfield">Rectangle the point is mapped onto.</param>
-        /// <returns>The corresponding world-space point.</returns>
+        private PathPattern(Func<Rect2, Vector2[]> generator)
+        {
+            _generator = generator;
+        }
+
         private static Vector2 ToWorld(Vector2 normalized, Rect2 playfield)
         {
             return playfield.Position + normalized * playfield.Size;

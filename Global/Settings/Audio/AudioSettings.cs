@@ -88,11 +88,6 @@ namespace TouhouFuujinroku.Global.Settings.Audio
             }
         }
 
-        /// <summary>
-        /// Gets the current volume of a channel.
-        /// </summary>
-        /// <param name="channel">Channel to query.</param>
-        /// <returns>Volume percentage, from 0 to <see cref="MaxVolume"/>.</returns>
         public static int GetVolume(VolumeChannel channel) => _volumes[channel];
 
         /// <summary>

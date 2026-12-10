@@ -32,9 +32,6 @@ namespace TouhouFuujinroku.Levels.Level01
         /// </summary>
         private const float OffBottom = 1.1f;
 
-        /// <summary>
-        /// Builds the stage schedule by composing its waves in order.
-        /// </summary>
         protected override void Compose()
         {
             Wave01();

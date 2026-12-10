@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://m2y5ngbnoikr" path="res://Entities/Enemies/Bosses/Cirno/CirnoShotgun.cs" id="1_weapon"]
 [ext_resource type="PackedScene" uid="uid://bltjhi4vk5tf3" path="res://Entities/Enemies/GenericEnemies/Projectile/GreenDot.tscn" id="2_bullet"]
-[ext_resource type="AudioStream" uid="uid://cxu5am01eiop" path="res://Entities/Enemies/GenericEnemies/Projectile/Assets/GenericShotSFX.wav" id="3_sound"]
+[ext_resource type="AudioStream" uid="uid://cxu5am01eiop" path="res://Entities/Enemies/Assets/GenericShotSFX.wav" id="3_sound"]
 
 [node name="CirnoShotgun" type="Node2D" unique_id=700782406 node_paths=PackedStringArray("_shotSound")]
 script = ExtResource("1_weapon")

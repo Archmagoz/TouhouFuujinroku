@@ -123,3 +123,9 @@ offset_bottom = 375.0
 texture_normal = SubResource("AtlasTexture_b57bx")
 
 [connection signal="pressed" from="BtnQuit" to="." method="OnQuitPressed"]
+[connection signal="pressed" from="BtnSeVolume" to="BtnSeVolume" method="OnPressed"]
+[connection signal="focus_entered" from="BtnSeVolume" to="BtnSeVolume" method="Refresh"]
+[connection signal="focus_exited" from="BtnSeVolume" to="BtnSeVolume" method="Refresh"]
+[connection signal="pressed" from="BtnBgmVolume" to="BtnBgmVolume" method="OnPressed"]
+[connection signal="focus_entered" from="BtnBgmVolume" to="BtnBgmVolume" method="Refresh"]
+[connection signal="focus_exited" from="BtnBgmVolume" to="BtnBgmVolume" method="Refresh"]

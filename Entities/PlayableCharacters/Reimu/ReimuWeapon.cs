@@ -106,10 +106,6 @@ namespace TouhouFuujinroku.Entities.PlayableCharacters.Reimu
 		/// </summary>
 		private IProjectilePool _projectilePool;
 
-		/// <summary>
-		/// Assigns the pool used when firing.
-		/// </summary>
-		/// <param name="projectilePool">The pool from which the weapon rents projectiles.</param>
 		public void SetProjectilePool(IProjectilePool projectilePool) => _projectilePool = projectilePool;
 
 		/// <summary>
@@ -117,7 +113,6 @@ namespace TouhouFuujinroku.Entities.PlayableCharacters.Reimu
 		/// </summary>
 		public override void _Ready()
 		{
-			// Cache sprites and their editor offsets as the normal formation.
 			foreach (var child in GetChildren())
 				if (child is Sprite2D sprite)
 					_sprites.Add(sprite);
@@ -129,12 +124,10 @@ namespace TouhouFuujinroku.Entities.PlayableCharacters.Reimu
 
 			for (int i = 0; i < count; i++)
 			{
-				// Bake each sprite's editor position as its resting offset.
 				_normalOffsets[i] = _sprites[i].Position;
 				_offsets[i] = _normalOffsets[i];
 				_positions[i] = _sprites[i].GlobalPosition;
 
-				// Cache every Marker2D child found under this sprite as a fire origin.
 				foreach (var child in _sprites[i].GetChildren())
 					if (child is Marker2D marker)
 						_fireOrigins.Add(marker);
@@ -198,7 +191,6 @@ namespace TouhouFuujinroku.Entities.PlayableCharacters.Reimu
 
 			_cooldown = _fireRate;
 
-			// Angle fixed at -π/2 — straight up, matching Touhou's vertical scrolling convention.
 			foreach (var origin in GetFireOrigins())
 				_projectilePool?.Rent(_bulletPrefab, origin, angle: -Mathf.Pi / 2f);
 
@@ -218,10 +210,6 @@ namespace TouhouFuujinroku.Entities.PlayableCharacters.Reimu
 			}
 		}
 
-		/// <summary>
-		/// Enumerates the current global position of every cached fire-origin marker.
-		/// </summary>
-		/// <returns>One position per marker, evaluated at call time so it reflects the current formation.</returns>
 		private IEnumerable<Vector2> GetFireOrigins()
 		{
 			foreach (var marker in _fireOrigins)

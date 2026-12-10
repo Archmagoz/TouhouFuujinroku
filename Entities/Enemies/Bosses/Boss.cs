@@ -1,7 +1,5 @@
 using Godot;
 
-using System;
-
 using TouhouFuujinroku.Components;
 using TouhouFuujinroku.Interfaces;
 
@@ -10,17 +8,18 @@ namespace TouhouFuujinroku.Entities.Enemies.Bosses
     /// <summary>Runs the encounter lifecycle and delegates movement and attacks to each boss.</summary>
     public abstract partial class Boss : Area2D, IDamageable, IScoreable
     {
-        public event Action<long> Died;
+        [Signal] public delegate void DiedEventHandler(long points);
 
         [Export] private long _pointValue;
 
         [ExportGroup("Components")]
         [Export] private HealthComponent _health;
+
         [Export] private DamageFlashComponent _damageFlash;
 
-        protected Vector2 StartingPosition { get; private set; }
-
         public long PointValue => _pointValue;
+
+        protected Vector2 StartingPosition { get; private set; }
 
         public override void _Ready()
         {
@@ -55,14 +54,14 @@ namespace TouhouFuujinroku.Entities.Enemies.Bosses
         public abstract void SetProjectilePool(IProjectilePool projectilePool);
 
         protected abstract void HandleMovement(float elapsed);
+
         protected abstract void HandleAttacks(float elapsed);
 
-        /// <summary>Handles the health component's Death signal, connected in the boss scene.</summary>
         private void OnDeath()
         {
             SetPhysicsProcess(false);
             QueueFree();
-            Died?.Invoke(PointValue);
+            EmitSignal(SignalName.Died, PointValue);
         }
     }
 }

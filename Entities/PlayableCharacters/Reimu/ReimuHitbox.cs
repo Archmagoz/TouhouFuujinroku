@@ -40,9 +40,6 @@ namespace TouhouFuujinroku.Entities.PlayableCharacters.Reimu
 		/// <summary> Current fade animation, retained so a new one can take over from the current opacity. </summary>
 		private Tween _tween;
 
-		/// <summary>
-		/// Starts with the hitbox indicator hidden.
-		/// </summary>
 		public override void _Ready() =>
 			HideImmediately();
 
@@ -98,9 +95,6 @@ namespace TouhouFuujinroku.Entities.PlayableCharacters.Reimu
 			Conceal();
 		}
 
-		/// <summary>
-		/// Stops drawing once the shape is fully transparent.
-		/// </summary>
 		private void Conceal() =>
 			Visible = false;
 

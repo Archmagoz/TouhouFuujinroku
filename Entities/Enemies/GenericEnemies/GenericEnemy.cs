@@ -1,7 +1,5 @@
 using Godot;
 
-using System;
-
 using TouhouFuujinroku.Entities.Enemies.GenericEnemies.Weapons;
 using TouhouFuujinroku.Components;
 using TouhouFuujinroku.Interfaces;
@@ -9,12 +7,7 @@ using TouhouFuujinroku.Interfaces;
 namespace TouhouFuujinroku.Entities.Enemies.GenericEnemies
 {
 	/// <summary>
-	/// Basic enemy that follows a scripted path, fires its weapon continuously, and reports its score on death.
-	/// <para>
-	/// Each variant is a scene that configures its own components (health, speed, weapon, sprite, damage flash) and
-	/// point value through exports. Spawning, path creation, and score wiring are owned by the
-	/// <c>WaveDirector</c>, so the enemy only handles its own behavior.
-	/// </para>
+	/// Follows a trajectory supplied by the wave director. Each enemy scene configures its weapon, health, speed and hit feedback through exports.
 	/// </summary>
 	[GlobalClass]
 	public partial class GenericEnemy : Area2D, IDamageable, IScoreable
@@ -23,7 +16,7 @@ namespace TouhouFuujinroku.Entities.Enemies.GenericEnemies
 		/// Raised once on death, carrying the point value. Subscribed to by score listeners (e.g. the HUD).
 		/// Not raised when the enemy despawns by reaching the end of its path.
 		/// </summary>
-		public event Action<long> Died;
+		[Signal] public delegate void DiedEventHandler(long points);
 
 		/// <summary>
 		/// Points awarded to the player on death. Each variant declares its own value directly in the scene.
@@ -65,16 +58,9 @@ namespace TouhouFuujinroku.Entities.Enemies.GenericEnemies
 		/// </summary>
 		private bool _dying;
 
-		/// <summary>
-		/// Passes the projectile pool to the enemy weapon.
-		/// </summary>
-		/// <param name="projectilePool">The pool from which the weapon rents projectiles.</param>
-		public void SetProjectilePool(IProjectilePool projectilePool) => _weapon.SetProjectilePool(projectilePool);
+		public void SetProjectilePool(IProjectilePool projectilePool) =>
+			_weapon.SetProjectilePool(projectilePool);
 
-		/// <summary>
-		/// Advances along the path and attempts to fire while the enemy is outside its death sequence.
-		/// </summary>
-		/// <param name="delta">The elapsed physics time in seconds.</param>
 		public override void _PhysicsProcess(double delta)
 		{
 			if (_dying) return;
@@ -84,11 +70,8 @@ namespace TouhouFuujinroku.Entities.Enemies.GenericEnemies
 		}
 
 		/// <summary>
-		/// Forwards damage to the <see cref="HealthComponent"/> and, if the enemy survives the hit,
-		/// plays the damage flash. A fatal hit raises Death synchronously, which sets <c>_dying</c>
-		/// and hands the sprite over to the death animation, so no flash is played over it.
+		/// Flashes only on nonfatal hits. The synchronous health signal starts the death animation before this method returns.
 		/// </summary>
-		/// <param name="amount">Amount of damage to apply.</param>
 		public void ApplyDamage(int amount)
 		{
 			_health.ApplyDamage(amount);
@@ -111,25 +94,19 @@ namespace TouhouFuujinroku.Entities.Enemies.GenericEnemies
 		}
 
 		/// <summary>
-		/// Handles <see cref="HealthComponent"/>'s Death signal: locks movement, reports the score,
-		/// plays the death animation, and queues the node for removal once the animation finishes.
+		/// Awards points before starting the death animation. The wave director tracks the enemy until the animation finishes and the node leaves the tree.
 		/// </summary>
 		private void OnDeath()
 		{
 			_dying = true;
 			_pathFollow?.QueueFree();
 
-			// Notify score listeners before the animation starts — node is still valid here.
-			Died?.Invoke(_pointValue);
+			EmitSignal(SignalName.Died, PointValue);
 
 			_sprite.Play("death");
 			_sprite.AnimationFinished += QueueFree;
 		}
 
-		/// <summary>
-		/// Advances along the path at the current speed and despawns once the path is fully traversed.
-		/// </summary>
-		/// <param name="delta">Physics frame time in seconds.</param>
 		private void HandleMovement(double delta)
 		{
 			if (_pathFollow == null) return;
@@ -137,7 +114,6 @@ namespace TouhouFuujinroku.Entities.Enemies.GenericEnemies
 			_pathFollow.Progress += _speed.CurrentSpeed * (float)delta;
 			GlobalPosition = _pathFollow.GlobalPosition;
 
-			// Despawn once the path is fully traversed — free the owned PathFollow2D too.
 			if (_pathFollow.ProgressRatio >= 1f)
 			{
 				_pathFollow.QueueFree();

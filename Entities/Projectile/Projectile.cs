@@ -17,17 +17,6 @@ namespace TouhouFuujinroku.Entities.Projectile
 	public partial class Projectile : Area2D
 	{
 		/// <summary>
-		/// Prefab this instance was created from. Stamped by <c>ProjectilePool.CreateProjectile()</c> and used to
-		/// route <c>Return()</c> to the correct queue. Pool-internal state: never set it manually.
-		/// </summary>
-		public PackedScene Prefab { get; set; }
-
-		/// <summary>
-		/// Gets or sets the pool that owns this projectile.
-		/// </summary>
-		internal IProjectilePool Pool { get; set; }
-
-		/// <summary>
 		/// Travel speed in pixels per second.
 		/// </summary>
 		[ExportGroup("Configuration")]
@@ -37,6 +26,17 @@ namespace TouhouFuujinroku.Entities.Projectile
 		/// Damage applied to each <see cref="IDamageable"/> on contact.
 		/// </summary>
 		[Export] private int _damage = 1;
+
+		/// <summary>
+		/// Prefab this instance was created from. Stamped by <c>ProjectilePool.CreateProjectile()</c> and used to
+		/// route <c>Return()</c> to the correct queue. Pool-internal state: never set it manually.
+		/// </summary>
+		public PackedScene Prefab { get; set; }
+
+		/// <summary>
+		/// Gets or sets the pool that owns this projectile.
+		/// </summary>
+		internal IProjectilePool Pool { get; set; }
 
 		/// <summary>
 		/// Unit travel direction, resolved from the angle passed to <see cref="Initialize"/>.
@@ -51,16 +51,11 @@ namespace TouhouFuujinroku.Entities.Projectile
 		/// </summary>
 		private const float CullBoundary = 1000f;
 
-		/// <summary>
-		/// Moves the projectile and returns it to its pool when it crosses the culling bounds.
-		/// </summary>
-		/// <param name="delta">The elapsed frame time in seconds.</param>
-		public override void _Process(double delta)
+		public override void _PhysicsProcess(double delta)
 		{
 			Position += _direction * _speed.CurrentSpeed * (float)delta;
 
-			// Cull in world space — immune to viewport resizes, fullscreen toggles, and
-			// camera transforms. 1000 units comfortably exceeds any expected play area.
+			// Cull against a fixed world-space boundary so display and camera changes do not affect projectile lifetime.
 			if (Mathf.Abs(Position.X) > CullBoundary || Mathf.Abs(Position.Y) > CullBoundary)
 				Pool?.Return(this);
 		}

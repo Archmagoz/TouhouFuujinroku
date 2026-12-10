@@ -12,23 +12,7 @@ using TouhouFuujinroku.UI.Hud;
 namespace TouhouFuujinroku.Levels
 {
     /// <summary>
-    /// Base class for levels. Provides the wiring every level shares: projectile pool prewarm, the wave script
-    /// lifecycle, the bridge between the player's lives and the HUD, and the exit flow.
-    /// <para>
-    /// A concrete level only decides WHICH wave script plays (<see cref="CreateWaveScript"/>) and, optionally,
-    /// what happens when the level ends (<see cref="LeaveLevel"/>). Timing, paths, and spawning stay entirely
-    /// the <see cref="WaveDirector"/>'s responsibility.
-    /// </para>
-    /// <para>
-    /// The level is the only place that knows both the <see cref="Reimu"/> and the <see cref="Hud"/>, so neither of
-    /// them has to know about the other. Both are optional: a level without a HUD or without a player simply skips
-    /// the lives bridge.
-    /// </para>
-    /// <para>
-    /// Signals connected through the editor must target the handlers of this class:
-    /// <c>Reimu.LivesChanged</c> to <see cref="OnPlayerLivesChanged"/> and <c>Reimu.GameOver</c> to
-    /// <see cref="OnGameOver"/>. Levels that override <c>_Ready</c> must call <c>base._Ready()</c>.
-    /// </para>
+    /// Coordinates the projectile pool, HUD and wave timeline. Connect the player signals in the level scene and call <c>base._Ready()</c> when overriding initialization.
     /// </summary>
     public abstract partial class Level : Node2D
     {
@@ -78,35 +62,21 @@ namespace TouhouFuujinroku.Levels
         [ExportGroup("Flow")]
         [Export] private float _clearDelay = 6f;
 
-        /// <summary>
-        /// Prewarms the projectile pool, connects wave notifications, reports the initial lives, and starts the wave script.
-        /// </summary>
         public override void _Ready()
         {
             MenuAudioController.Instance.StopMusic();
             PrewarmProjectilePool();
             _player?.SetProjectilePool(_projectilePool);
-            if (_boss != null)
-            {
-                _boss.SetProjectilePool(_projectilePool);
-                _boss.Died += OnBossDefeated;
-                _waveDirector.AllEnemiesCleared += OnEnemiesCleared;
-            }
-            else
-            {
+            _boss?.SetProjectilePool(_projectilePool);
+
+            if (_boss == null)
                 _waveDirector.ScriptFinished += LeaveAfterClearDelay;
-            }
 
             _waveDirector.SetProjectilePool(_projectilePool);
-            _waveDirector.EnemyDefeated += OnEnemyDefeated;
             ReportInitialLives();
             _waveDirector.Play(CreateWaveScript());
         }
 
-        /// <summary>
-        /// Creates the enemy script this level plays. Called once, at the end of <c>_Ready</c>.
-        /// </summary>
-        /// <returns>The wave script to hand to the <see cref="WaveDirector"/>.</returns>
         protected abstract WaveScript CreateWaveScript();
 
         /// <summary>
@@ -115,11 +85,6 @@ namespace TouhouFuujinroku.Levels
         /// </summary>
         protected virtual void LeaveLevel() => SceneController.Instance.TransitionTo(Scene.MainMenu);
 
-        /// <summary>
-        /// Mirrors the player's remaining lives on the HUD.
-        /// Connected in the editor to <c>Reimu.LivesChanged</c>, which is emitted after the new value is in effect.
-        /// </summary>
-        /// <param name="current">Remaining lives after the change.</param>
         private void OnPlayerLivesChanged(int current)
         {
             if (_hud == null) return;
@@ -127,18 +92,13 @@ namespace TouhouFuujinroku.Levels
             _hud.ReportLives(current);
         }
 
-        /// <summary>
-        /// Handles the player losing the last life by leaving the level.
-        /// Connected in the editor to <c>Reimu.GameOver</c>. It is an instance method on purpose:
-        /// editor-connected handlers must not be static.
-        /// </summary>
         private void OnGameOver()
         {
             LeaveLevel();
         }
 
         /// <summary>
-        /// Starts the boss encounter once the last wave has left the playfield.
+        /// Clears remaining projectiles before enabling a boss staged with disabled processing.
         /// </summary>
         private void OnEnemiesCleared()
         {
@@ -150,7 +110,7 @@ namespace TouhouFuujinroku.Levels
         }
 
         /// <summary>
-        /// Awards the boss score, clears the remaining shots, and finishes the level.
+        /// Defers returning projectiles to the pool because the boss can die during a collision callback.
         /// </summary>
         private void OnBossDefeated(long points)
         {
@@ -159,10 +119,6 @@ namespace TouhouFuujinroku.Levels
             LeaveAfterClearDelay();
         }
 
-        /// <summary>
-        /// Forwards the defeated enemy's point value to the HUD, if available.
-        /// </summary>
-        /// <param name="points">The score awarded for defeating the enemy.</param>
         private void OnEnemyDefeated(long points) => _hud?.ReportScore(points);
 
         /// <summary>

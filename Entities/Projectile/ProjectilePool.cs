@@ -7,25 +7,13 @@ using TouhouFuujinroku.Interfaces;
 namespace TouhouFuujinroku.Entities.Projectile
 {
 	/// <summary>
-	/// Lifecycle-aware object pool for all projectiles in the game.
-	/// <para>
-	/// Instanced as a child node inside each level's scene, not as an Autoload. The level calls
-	/// <see cref="Initialize"/> on <c>_Ready</c> and <see cref="Clear"/> on <c>_ExitTree</c>.
-	/// </para>
-	/// <para>
-	/// All projectile nodes remain permanent children of the pool at all times, including while inactive.
-	/// This prevents Godot from reporting orphan nodes when scenes transition and instantiated nodes
-	/// lose their parent.
-	/// </para>
+	/// Reuses projectiles by prefab. Active and inactive instances are children of the pool so Godot releases both during level teardown.
 	/// </summary>
 	[GlobalClass]
 	public partial class ProjectilePool : Node, IProjectilePool
 	{
 		/// <summary>
-		/// Pool owned by the currently loaded level. Consumers receive it from the level through an interface.
-		/// </summary>
-		/// <summary>
-		/// One queue per prefab. Each projectile type maintains its own recycling bin.
+		/// Inactive instances grouped by prefab to preserve each projectile type.
 		/// </summary>
 		private readonly Dictionary<PackedScene, Queue<Projectile>> _pools = [];
 
@@ -118,8 +106,7 @@ namespace TouhouFuujinroku.Entities.Projectile
 				return;
 			}
 
-			// Reject double-returns — without this guard the same instance could end up
-			// enqueued twice, letting a single Rent() call hand it out to two owners at once.
+			// A duplicate queue entry would let two callers rent the same active projectile.
 			if (!_rented.Remove(projectile))
 			{
 				GD.PushWarning("ProjectilePool.Return: projectile was already returned — ignoring duplicate call.");
@@ -144,16 +131,11 @@ namespace TouhouFuujinroku.Entities.Projectile
 		/// </summary>
 		public void ReturnAll()
 		{
-			// Iterate over a copy — Return() removes each projectile from _rented while we loop.
+			// Snapshot the rented set because Return removes entries from it.
 			foreach (var projectile in new List<Projectile>(_rented))
 				Return(projectile);
 		}
 
-		/// <summary>
-		/// Pops from the existing queue, or falls through to <see cref="CreateProjectile"/> if the queue is empty.
-		/// </summary>
-		/// <param name="prefab">Projectile scene to fetch.</param>
-		/// <returns>A disabled projectile ready to be activated, or null if creation failed.</returns>
 		private Projectile GetOrCreate(PackedScene prefab)
 		{
 			if (_pools.TryGetValue(prefab, out var queue) && queue.Count > 0)
@@ -184,12 +166,10 @@ namespace TouhouFuujinroku.Entities.Projectile
 			projectile.Prefab = prefab;
 			projectile.Pool = this;
 
-			// Freshly created projectiles aren't in any queue yet — mark them as "out"
-			// so the first Return() call (prewarm or otherwise) is accepted, not flagged
-			// as a duplicate.
+			// Mark new projectiles as rented so prewarming can return them through the normal pool path.
 			_rented.Add(projectile);
 
-			// Adopt before disabling — AddChild must run first or SetProcess calls have no effect.
+			// Attach the node before changing its processing state.
 			AddChild(projectile);
 			SetProjectileActive(projectile, false);
 			return projectile;

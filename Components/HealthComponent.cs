@@ -3,13 +3,7 @@ using Godot;
 namespace TouhouFuujinroku.Components
 {
 	/// <summary>
-	/// Reusable health container for any entity that can take damage, be healed, or die.
-	/// <para>
-	/// The component owns the health state and enforces its invariants (value always within
-	/// 0 and <see cref="MaxHealth"/>, death reported exactly once per alive-to-dead transition).
-	/// Owners read <see cref="CurrentHealth"/> and react to <see cref="HealthChanged"/> and
-	/// <see cref="Death"/>, and never write the state directly.
-	/// </para>
+	/// Clamps health to the configured range and emits <see cref="Death"/> once per transition to zero.
 	/// </summary>
 	[GlobalClass]
 	public partial class HealthComponent : Component
@@ -46,7 +40,6 @@ namespace TouhouFuujinroku.Components
 
 		public override void _Ready()
 		{
-			// Clamp the configured value to a valid range so the component never spawns dead by misconfiguration.
 			MaxHealth = Mathf.Max(1, MaxHealth);
 
 			// Initialize directly (not through UpdateHealth) so no signal is emitted during setup.
@@ -81,6 +74,9 @@ namespace TouhouFuujinroku.Components
 			UpdateHealth(0);
 		}
 
+		protected virtual void OnDeath() =>
+			EmitSignal(SignalName.Death);
+
 		private void UpdateHealth(int value)
 		{
 			var oldHealth = CurrentHealth;
@@ -96,8 +92,5 @@ namespace TouhouFuujinroku.Components
 			if (CurrentHealth == 0 && oldHealth > 0)
 				OnDeath();
 		}
-
-		protected virtual void OnDeath() =>
-			EmitSignal(SignalName.Death);
 	}
 }

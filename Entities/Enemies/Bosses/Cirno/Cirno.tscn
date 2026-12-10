@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://br0xs61i5sfab"]
 
-[ext_resource type="Texture2D" uid="uid://bpo2qsweic4wa" path="res://Entities/Enemies/Bosses/Cirno/Assets/Spritesheet.png" id="1_pn5w4"]
+[ext_resource type="Texture2D" uid="uid://bpo2qsweic4wa" path="res://Entities/Enemies/Bosses/Cirno/Assets/Cirno.png" id="1_pn5w4"]
 [ext_resource type="PackedScene" uid="uid://qnkfyeixmb6m" path="res://Components/HealthComponent.tscn" id="2_health"]
 [ext_resource type="Script" uid="uid://dr3xcceksbdlk" path="res://Entities/Enemies/Bosses/Cirno/Cirno.cs" id="3_cirno"]
 [ext_resource type="PackedScene" path="res://Entities/Enemies/Bosses/Cirno/CirnoShotgun.tscn" id="4_shotgun"]

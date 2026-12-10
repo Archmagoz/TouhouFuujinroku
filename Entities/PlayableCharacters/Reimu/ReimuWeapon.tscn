@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bd843vt4pvk5p"]
 
-[ext_resource type="Texture2D" uid="uid://jveli1y7vv" path="res://Entities/PlayableCharacters/Assets/Spritesheet.png" id="1_6gpg3"]
+[ext_resource type="Texture2D" uid="uid://jveli1y7vv" path="res://Entities/PlayableCharacters/Assets/PlayableCharacters.png" id="1_6gpg3"]
 [ext_resource type="Script" uid="uid://cy8lwx16qqjgy" path="res://Entities/PlayableCharacters/Reimu/ReimuWeapon.cs" id="1_vk55m"]
 [ext_resource type="PackedScene" uid="uid://b6la2jobdl0tv" path="res://Entities/PlayableCharacters/Reimu/ReimuProjectile.tscn" id="4_81b38"]
 [ext_resource type="AudioStream" uid="uid://d1g036vx1qpml" path="res://Entities/PlayableCharacters/Assets/ShotSFX.wav" id="4_cnsxv"]

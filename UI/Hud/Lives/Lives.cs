@@ -3,12 +3,7 @@ using Godot;
 namespace TouhouFuujinroku.UI.Hud.Lives
 {
     /// <summary>
-    /// Self-contained lives display: renders one star per remaining life and exposes the public API.
-    /// <para>
-    /// Star sprites are collected from the <see cref="HBoxContainer"/> child at runtime, so no exports are needed.
-    /// Stars are hidden from the last child to the first, so the leftmost star is the last one to disappear.
-    /// The widget holds no game state: it only shows the value it is given.
-    /// </para>
+    /// Renders stars from the container in child order. The rightmost configured star is hidden first as lives are lost.
     /// </summary>
     public partial class Lives : Control
     {
@@ -18,20 +13,14 @@ namespace TouhouFuujinroku.UI.Hud.Lives
         /// </summary>
         private Sprite2D[] _stars;
 
-        /// <summary>
-        /// Loads the star sprites used to display the remaining lives.
-        /// </summary>
         public override void _Ready()
         {
             LoadStars();
         }
 
         /// <summary>
-        /// Shows exactly <paramref name="lives"/> stars and hides the rest.
-        /// Values outside the available range need no special handling: a count larger than the number of
-        /// sprites shows all of them, and zero or a negative count hides all of them.
+        /// Counts outside the sprite range display either all stars or none.
         /// </summary>
-        /// <param name="lives">Number of stars to display.</param>
         public void SetLives(int lives)
         {
             if (_stars == null) return;

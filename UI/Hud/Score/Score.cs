@@ -3,11 +3,7 @@ using Godot;
 namespace TouhouFuujinroku.UI.Hud.Score
 {
     /// <summary>
-    /// Self-contained score system: owns the state, renders the digits, and exposes the public API.
-    /// <para>
-    /// Digit sprites are collected from the <see cref="HBoxContainer"/> child at runtime, so no exports are needed.
-    /// Each sprite must be an animation-frame strip with one frame per digit (frame 0 to 9).
-    /// </para>
+    /// Renders the score with sprite frames 0 through 9. Child order runs from the units digit to the most significant digit.
     /// </summary>
     public partial class Score : Control
     {
@@ -22,28 +18,18 @@ namespace TouhouFuujinroku.UI.Hud.Score
         /// </summary>
         private Sprite2D[] _digits;
 
-        /// <summary>
-        /// Adds points to the score and refreshes the display. Call this on enemy death.
-        /// </summary>
-        /// <param name="points">Points to add.</param>
         public void AddScore(long points)
         {
             _score += points;
             UpdateDisplay();
         }
 
-        /// <summary>
-        /// Resets the score to zero and refreshes the display. Call this on game start or continue.
-        /// </summary>
         public void Reset()
         {
             _score = 0;
             UpdateDisplay();
         }
 
-        /// <summary>
-        /// Loads the digit sprites and renders the initial score.
-        /// </summary>
         public override void _Ready()
         {
             LoadDigits();
@@ -77,9 +63,7 @@ namespace TouhouFuujinroku.UI.Hud.Score
         }
 
         /// <summary>
-        /// Decomposes the score into individual digits and sets each sprite frame accordingly.
-        /// All digits are always visible: leading zeros are shown to fill the display uniformly.
-        /// A score with more digits than sprites displays only its least significant digits.
+        /// Pads with leading zeros and retains the least significant digits if the score exceeds the display capacity.
         /// </summary>
         private void UpdateDisplay()
         {

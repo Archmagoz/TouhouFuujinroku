@@ -3,22 +3,11 @@ using TouhouFuujinroku.Global.Controllers;
 namespace TouhouFuujinroku.UI.Menu.MainMenu
 {
 	/// <summary>
-	/// Main menu screen. Maps each button to its scene transition or to quitting the game.
-	/// <para>
-	/// The handlers are connected in the editor to the <c>pressed</c> signal of their buttons.
-	/// Focus animation and selection sounds are inherited from <see cref="MenuScreen"/>.
-	/// </para>
-	/// <para>
-	/// The menu music is owned by <see cref="MenuAudioController"/>, which lives outside any scene and
-	/// therefore never replays on its own. The screen asks for it every time it is entered.
-	/// </para>
+	/// Starts the persistent menu music and accepts scene connections for the start, options and quit buttons.
 	/// </summary>
 	public partial class MainMenu : MenuScreen
 	{
 
-		/// <summary>
-		/// Starts the menu music if it is not already playing.
-		/// </summary>
 		public override void _Ready()
 		{
 			// Idempotent: does nothing if the music is already playing (first boot, or coming back
@@ -26,17 +15,10 @@ namespace TouhouFuujinroku.UI.Menu.MainMenu
 			MenuAudioController.Instance.PlayMusic();
 		}
 
-		/// <summary>Transitions to the gameplay level.</summary>
 		private void OnGameStartPressed() => SceneController.Instance.TransitionTo(Scene.Level01);
 
-		/// <summary>
-		/// Handles the options button: transitions to the options menu. The menu music keeps playing.
-		/// </summary>
 		private void OnOptionsPressed() => SceneController.Instance.TransitionTo(Scene.OptionsMenu);
 
-		/// <summary>
-		/// Handles the quit button: fades out and closes the game.
-		/// </summary>
 		private void OnQuitPressed() => SceneController.Instance.QuitGame();
 	}
 }

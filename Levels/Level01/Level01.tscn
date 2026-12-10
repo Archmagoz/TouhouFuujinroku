@@ -43,8 +43,7 @@ _enemyPrefabs = Dictionary[String, PackedScene]({
 "SmallFairy": ExtResource("3_1aqau")
 })
 
-[node name="PlayfieldClearer" parent="." unique_id=246317081 node_paths=PackedStringArray("_reimu", "_waveDirector", "_projectilePool") instance=ExtResource("11_8fwil")]
-_reimu = NodePath("../Reimu")
+[node name="PlayfieldClearer" parent="." unique_id=246317081 node_paths=PackedStringArray("_waveDirector", "_projectilePool") instance=ExtResource("11_8fwil")]
 _waveDirector = NodePath("../WaveDirector")
 _projectilePool = NodePath("../ProjectilePool")
 
@@ -105,5 +104,9 @@ position = Vector2(-98, -150)
 _horizontalRange = 100.0
 _movementSpeed = 0.8
 
+[connection signal="AllEnemiesCleared" from="WaveDirector" to="." method="OnEnemiesCleared"]
+[connection signal="EnemyDefeated" from="WaveDirector" to="." method="OnEnemyDefeated"]
+[connection signal="Died" from="Reimu" to="PlayfieldClearer" method="OnPlayerDied"]
 [connection signal="GameOver" from="Reimu" to="." method="OnGameOver"]
 [connection signal="LivesChanged" from="Reimu" to="." method="OnPlayerLivesChanged"]
+[connection signal="Died" from="Cirno" to="." method="OnBossDefeated"]

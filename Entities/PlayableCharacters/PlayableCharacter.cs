@@ -6,32 +6,19 @@ using TouhouFuujinroku.Interfaces;
 namespace TouhouFuujinroku.Entities.PlayableCharacters
 {
     /// <summary>
-    /// Base for every playable character. Owns only what is common to all of them: input, movement,
-    /// focus speed, shoot buffering, invincibility timing, and the life cycle driven by its
-    /// <see cref="PlayerHealthComponent"/>.
-    /// <para>
-    /// Anything that depends on a specific sprite, weapon, or hitbox is delegated to the abstract hooks,
-    /// which each character implements with its own concrete types.
-    /// </para>
-    /// <para>
-    /// The character is the only access point to its own state. External systems query it through its public API
-    /// and react to its life cycle through <see cref="Died"/>, <see cref="Respawned"/>, <see cref="GameOver"/>,
-    /// and <see cref="LivesChanged"/>, connected in the editor.
-    /// </para>
+    /// Handles player input, movement and damage immunity. Derived characters supply their presentation and weapon behavior.
     /// </summary>
     public abstract partial class PlayableCharacter : CharacterBody2D, IDamageable
     {
         /// <summary>
         /// Emitted whenever the number of remaining lives changes, after the new value is already in effect.
-        /// Not emitted on initialization, so listeners should read <see cref="Lives"/> once when connecting.
+        /// Read <see cref="Lives"/> for the initial value before any changes are emitted.
         /// </summary>
         /// <param name="current">Remaining lives after the change.</param>
         [Signal] public delegate void LivesChangedEventHandler(int current);
 
         /// <summary>
-        /// Emitted when the player is hit and dies, before the respawn delay. Listeners typically clear the
-        /// playfield. It may be emitted from inside a physics callback, so listeners that change collision
-        /// state must connect with the Deferred flag.
+        /// Emitted before a life is consumed. Listeners must defer collision changes because a hit can be reported during physics query flushing.
         /// </summary>
         [Signal] public delegate void DiedEventHandler();
 
@@ -62,6 +49,18 @@ namespace TouhouFuujinroku.Entities.PlayableCharacters
         [ExportGroup("Respawn")]
         [Export] private float _invincibilityDuration = 3f;
 
+        /// <summary>True while the player has no health.</summary>
+        public bool IsDead => _health.IsDead;
+
+        /// <summary>True while the player ignores damage after a respawn.</summary>
+        public bool IsInvincible => _invincibilityTimeLeft > 0f;
+
+        /// <summary>Remaining lives, including the one currently in play.</summary>
+        public int Lives => _health.CurrentLives;
+
+        /// <summary>Maximum number of lives.</summary>
+        public int MaxLives => _health.MaxLives;
+
         /// <summary>
         /// Number of frames the shoot input stays active after the button is released (about 0.1 s at 60 fps).
         /// </summary>
@@ -76,18 +75,6 @@ namespace TouhouFuujinroku.Entities.PlayableCharacters
         /// Opacity during the faded phase of the invincibility blink.
         /// </summary>
         private const float FadedAlpha = 0.35f;
-
-        /// <summary>True while the player has no health.</summary>
-        public bool IsDead => _health.IsDead;
-
-        /// <summary>True while the player ignores damage after a respawn.</summary>
-        public bool IsInvincible => _invincibilityTimeLeft > 0f;
-
-        /// <summary>Remaining lives, including the one currently in play.</summary>
-        public int Lives => _health.CurrentLives;
-
-        /// <summary>Maximum number of lives.</summary>
-        public int MaxLives => _health.MaxLives;
 
         /// <summary>
         /// Raw directional input, rebuilt every physics frame.
@@ -114,14 +101,9 @@ namespace TouhouFuujinroku.Entities.PlayableCharacters
         /// </summary>
         public override void _Ready()
         {
-            // Remembered once, so place the character at the desired start position in the level scene.
             _spawnPosition = GlobalPosition;
         }
 
-        /// <summary>
-        /// Updates invincibility, focus, movement, presentation, and shooting while the character is alive.
-        /// </summary>
-        /// <param name="delta">The elapsed physics time in seconds.</param>
         public override void _PhysicsProcess(double delta)
         {
             if (IsDead) return;
@@ -146,13 +128,12 @@ namespace TouhouFuujinroku.Entities.PlayableCharacters
         }
 
         /// <summary>
-        /// Hides everything that represents the character (sprite, weapon, hitbox) when it dies.
+        /// Runs before <see cref="Died"/> so listeners observe the character in its death state.
         /// </summary>
         protected abstract void OnDeathPresentation();
 
         /// <summary>
-        /// Shows the character again and resets its visuals to the neutral pose when it respawns.
-        /// The position is already at the spawn point when this runs.
+        /// Restores the visuals after the body has returned to its authored spawn position.
         /// </summary>
         protected abstract void OnRespawnPresentation();
 
@@ -169,9 +150,6 @@ namespace TouhouFuujinroku.Entities.PlayableCharacters
         /// <param name="delta">Physics frame time in seconds, for focus transitions.</param>
         protected abstract void ApplyFocus(bool focused, double delta);
 
-        /// <summary>
-        /// Asks the weapon to fire. Called every frame the shoot buffer is active.
-        /// </summary>
         protected abstract void Fire();
 
         /// <summary>
@@ -181,8 +159,7 @@ namespace TouhouFuujinroku.Entities.PlayableCharacters
         protected abstract void ApplyTint(Color tint);
 
         /// <summary>
-        /// Handles the health component's Death signal: stops the body, discards buffered shots,
-        /// lets the character hide its visuals, plays the death sound, and emits <see cref="Died"/>.
+        /// Clears buffered input so a shot queued before death cannot carry over into the next life.
         /// </summary>
         private void OnPlayerDied()
         {
@@ -194,19 +171,13 @@ namespace TouhouFuujinroku.Entities.PlayableCharacters
             EmitSignal(SignalName.Died);
         }
 
-        /// <summary>
-        /// Handles the health component's LivesChanged signal and republishes it as <see cref="LivesChanged"/>.
-        /// </summary>
-        /// <param name="current">Remaining lives after the change.</param>
         private void OnLivesChanged(int current)
         {
             EmitSignal(SignalName.LivesChanged, current);
         }
 
         /// <summary>
-        /// Handles the Respawned signal. <see cref="IsDead"/> is already false, so <c>_PhysicsProcess</c>
-        /// resumes on its own next frame. Returns the player to the start position, lets the character
-        /// reset its visuals, starts the invincibility window, and emits <see cref="Respawned"/>.
+        /// Restores the spawn position and grants damage immunity before notifying listeners.
         /// </summary>
         private void OnRespawned()
         {
@@ -218,18 +189,11 @@ namespace TouhouFuujinroku.Entities.PlayableCharacters
             EmitSignal(SignalName.Respawned);
         }
 
-        /// <summary>
-        /// Handles the GameOver signal. The entity stays permanently dead, so everything remains locked.
-        /// </summary>
         private void OnGameOver()
         {
             EmitSignal(SignalName.GameOver);
         }
 
-        /// <summary>
-        /// Builds the movement input from the directional actions and moves the body.
-        /// Diagonal input is normalized so it is never faster than straight movement.
-        /// </summary>
         private void HandleMovement()
         {
             _movementInput = Vector2.Zero;
@@ -243,10 +207,6 @@ namespace TouhouFuujinroku.Entities.PlayableCharacters
             MoveAndSlide();
         }
 
-        /// <summary>
-        /// Halves the movement speed while the focus action is held and forwards the state to the character.
-        /// </summary>
-        /// <param name="delta">Physics frame time in seconds.</param>
         private void HandleFocus(double delta)
         {
             bool focused = Input.IsActionPressed("focus");
@@ -254,9 +214,6 @@ namespace TouhouFuujinroku.Entities.PlayableCharacters
             ApplyFocus(focused, delta);
         }
 
-        /// <summary>
-        /// Feeds the shoot buffer on input and drains it each frame, firing while it is active.
-        /// </summary>
         private void HandleShooting()
         {
             if (Input.IsActionPressed("shoot"))

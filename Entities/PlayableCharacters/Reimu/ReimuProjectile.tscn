@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b6la2jobdl0tv"]
 
-[ext_resource type="Texture2D" uid="uid://jveli1y7vv" path="res://Entities/PlayableCharacters/Assets/Spritesheet.png" id="1_70rho"]
+[ext_resource type="Texture2D" uid="uid://jveli1y7vv" path="res://Entities/PlayableCharacters/Assets/PlayableCharacters.png" id="1_70rho"]
 [ext_resource type="Script" uid="uid://c5fkupb13gquw" path="res://Entities/Projectile/Projectile.cs" id="1_r1q6k"]
 [ext_resource type="PackedScene" uid="uid://dxj0lkshro5gy" path="res://Components/SpeedComponent.tscn" id="3_c0ix7"]
 

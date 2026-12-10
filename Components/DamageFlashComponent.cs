@@ -3,22 +3,29 @@ using Godot;
 namespace TouhouFuujinroku.Components
 {
     /// <summary>
-    /// Plays a quick solid-color flash (white by default) on a visual node, as feedback for damage taken.
-    /// <para>
-    /// The component only handles the visual effect. It knows nothing about health: the owner decides when
-    /// a hit deserves feedback and calls <see cref="Flash"/>. Calling it again while a flash is still playing
-    /// restarts it, so every hit produces a visible blink.
-    /// </para>
-    /// <para>
-    /// The effect is a small canvas item shader that blends the target's pixels toward the flash color
-    /// while preserving their alpha, so transparent areas of the sprite stay transparent. A dedicated
-    /// <see cref="ShaderMaterial"/> is created per component and assigned to the target on <c>_Ready</c>,
-    /// replacing any material the target had.
-    /// </para>
+    /// Applies a per-instance shader material to the target. The shader blends RGB toward the flash color while preserving the sprite alpha.
     /// </summary>
     [GlobalClass]
     public partial class DamageFlashComponent : Component
     {
+        /// <summary>
+        /// Visual node that blinks. Typically the enemy's <see cref="AnimatedSprite2D"/>.
+        /// </summary>
+        [ExportGroup("Target")]
+        [Export] private CanvasItem _target;
+
+        /// <summary>
+        /// Color the target blends toward at the peak of the flash. Its alpha channel is ignored.
+        /// </summary>
+        [ExportGroup("Flash")]
+        [Export] private Color _flashColor = Colors.White;
+
+        /// <summary>
+        /// Seconds the flash takes to fade back to the normal look. Keep it short so rapid hits stay readable.
+        /// </summary>
+        [Export(PropertyHint.Range, "0.02,0.5,0.01")]
+        private float _duration = 0.08f;
+
         /// <summary>
         /// Shader source: blends the sprite color toward <c>flash_color</c> by <c>flash_amount</c>
         /// (0 = untouched, 1 = solid color) without touching alpha.
@@ -37,24 +44,6 @@ namespace TouhouFuujinroku.Components
         /// Name of the shader uniform animated by the flash, as a property path for tweening.
         /// </summary>
         private const string FlashAmountPath = "shader_parameter/flash_amount";
-
-        /// <summary>
-        /// Visual node that blinks. Typically the enemy's <see cref="AnimatedSprite2D"/>.
-        /// </summary>
-        [ExportGroup("Target")]
-        [Export] private CanvasItem _target;
-
-        /// <summary>
-        /// Color the target blends toward at the peak of the flash. Its alpha channel is ignored.
-        /// </summary>
-        [ExportGroup("Flash")]
-        [Export] private Color _flashColor = Colors.White;
-
-        /// <summary>
-        /// Seconds the flash takes to fade back to the normal look. Keep it short so rapid hits stay readable.
-        /// </summary>
-        [Export(PropertyHint.Range, "0.02,0.5,0.01")]
-        private float _duration = 0.08f;
 
         /// <summary>
         /// Compiled shader shared by every component. Each component still owns its own material,
@@ -86,8 +75,7 @@ namespace TouhouFuujinroku.Components
         }
 
         /// <summary>
-        /// Plays the flash. It starts at full intensity immediately and fades out over the configured duration.
-        /// An existing flash is restarted from full intensity.
+        /// Restarts the flash at full intensity, then fades back to the original sprite color.
         /// </summary>
         public void Flash()
         {

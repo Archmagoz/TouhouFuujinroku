@@ -5,13 +5,7 @@ using TouhouFuujinroku.Interfaces;
 namespace TouhouFuujinroku.Entities.Enemies.GenericEnemies.Weapons
 {
     /// <summary>
-    /// Base class for self-contained enemy weapons.
-    /// <para>
-    /// A weapon owns all of its combat configuration (cadence, shot quota, bullet prefab, audio) and is
-    /// composed directly into the enemy scene, so no runtime instantiation is needed. The owning enemy only
-    /// calls <see cref="TryFire"/>; how a shot is actually fired is defined by each derived weapon type
-    /// through <see cref="Fire"/>.
-    /// </para>
+    /// Owns the cooldown and shot quota. The owning enemy calls <see cref="TryFire"/> and derived weapons define the projectile pattern in <see cref="Fire"/>.
     /// </summary>
     public abstract partial class EnemyWeapon : Node2D
     {
@@ -37,16 +31,6 @@ namespace TouhouFuujinroku.Entities.Enemies.GenericEnemies.Weapons
         [ExportGroup("Components")]
         [Export] private AudioStreamPlayer2D _shotSound;
 
-        /// <summary>
-        /// Shots left in the quota. Initialized from <c>_shotCount</c> on spawn.
-        /// </summary>
-        private int _remainingShots;
-
-        /// <summary>
-        /// Seconds until the next shot is allowed. Starts at 0, so the first shot is available immediately.
-        /// </summary>
-        private float _cooldown;
-
         /// <summary>Projectile configured by the scene, exposed to firing patterns.</summary>
         protected PackedScene BulletPrefab => _bulletPrefab;
 
@@ -65,32 +49,29 @@ namespace TouhouFuujinroku.Entities.Enemies.GenericEnemies.Weapons
         protected IProjectilePool ProjectilePool { get; private set; }
 
         /// <summary>
-        /// Assigns the pool used to rent projectiles.
+        /// Shots left in the quota. Initialized from <c>_shotCount</c> on spawn.
         /// </summary>
-        /// <param name="projectilePool">The pool from which the weapon rents projectiles.</param>
-        public void SetProjectilePool(IProjectilePool projectilePool) => ProjectilePool = projectilePool;
+        private int _remainingShots;
 
         /// <summary>
-        /// Initializes the remaining shot quota from the configured shot count.
+        /// Seconds until the next shot is allowed. Starts at 0, so the first shot is available immediately.
         /// </summary>
+        private float _cooldown;
+
+        public void SetProjectilePool(IProjectilePool projectilePool) => ProjectilePool = projectilePool;
+
         public override void _Ready()
         {
             _remainingShots = _shotCount;
         }
 
-        /// <summary>
-        /// Counts down the cooldown before the next shot.
-        /// </summary>
-        /// <param name="delta">The elapsed physics time in seconds.</param>
         public override void _PhysicsProcess(double delta)
         {
             if (_cooldown > 0f) _cooldown -= (float)delta;
         }
 
         /// <summary>
-        /// Attempts to fire a shot. Silently does nothing while on cooldown, once the shot quota
-        /// is exhausted, or if no bullet prefab is assigned.
-        /// Intended to be called every frame from the owning enemy's <c>_PhysicsProcess</c>.
+        /// Consumes one unit of the shot quota and starts the cooldown only when the weapon can fire.
         /// </summary>
         public virtual void TryFire()
         {
@@ -112,10 +93,6 @@ namespace TouhouFuujinroku.Entities.Enemies.GenericEnemies.Weapons
             return player == null ? Mathf.Pi / 2f : GlobalPosition.AngleToPoint(player.GlobalPosition);
         }
 
-        /// <summary>
-        /// Fires a single shot. The firing pattern (direction, spread, spawn position) is defined by each weapon type.
-        /// </summary>
-        /// <param name="prefab">The configured projectile scene used by the firing pattern.</param>
         protected abstract void Fire(PackedScene prefab);
     }
 }

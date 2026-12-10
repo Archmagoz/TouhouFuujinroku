@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bbfcxlk0s2cpm"]
 
 [ext_resource type="Script" uid="uid://cutpqv65pj0it" path="res://Entities/Enemies/GenericEnemies/Weapons/Shotgun.cs" id="1_2lcpo"]
-[ext_resource type="AudioStream" uid="uid://cxu5am01eiop" path="res://Entities/Enemies/GenericEnemies/Projectile/Assets/GenericShotSFX.wav" id="2_icahy"]
+[ext_resource type="AudioStream" uid="uid://cxu5am01eiop" path="res://Entities/Enemies/Assets/GenericShotSFX.wav" id="2_icahy"]
 
 [node name="Shotgun" type="Node2D" unique_id=2111850642 node_paths=PackedStringArray("_shotSound")]
 script = ExtResource("1_2lcpo")

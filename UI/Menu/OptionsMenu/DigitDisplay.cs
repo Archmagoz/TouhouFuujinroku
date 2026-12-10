@@ -5,18 +5,7 @@ using System.Collections.Generic;
 namespace TouhouFuujinroku.UI.Menu.OptionsMenu
 {
 	/// <summary>
-	/// Displays a non-negative integer with digit sprites placed by hand in the scene, in a bright or a dimmed look.
-	/// <para>
-	/// It follows the same convention as the HUD score: every <see cref="Sprite2D"/> child is one digit, collected
-	/// in child order, where the array index equals the decimal place (the first child is the units digit, the next
-	/// one the tens digit, and so on). Where each sprite sits on screen is decided in the scene.
-	/// </para>
-	/// <para>
-	/// Each sprite must be a frame strip in which frames 0 to 9 are the bright digits. The dimmed look uses the
-	/// counterpart frame <c>d + _dimFrameOffset</c> when the strip has one (e.g. a dim row right below the bright
-	/// one, with Vframes = 2). Without it, the bright digit is darkened with a tint instead, so the dimmed look
-	/// works even before the dim art is set up.
-	/// </para>
+	/// Uses child sprite order from units upward. Frames 0 through 9 contain the bright digits. Missing dim frames fall back to a tint.
 	/// </summary>
 	[GlobalClass]
 	public partial class DigitDisplay : Node2D
@@ -51,9 +40,6 @@ namespace TouhouFuujinroku.UI.Menu.OptionsMenu
 		/// <summary>True for the bright look, false for the dimmed one.</summary>
 		private bool _highlighted;
 
-		/// <summary>
-		/// Collects child digit sprites in decimal-place order and renders the current value.
-		/// </summary>
 		public override void _Ready()
 		{
 			var digits = new List<Sprite2D>();
@@ -71,28 +57,20 @@ namespace TouhouFuujinroku.UI.Menu.OptionsMenu
 		}
 
 		/// <summary>
-		/// Sets the displayed value.
+		/// Clamps the input to the range representable by the configured digit sprites.
 		/// </summary>
-		/// <param name="value">Value to display. Clamped to 0 and the largest value the sprites can represent.</param>
 		public void SetValue(int value)
 		{
 			_value = value;
 			Render();
 		}
 
-		/// <summary>
-		/// Switches between the bright and the dimmed look, e.g. to follow whether the owner is selected.
-		/// </summary>
-		/// <param name="highlighted">True for the bright digits, false for the dimmed look.</param>
 		public void SetHighlighted(bool highlighted)
 		{
 			_highlighted = highlighted;
 			Render();
 		}
 
-		/// <summary>
-		/// Decomposes the value into digits and applies the visibility and look of every sprite.
-		/// </summary>
 		private void Render()
 		{
 			int count = _digits.Length;
@@ -104,7 +82,6 @@ namespace TouhouFuujinroku.UI.Menu.OptionsMenu
 			{
 				int digit = value / Pow10(place) % 10;
 
-				// A digit is a leading zero when the value is too small to reach its place.
 				bool isLeadingZero = place >= _minimumVisibleDigits && value < Pow10(place);
 
 				_digits[place].Visible = !isLeadingZero;
@@ -141,10 +118,8 @@ namespace TouhouFuujinroku.UI.Menu.OptionsMenu
 		}
 
 		/// <summary>
-		/// Integer power of ten, avoiding the floating point round trip of <c>Mathf.Pow</c>.
+		/// Computes an integer place value without converting from floating point.
 		/// </summary>
-		/// <param name="exponent">Non-negative exponent.</param>
-		/// <returns>10 raised to <paramref name="exponent"/>.</returns>
 		private static int Pow10(int exponent)
 		{
 			int result = 1;

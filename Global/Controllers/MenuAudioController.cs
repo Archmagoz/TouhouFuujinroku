@@ -24,9 +24,6 @@ namespace TouhouFuujinroku.Global.Controllers
         /// <summary>Selection sound effect player, resolved from the <c>SelectSFX</c> child.</summary>
         private AudioStreamPlayer _selectSfxPlayer;
 
-        /// <summary>
-        /// Registers the controller instance and resolves the menu music and selection sound players.
-        /// </summary>
         public override void _Ready()
         {
             Instance = this;
@@ -35,9 +32,6 @@ namespace TouhouFuujinroku.Global.Controllers
             _selectSfxPlayer = GetNode<AudioStreamPlayer>("SelectSFX");
         }
 
-        /// <summary>
-        /// Plays the menu selection sound effect, restarting it if it is already playing.
-        /// </summary>
         public void PlayMenuSelectSFX() => _selectSfxPlayer.Play();
 
         /// <summary>
@@ -52,9 +46,6 @@ namespace TouhouFuujinroku.Global.Controllers
             _menuBgmPlayer.Play();
         }
 
-        /// <summary>
-        /// Stops the menu background music, typically when leaving the menu for a level.
-        /// </summary>
         public void StopMusic() => _menuBgmPlayer.Stop();
     }
 }

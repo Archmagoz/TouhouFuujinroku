@@ -4,16 +4,7 @@ using System.Linq;
 namespace TouhouFuujinroku.Entities.Enemies.Spawning
 {
     /// <summary>
-    /// Base class for a level's enemy "screenplay".
-    /// <para>
-    /// A script is plain C# data authoring: derive from it, override <see cref="Compose"/>, and describe
-    /// the timeline with <see cref="Spawn"/> calls. Calls may be written in any order, since
-    /// <see cref="Build"/> sorts the resulting events by time.
-    /// </para>
-    /// <para>
-    /// Scripts hold no node references, so they are cheap to create, trivially testable,
-    /// and can be swapped per level or per stage phase.
-    /// </para>
+    /// Defines a level timeline through <see cref="Spawn"/> calls. <see cref="Build"/> sorts the events by time and preserves the order of groups scheduled at the same time.
     /// </summary>
     public abstract class WaveScript
     {

@@ -3,12 +3,7 @@ using Godot;
 namespace TouhouFuujinroku.Components
 {
     /// <summary>
-    /// Health component specialized for the player: one hit per life, a limited number of lives,
-    /// and automatic respawn after a delay.
-    /// <para>
-    /// The component only tracks state and raises signals. Presentation (death animation, input lockout,
-    /// game over screen) belongs to the listeners, which keeps this class free of game-flow logic.
-    /// </para>
+    /// Tracks one-hit lives and restores health after a configurable respawn delay.
     /// </summary>
     [GlobalClass]
     public partial class PlayerHealthComponent : HealthComponent
@@ -59,7 +54,6 @@ namespace TouhouFuujinroku.Components
         {
             base._Ready();
 
-            // Clamp the configured values to valid ranges and initialize the runtime state.
             MaxLives = Mathf.Max(1, MaxLives);
             RespawnDelay = Mathf.Max(0f, RespawnDelay);
 
@@ -68,13 +62,10 @@ namespace TouhouFuujinroku.Components
         }
 
         /// <summary>
-        /// Starts over with all lives and full health. Meant for retrying after <see cref="GameOver"/>
-        /// or starting a new run. <see cref="HealthComponent.Reset"/> alone only revives and leaves the lives untouched.
-        /// Also cancels any pending respawn.
+        /// Restores all lives and full health and invalidates any pending respawn.
         /// </summary>
         public void Restart()
         {
-            // Invalidate any respawn still waiting on its timer.
             _respawnToken++;
 
             UpdateLives(MaxLives);
@@ -82,29 +73,7 @@ namespace TouhouFuujinroku.Components
         }
 
         /// <summary>
-        /// Single write point for the lives state. Clamps the value and emits
-        /// <see cref="LivesChanged"/> only when it actually changed.
-        /// </summary>
-        /// <param name="value">Requested lives value, clamped to 0 and <see cref="MaxLives"/>.</param>
-        private void UpdateLives(int value)
-        {
-            var oldLives = CurrentLives;
-
-            CurrentLives = Mathf.Clamp(value, 0, MaxLives);
-
-            if (CurrentLives != oldLives)
-                EmitSignal(SignalName.LivesChanged, CurrentLives);
-        }
-
-        /// <summary>
-        /// Extends the base death hook with the lives and respawn flow.
-        /// <para>
-        /// <c>base.OnDeath()</c> runs first so <see cref="HealthComponent.Death"/> is emitted before
-        /// the lives are decremented, letting listeners (e.g. the death animation) react to the death itself.
-        /// Without lives left, <see cref="GameOver"/> is emitted and the entity stays dead.
-        /// Otherwise the entity stays dead for <see cref="RespawnDelay"/> seconds, then is restored
-        /// and <see cref="Respawned"/> is emitted.
-        /// </para>
+        /// Emits <see cref="HealthComponent.Death"/> before consuming a life. The last life ends the run. Otherwise, the respawn timer pauses with the scene tree.
         /// </summary>
         protected override async void OnDeath()
         {
@@ -131,6 +100,19 @@ namespace TouhouFuujinroku.Components
 
             Reset();
             EmitSignal(SignalName.Respawned);
+        }
+
+        /// <summary>
+        /// Emits <see cref="LivesChanged"/> only when the clamped life count differs from the current value.
+        /// </summary>
+        private void UpdateLives(int value)
+        {
+            var oldLives = CurrentLives;
+
+            CurrentLives = Mathf.Clamp(value, 0, MaxLives);
+
+            if (CurrentLives != oldLives)
+                EmitSignal(SignalName.LivesChanged, CurrentLives);
         }
     }
 }

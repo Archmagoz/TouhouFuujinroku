@@ -62,17 +62,11 @@ namespace TouhouFuujinroku.Entities.PlayableCharacters.Reimu
 			else if (Animation == RightAnimation) Play(RightLoopAnimation);
 		}
 
-		/// <summary>
-		/// Plays the idle animation.
-		/// </summary>
 		private void PlayDefault()
 		{
 			Play(DefaultAnimation);
 		}
 
-		/// <summary>
-		/// Plays the leftward lean, unless it is already in progress.
-		/// </summary>
 		private void PlayLeft()
 		{
 			// Already in the left cycle — let it finish naturally.
@@ -80,9 +74,6 @@ namespace TouhouFuujinroku.Entities.PlayableCharacters.Reimu
 			Play(LeftAnimation);
 		}
 
-		/// <summary>
-		/// Plays the rightward lean, unless it is already in progress.
-		/// </summary>
 		private void PlayRight()
 		{
 			// Already in the right cycle — let it finish naturally.

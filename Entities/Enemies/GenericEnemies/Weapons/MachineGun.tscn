@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b18wd7mogygn" path="res://Entities/Enemies/GenericEnemies/Weapons/MachineGun.cs" id="1"]
 [ext_resource type="PackedScene" uid="uid://b6ujcbh1esqmc" path="res://Entities/Enemies/GenericEnemies/Projectile/RedDot.tscn" id="2_t3jrg"]
-[ext_resource type="AudioStream" uid="uid://cxu5am01eiop" path="res://Entities/Enemies/GenericEnemies/Projectile/Assets/GenericShotSFX.wav" id="2_t277d"]
+[ext_resource type="AudioStream" uid="uid://cxu5am01eiop" path="res://Entities/Enemies/Assets/GenericShotSFX.wav" id="2_t277d"]
 
 [node name="MachineGun" type="Node2D" unique_id=1609941345 node_paths=PackedStringArray("_shotSound")]
 script = ExtResource("1")
