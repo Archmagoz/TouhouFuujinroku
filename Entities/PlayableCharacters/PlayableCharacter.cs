@@ -77,11 +77,6 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters
         public int MaxLives => _health.MaxLives;
 
         /// <summary>
-        /// Current movement input vector.
-        /// </summary>
-        static private Vector2 MovementInput => Input.GetVector("left", "right", "up", "down");
-
-        /// <summary>
         /// Position the player had when the level started. Every respawn returns here.
         /// </summary>
         private Vector2 _spawnPosition;
@@ -108,10 +103,12 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters
         {
             if (IsDead) return;
 
+            var movementInput = Input.GetVector("left", "right", "up", "down");
+
             UpdateInvincibility(delta);
             HandleFocus(delta);
-            HandleMovement(MovementInput);
-            UpdatePresentation(MovementInput.X);
+            HandleMovement(movementInput);
+            UpdatePresentation(movementInput.X);
             HandleShooting();
         }
 

@@ -1,10 +1,10 @@
 # Touhou Fuujinroku
 
-A vertical bullet hell prototype built with Godot .NET and C#. I implemented one playable stage with six scripted enemy waves, a Cirno boss fight, and a separate scene for testing the boss encounter directly.
+A vertical bullet hell fan prototype built with Godot .NET and C#. Play as Reimu through scripted fairy formations, then face Cirno in a boss encounter with two alternating attack patterns. A separate debug scene starts at the boss fight so I can tune the encounter without replaying the stage.
 
 ## Run locally
 
-The project targets Godot 4.7.2 .NET and .NET 8 on desktop. Import `project.godot` in the Godot .NET editor, install the .NET 8 SDK if needed, and press **F5** to start from the main menu. To jump to the boss fight, open [DebugLevel.tscn](Levels/DebugLevel/DebugLevel.tscn) and press **F6**.
+Open [project.godot](project.godot) in **Godot 4.7.2 .NET** with the **.NET 8 SDK** installed. Press **F5** to start from the main menu. To run the boss encounter by itself, open [DebugLevel.tscn](Levels/DebugLevel/DebugLevel.tscn) and press **F6**.
 
 | Action | Input |
 | --- | --- |
@@ -14,13 +14,21 @@ The project targets Godot 4.7.2 .NET and .NET 8 on desktop. Import `project.godo
 | Pause | Esc |
 | Toggle fullscreen | F11 |
 
-## Implementation
+## Architecture
 
-- **Wave scheduling.** `Level01WaveScript` defines spawn times, enemy types, counts, and formations. `WaveDirector` executes the schedule on physics ticks, resolves enemy IDs to `PackedScene` prefabs, and gives each enemy its own path follower. Paths use playfield-relative coordinates, so the same formation can be mirrored or mapped to a different playfield. The boss starts once the spawn schedule is exhausted and all wave enemies have been defeated or left the playfield. [Stage script](Levels/Level01/Level01WaveScript.cs) · [Wave director](Entities/Enemies/Spawning/WaveDirector.cs)
-- **Projectile pooling.** Player, enemy, and boss weapons share a level-scoped pool through `IProjectilePool`. Each level scene declares which projectile scenes to prewarm and how many instances to create. The pool keeps a separate queue per prefab, and allocates on demand when a queue runs dry. It tracks checked-out projectiles to guard against duplicate returns and disables processing and collision on inactive instances. [Projectile pool](Entities/Projectiles/ProjectilePool.cs)
-- **Player lifecycle.** `PlayableCharacter` handles movement, focus speed, buffered fire input, and respawn invulnerability. Reimu uses the focus state to tighten the weapon formation and reveal the hitbox. On death, `PlayfieldClearer` defers enemy and projectile cleanup until after the collision callback. It cancels active spawn groups and leaves future events on the stage schedule. [Player controller](Entities/PlayableCharacters/PlayableCharacter.cs) · [Playfield cleanup](Levels/Tools/PlayfieldClearer.cs)
-- **Combat and stage wiring.** Godot collision layers filter hits, and `IDamageable` and `IScoreable` connect damage and scoring to the rest of the stage. Health, movement speed, and hit feedback are reusable components. The stage scene wires its player, HUD, pool, wave director, and boss through Inspector exports. The shared Level accepts any PlayableCharacter and supplies the pool before wave playback. The shared `Boss` class handles the encounter lifecycle, while Cirno supplies horizontal movement and alternates between two weapon patterns. [Stage scene](Levels/Level01/Level01.tscn) · [Level controller](Levels/Level.cs) · [Boss controller](Entities/Enemies/Bosses/Boss.cs)
-- **Scene transitions.** The `SceneController` autoload starts threaded resource loading during fade-out, caches loaded scenes, and shares in-flight loads across requests. It swaps scenes on the main thread and uses the same transition flow for retries from the pause menu. Music and effects volume are saved to `user://settings.cfg`. [Scene controller](Global/Controllers/SceneController.cs) · [Audio settings](Global/Settings/Audio/AudioSettings.cs)
+### Stage composition and wave design
+
+I use the level scene as the composition root. Inspector exports connect the player, HUD, wave director, projectile pool, and optional boss. The shared `Level` accepts a `PlayableCharacter` and supplies the pool before starting the wave script. I can tune spawn times, enemy counts, and formations in the stage script while `WaveDirector` handles spawning on physics ticks. Paths use playfield-relative coordinates, so I can mirror a formation or reuse it in a different playfield. Cirno enters once the schedule is exhausted and the last wave enemy leaves the scene tree. [Level setup](Levels/Level.cs) · [Stage timeline](Levels/Level01/Level01WaveScript.cs) · [Wave director](Entities/Enemies/Spawning/WaveDirector.cs)
+
+### Projectile ownership and combat
+
+Each level owns a projectile pool shared by player, enemy, and boss weapons through `IProjectilePool`. This ties projectile cleanup to the level’s lifetime and lets me tune how many instances of each projectile scene to create up front. Returned projectiles stop processing and colliding. If a queue runs dry, the pool creates another instance. Collision layers filter hits, damage goes through `IDamageable`, and defeat signals carry points to the level for the HUD. [Projectile pool](Entities/Projectiles/ProjectilePool.cs) · [Projectile behavior](Entities/Projectiles/Projectile.cs)
+
+### Player lifecycle and scene transitions
+
+`PlayableCharacter` owns movement, buffered shooting input, focus speed, and respawn protection. Reimu supplies the weapon formation, animations, and visible focus hitbox. On death, `PlayfieldClearer` defers cleanup until after the collision callback. It clears active enemies and projectiles, cancels groups already spawning, and keeps later events on the timeline. [Player controller](Entities/PlayableCharacters/PlayableCharacter.cs) · [Playfield cleanup](Levels/Tools/PlayfieldClearer.cs)
+
+I keep `SceneController` as an autoload so navigation and retry can run across scene changes. It overlaps threaded loading with the fade-out, shares pending loads, and switches scenes on the main thread. Retry uses the same transition flow from the paused tree. Music and effects volume use separate audio buses and persist in `user://settings.cfg`. [Scene transitions](Global/Controllers/SceneController.cs) · [Audio settings](Global/Settings/Audio/AudioSettings.cs)
 
 ## Contributing
 
