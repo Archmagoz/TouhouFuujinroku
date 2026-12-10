@@ -4,7 +4,7 @@ A vertical bullet hell fan prototype built with Godot .NET and C#. Play as Reimu
 
 ## Run locally
 
-Open [project.godot](project.godot) in **Godot 4.7.2 .NET** with the **.NET 8 SDK** installed. Press **F5** to start from the main menu. To run the boss encounter by itself, open [DebugLevel.tscn](Levels/DebugLevel/DebugLevel.tscn) and press **F6**.
+Open [project.godot](project.godot) in **Godot 4.8 .NET** with the **.NET 10 SDK** installed. Press **F5** to start from the main menu. To run the boss encounter by itself, open [DebugLevel.tscn](Levels/DebugLevel/DebugLevel.tscn) and press **F6**.
 
 | Action | Input |
 | --- | --- |
