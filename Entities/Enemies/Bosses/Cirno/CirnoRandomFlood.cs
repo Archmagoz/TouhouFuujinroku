@@ -1,13 +1,14 @@
 using Godot;
 
-using TouhouFuujinroku.Entities.Enemies.GenericEnemies.Weapons;
+using NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Weapons;
 
-namespace TouhouFuujinroku.Entities.Enemies.Bosses.Cirno
+namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Bosses.Cirno
 {
 	/// <summary>Cirno's chaotic spell: releases a dense ring of bullets with a changing random phase.</summary>
 	[GlobalClass]
 	public partial class CirnoRandomFlood : EnemyWeapon
 	{
+		[ExportGroup("Flood Pattern")]
 		[Export] private int _projectilesPerFlood = 30;
 		[Export] private float _randomSpread = 0.35f;
 

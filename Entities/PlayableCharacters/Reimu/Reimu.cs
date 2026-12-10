@@ -1,8 +1,8 @@
 using Godot;
 
-using TouhouFuujinroku.Interfaces;
+using NighthalkCoven.TouhouFuujinroku.Interfaces;
 
-namespace TouhouFuujinroku.Entities.PlayableCharacters.Reimu
+namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters.Reimu
 {
 	/// <summary>
 	/// Reimu Hakurei. Provides her own sprite, weapon, and hitbox and implements the presentation
@@ -11,17 +11,22 @@ namespace TouhouFuujinroku.Entities.PlayableCharacters.Reimu
 	public partial class Reimu : PlayableCharacter
 	{
 		/// <summary>Sprite that reflects movement direction and plays the death animation.</summary>
-		[ExportGroup("Reimu")]
+		[ExportGroup("Character Nodes")]
 		[Export] private ReimuAnimatedSprite _sprite;
 
 		/// <summary>Weapon fired by the shoot input and switched between normal and focus modes.</summary>
 		[Export] private ReimuWeapon _weapon;
 
-		/// <summary>Collision shape of the player, drawn only while focus is held so the hit area is visible.</summary>
-		[Export] private ReimuHitbox _hitbox;
+		private ReimuHitbox _hitbox;
 
 		public void SetProjectilePool(IProjectilePool projectilePool) =>
 			_weapon.SetProjectilePool(projectilePool);
+
+		public override void _Ready()
+		{
+			base._Ready();
+			_hitbox = GetNode<ReimuHitbox>("ReimuHitbox");
+		}
 
 		/// <summary>
 		/// Hides the sprite, weapon, and hitbox indicator immediately.

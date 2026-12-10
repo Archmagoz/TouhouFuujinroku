@@ -1,6 +1,6 @@
 using Godot;
 
-namespace TouhouFuujinroku.Entities.PlayableCharacters.Reimu
+namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters.Reimu
 {
 	/// <summary>
 	/// Animated sprite for Reimu that selects animations from horizontal movement input.

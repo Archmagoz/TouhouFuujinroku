@@ -1,7 +1,7 @@
-using TouhouFuujinroku.Entities.Enemies.Spawning;
-using TouhouFuujinroku.Entities.Enemies.Spawning.Waves;
+using NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning;
+using NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning.Waves;
 
-namespace TouhouFuujinroku.Levels.DebugLevel
+namespace NighthalkCoven.TouhouFuujinroku.Levels.DebugLevel
 {
 	/// <summary>
 	/// Sandbox level used to test gameplay systems in isolation.

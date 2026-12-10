@@ -1,6 +1,6 @@
 using Godot;
 
-namespace TouhouFuujinroku.Components
+namespace NighthalkCoven.TouhouFuujinroku.Components
 {
 	/// <summary>
 	/// Manages an entity's base speed and exposes the effective speed used for movement.
@@ -29,6 +29,7 @@ namespace TouhouFuujinroku.Components
 		/// <remarks>
 		/// <see cref="_Ready"/> clamps this value to the inclusive range from zero to <see cref="MaxSpeed"/>.
 		/// </remarks>
+		[ExportGroup("Movement Speed")]
 		[Export] public float DefaultSpeed { get; private set; } = 10f;
 
 		/// <summary>

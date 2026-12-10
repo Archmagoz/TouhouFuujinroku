@@ -1,13 +1,14 @@
 using Godot;
 
-using TouhouFuujinroku.Entities.Enemies.GenericEnemies.Weapons;
+using NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Weapons;
 
-namespace TouhouFuujinroku.Entities.Enemies.Bosses.Cirno
+namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Bosses.Cirno
 {
 	/// <summary>Cirno's aimed multi-row shotgun: several horizontal rows fan out toward the player.</summary>
 	[GlobalClass]
 	public partial class CirnoShotgun : EnemyWeapon
 	{
+		[ExportGroup("Spread Pattern")]
 		[Export] private int _rows = 3;
 		[Export] private int _roundsPerRow = 7;
 		[Export] private float _spread = 0.8f;

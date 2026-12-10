@@ -1,6 +1,6 @@
 using Godot;
 
-namespace TouhouFuujinroku.UI.Hud
+namespace NighthalkCoven.TouhouFuujinroku.UI.Hud
 {
     /// <summary>
     /// Receives score and lives from the level and updates the corresponding HUD widgets.
@@ -10,7 +10,7 @@ namespace TouhouFuujinroku.UI.Hud
         /// <summary>
         /// Widget that displays and accumulates the player's score.
         /// </summary>
-        [ExportGroup("Components")]
+        [ExportGroup("HUD Widgets")]
         [Export] private Score.Score _score;
 
         /// <summary>

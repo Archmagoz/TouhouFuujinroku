@@ -1,10 +1,10 @@
 using Godot;
 
-using TouhouFuujinroku.Entities.Enemies.GenericEnemies.Weapons;
-using TouhouFuujinroku.Components;
-using TouhouFuujinroku.Interfaces;
+using NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Weapons;
+using NighthalkCoven.TouhouFuujinroku.Components;
+using NighthalkCoven.TouhouFuujinroku.Interfaces;
 
-namespace TouhouFuujinroku.Entities.Enemies.GenericEnemies
+namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.GenericEnemies
 {
 	/// <summary>
 	/// Follows a trajectory supplied by the wave director. Each enemy scene configures its weapon, health, speed and hit feedback through exports.
@@ -21,12 +21,13 @@ namespace TouhouFuujinroku.Entities.Enemies.GenericEnemies
 		/// <summary>
 		/// Points awarded to the player on death. Each variant declares its own value directly in the scene.
 		/// </summary>
+		[ExportGroup("Scoring")]
 		[Export] private long _pointValue;
 
 		/// <summary>
 		/// Weapon node composed directly into this scene — configured entirely on the weapon side.
 		/// </summary>
-		[ExportGroup("Components")]
+		[ExportGroup("Combat Components")]
 		[Export] private EnemyWeapon _weapon;
 
 		/// <summary>Sprite that plays the movement visuals and the "death" animation.</summary>

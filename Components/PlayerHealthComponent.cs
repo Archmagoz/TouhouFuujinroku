@@ -1,6 +1,6 @@
 using Godot;
 
-namespace TouhouFuujinroku.Components
+namespace NighthalkCoven.TouhouFuujinroku.Components
 {
     /// <summary>
     /// Tracks one-hit lives and restores health after a configurable respawn delay.
@@ -27,16 +27,17 @@ namespace TouhouFuujinroku.Components
         [Signal] public delegate void GameOverEventHandler();
 
         /// <summary>
+        /// Number of lives the player starts with, assigned via the editor.
+        /// Also the baseline restored by <see cref="Restart"/>. Clamped to at least 1 on ready.
+        /// </summary>
+        [ExportGroup("Lives and Respawn")]
+        [Export] public int MaxLives { get; private set; } = 5;
+
+        /// <summary>
         /// Seconds the entity stays dead before reviving, assigned via the editor.
         /// Negative values are treated as zero.
         /// </summary>
         [Export] public float RespawnDelay { get; private set; } = 1.5f;
-
-        /// <summary>
-        /// Number of lives the player starts with, assigned via the editor.
-        /// Also the baseline restored by <see cref="Restart"/>. Clamped to at least 1 on ready.
-        /// </summary>
-        [Export] public int MaxLives { get; private set; } = 5;
 
         /// <summary>
         /// Runtime lives state, managed exclusively by this component.

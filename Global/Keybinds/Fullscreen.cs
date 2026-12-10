@@ -1,6 +1,6 @@
 using Godot;
 
-namespace Global
+namespace NighthalkCoven.TouhouFuujinroku.Global.Keybinds
 {
 	/// <summary>
 	/// Toggles the game window between fullscreen and windowed mode when the

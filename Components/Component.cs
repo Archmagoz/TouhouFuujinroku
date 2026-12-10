@@ -1,6 +1,6 @@
 using Godot;
 
-namespace TouhouFuujinroku.Components
+namespace NighthalkCoven.TouhouFuujinroku.Components
 {
     /// <summary>
     /// Base node for reusable gameplay behavior attached as a child of an entity.

@@ -1,6 +1,6 @@
 using Godot;
 
-namespace TouhouFuujinroku.UI.Hud.Score
+namespace NighthalkCoven.TouhouFuujinroku.UI.Hud.Score
 {
     /// <summary>
     /// Renders the score with sprite frames 0 through 9. Child order runs from the units digit to the most significant digit.

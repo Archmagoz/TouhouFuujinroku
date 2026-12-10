@@ -2,7 +2,7 @@ using Godot;
 
 using System.Collections.Generic;
 
-namespace TouhouFuujinroku.UI.Menu.OptionsMenu
+namespace NighthalkCoven.TouhouFuujinroku.UI.Menu.OptionsMenu
 {
 	/// <summary>
 	/// Uses child sprite order from units upward. Frames 0 through 9 contain the bright digits. Missing dim frames fall back to a tint.
@@ -14,6 +14,7 @@ namespace TouhouFuujinroku.UI.Menu.OptionsMenu
 		/// Number of digits, counted from the units, that are always visible. Digits beyond this count are hidden
 		/// while they would be a leading zero. With 2, 5 is shown as "05", 50 as "50" and 100 as "100".
 		/// </summary>
+		[ExportGroup("Digit Layout")]
 		[Export(PropertyHint.Range, "1,9,1")] private int _minimumVisibleDigits = 1;
 
 		/// <summary>
@@ -21,6 +22,7 @@ namespace TouhouFuujinroku.UI.Menu.OptionsMenu
 		/// bright row in a strip with Vframes = 2. 0 means the strip has no dim row, so the dimmed look is
 		/// produced with <c>_dimTint</c>. A frame outside the strip is treated the same way.
 		/// </summary>
+		[ExportGroup("Unfocused Appearance")]
 		[Export] private int _dimFrameOffset = 10;
 
 		/// <summary>

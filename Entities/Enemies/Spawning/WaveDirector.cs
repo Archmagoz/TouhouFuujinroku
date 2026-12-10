@@ -4,10 +4,10 @@ using Godot;
 
 using GodotPrefabDict = Godot.Collections.Dictionary<string, Godot.PackedScene>;
 
-using TouhouFuujinroku.Entities.Enemies.GenericEnemies;
-using TouhouFuujinroku.Interfaces;
+using NighthalkCoven.TouhouFuujinroku.Entities.Enemies.GenericEnemies;
+using NighthalkCoven.TouhouFuujinroku.Interfaces;
 
-namespace TouhouFuujinroku.Entities.Enemies.Spawning
+namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
 {
     /// <summary>
     /// Spawns groups on the physics clock. Spawning completion and removal of the last tracked enemy are reported by separate signals.

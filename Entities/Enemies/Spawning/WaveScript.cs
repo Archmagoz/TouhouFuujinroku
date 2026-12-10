@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 
-namespace TouhouFuujinroku.Entities.Enemies.Spawning
+namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
 {
     /// <summary>
     /// Defines a level timeline through <see cref="Spawn"/> calls. <see cref="Build"/> sorts the events by time and preserves the order of groups scheduled at the same time.

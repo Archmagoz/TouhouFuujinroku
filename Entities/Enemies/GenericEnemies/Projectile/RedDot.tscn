@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://b6ujcbh1esqmc"]
+[gd_scene format=3 uid="uid://cumsyrqusr0c7"]
 
 [ext_resource type="Script" uid="uid://c5fkupb13gquw" path="res://Entities/Projectile/Projectile.cs" id="1_g08g6"]
 [ext_resource type="Texture2D" uid="uid://denrm6c45kvrm" path="res://Entities/Assets/Projectiles.png" id="2_wqjre"]

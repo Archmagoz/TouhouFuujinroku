@@ -1,8 +1,8 @@
 using Godot;
 
-using TouhouFuujinroku.Entities.Projectile;
+using NighthalkCoven.TouhouFuujinroku.Entities.Projectile;
 
-namespace TouhouFuujinroku.Interfaces
+namespace NighthalkCoven.TouhouFuujinroku.Interfaces
 {
 
     /// <summary>

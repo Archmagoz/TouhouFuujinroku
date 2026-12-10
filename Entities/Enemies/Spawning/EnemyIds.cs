@@ -1,4 +1,4 @@
-namespace TouhouFuujinroku.Entities.Enemies.Spawning
+namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
 {
     /// <summary>
     /// String keys used by wave scripts to request an enemy type.

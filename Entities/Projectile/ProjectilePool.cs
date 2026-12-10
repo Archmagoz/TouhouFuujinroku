@@ -2,9 +2,9 @@ using Godot;
 
 using System.Collections.Generic;
 
-using TouhouFuujinroku.Interfaces;
+using NighthalkCoven.TouhouFuujinroku.Interfaces;
 
-namespace TouhouFuujinroku.Entities.Projectile
+namespace NighthalkCoven.TouhouFuujinroku.Entities.Projectile
 {
 	/// <summary>
 	/// Reuses projectiles by prefab. Active and inactive instances are children of the pool so Godot releases both during level teardown.

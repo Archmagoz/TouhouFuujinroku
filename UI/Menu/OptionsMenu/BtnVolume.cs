@@ -1,9 +1,9 @@
 using Godot;
 
-using TouhouFuujinroku.Global.Controllers;
-using TouhouFuujinroku.Global.Settings.Audio;
+using NighthalkCoven.TouhouFuujinroku.Global.Controllers;
+using NighthalkCoven.TouhouFuujinroku.Global.Settings.Audio;
 
-namespace TouhouFuujinroku.UI.Menu.OptionsMenu
+namespace NighthalkCoven.TouhouFuujinroku.UI.Menu.OptionsMenu
 {
 	/// <summary>
 	/// Edits one <see cref="AudioSettings"/> channel. Left and right clamp at the limits. Activation wraps from the upper limit to zero.
@@ -14,17 +14,19 @@ namespace TouhouFuujinroku.UI.Menu.OptionsMenu
 		/// <summary>
 		/// Audio channel whose volume this button edits.
 		/// </summary>
+		[ExportGroup("Volume Control")]
 		[Export] private VolumeChannel _channel = VolumeChannel.Bgm;
-
-		/// <summary>
-		/// Digit display that shows the current volume. Usually a child of this button.
-		/// </summary>
-		[Export] private DigitDisplay _display;
 
 		/// <summary>
 		/// Percentage added or removed per step.
 		/// </summary>
 		[Export(PropertyHint.Range, "1,100,1")] private int _step = 5;
+
+		/// <summary>
+		/// Digit display that shows the current volume. Usually a child of this button.
+		/// </summary>
+		[ExportGroup("Display")]
+		[Export] private DigitDisplay _display;
 
 		public override void _Ready() => Refresh();
 

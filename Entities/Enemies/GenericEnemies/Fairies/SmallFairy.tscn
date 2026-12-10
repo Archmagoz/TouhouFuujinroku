@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://td8dhft4ai7c" path="res://Entities/Enemies/Assets/Enemies.png" id="1_p7e3w"]
 [ext_resource type="Script" uid="uid://cayeg228t3472" path="res://Entities/Enemies/GenericEnemies/GenericEnemy.cs" id="1_rxwda"]
-[ext_resource type="PackedScene" uid="uid://bltjhi4vk5tf3" path="res://Entities/Enemies/GenericEnemies/Projectile/GreenDot.tscn" id="2_ohic1"]
+[ext_resource type="PackedScene" uid="uid://xcj6nlltj7nx" path="res://Entities/Enemies/GenericEnemies/Projectile/GreenDot.tscn" id="2_ohic1"]
 [ext_resource type="PackedScene" uid="uid://bbfcxlk0s2cpm" path="res://Entities/Enemies/GenericEnemies/Weapons/Shotgun.tscn" id="5_tx7gd"]
 [ext_resource type="PackedScene" uid="uid://dxj0lkshro5gy" path="res://Components/SpeedComponent.tscn" id="6_ft0qj"]
 [ext_resource type="PackedScene" uid="uid://qnkfyeixmb6m" path="res://Components/HealthComponent.tscn" id="7_gveti"]

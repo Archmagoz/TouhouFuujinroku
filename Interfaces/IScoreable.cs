@@ -1,4 +1,4 @@
-namespace TouhouFuujinroku.Interfaces
+namespace NighthalkCoven.TouhouFuujinroku.Interfaces
 {
     public interface IScoreable
     {

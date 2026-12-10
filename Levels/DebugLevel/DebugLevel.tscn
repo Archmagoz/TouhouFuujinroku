@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://di8lk710vvgtk" path="res://Levels/DebugLevel/DebugLevel.cs" id="1_r64kg"]
 [ext_resource type="PackedScene" uid="uid://b6la2jobdl0tv" path="res://Entities/PlayableCharacters/Reimu/ReimuProjectile.tscn" id="2_amjf5"]
-[ext_resource type="PackedScene" uid="uid://bltjhi4vk5tf3" path="res://Entities/Enemies/GenericEnemies/Projectile/GreenDot.tscn" id="3_axnee"]
+[ext_resource type="PackedScene" uid="uid://bltjhi4vk5tf3" path="res://Entities/Enemies/Projectiles/GreenDot.tscn" id="3_axnee"]
 [ext_resource type="PackedScene" uid="uid://ldiv54j5b0m3" path="res://Entities/PlayableCharacters/Reimu/Reimu.tscn" id="5_n0rhh"]
 [ext_resource type="PackedScene" uid="uid://chl47sroglray" path="res://Entities/Enemies/Spawning/WaveDirector.tscn" id="5_r64kg"]
 [ext_resource type="AudioStream" uid="uid://dcbtytkoeudq4" path="res://Levels/Level01/Assets/Level01Soundtrack.ogg" id="6_4i2cl"]

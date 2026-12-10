@@ -1,7 +1,7 @@
 using System;
 using Godot;
 
-namespace TouhouFuujinroku.Entities.Enemies.Spawning
+namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
 {
     /// <summary>
     /// Resolution-independent description of an enemy trajectory.

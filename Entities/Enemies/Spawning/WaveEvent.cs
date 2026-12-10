@@ -1,4 +1,4 @@
-namespace TouhouFuujinroku.Entities.Enemies.Spawning
+namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
 {
     /// <summary>
     /// Describes a group of enemies that share a trajectory and spawn interval.

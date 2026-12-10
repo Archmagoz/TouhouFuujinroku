@@ -1,18 +1,19 @@
 using Godot;
 
-using TouhouFuujinroku.Components;
-using TouhouFuujinroku.Interfaces;
+using NighthalkCoven.TouhouFuujinroku.Components;
+using NighthalkCoven.TouhouFuujinroku.Interfaces;
 
-namespace TouhouFuujinroku.Entities.Enemies.Bosses
+namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Bosses
 {
     /// <summary>Runs the encounter lifecycle and delegates movement and attacks to each boss.</summary>
     public abstract partial class Boss : Area2D, IDamageable, IScoreable
     {
         [Signal] public delegate void DiedEventHandler(long points);
 
+        [ExportGroup("Scoring")]
         [Export] private long _pointValue;
 
-        [ExportGroup("Components")]
+        [ExportGroup("Combat Components")]
         [Export] private HealthComponent _health;
 
         [Export] private DamageFlashComponent _damageFlash;

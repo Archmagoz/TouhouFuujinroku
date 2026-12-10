@@ -1,9 +1,9 @@
 using Godot;
 
-using TouhouFuujinroku.Entities.Enemies.Spawning;
-using TouhouFuujinroku.Entities.Projectile;
+using NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning;
+using NighthalkCoven.TouhouFuujinroku.Entities.Projectile;
 
-namespace TouhouFuujinroku.Levels.Tools
+namespace NighthalkCoven.TouhouFuujinroku.Levels.Tools
 {
     /// <summary>
     /// Connect the player death signal in the level scene to cancel active spawns, return projectiles and flash the overlay.
@@ -11,7 +11,7 @@ namespace TouhouFuujinroku.Levels.Tools
     [GlobalClass]
     public partial class PlayfieldClearer : CanvasLayer
     {
-        [ExportGroup("Dependencies")]
+        [ExportGroup("Playfield Nodes")]
         [Export] private WaveDirector _waveDirector;
 
         /// <summary>
@@ -22,7 +22,7 @@ namespace TouhouFuujinroku.Levels.Tools
         /// <summary>
         /// Color of the flash. Its alpha channel is ignored.
         /// </summary>
-        [ExportGroup("Flash")]
+        [ExportGroup("Flash Overlay")]
         [Export] private Color _flashColor = Colors.White;
 
         /// <summary>

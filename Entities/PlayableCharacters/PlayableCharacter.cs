@@ -1,9 +1,9 @@
 using Godot;
 
-using TouhouFuujinroku.Components;
-using TouhouFuujinroku.Interfaces;
+using NighthalkCoven.TouhouFuujinroku.Components;
+using NighthalkCoven.TouhouFuujinroku.Interfaces;
 
-namespace TouhouFuujinroku.Entities.PlayableCharacters
+namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters
 {
     /// <summary>
     /// Handles player input, movement and damage immunity. Derived characters supply their presentation and weapon behavior.
@@ -33,20 +33,20 @@ namespace TouhouFuujinroku.Entities.PlayableCharacters
         [Signal] public delegate void GameOverEventHandler();
 
         /// <summary>Lives and one-hit health state. Its signals drive the death, respawn, lives, and game over handlers.</summary>
-        [ExportGroup("Components")]
+        [ExportGroup("Health and Movement")]
         [Export] private PlayerHealthComponent _health;
 
         /// <summary>Source of the movement speed. Halved while focus is held.</summary>
         [Export] private SpeedComponent _speed;
 
         /// <summary>Dead SE: played when the player dies, before the respawn delay.</summary>
-        [ExportGroup("Audio")]
+        [ExportGroup("Death Audio")]
         [Export] private AudioStreamPlayer2D _deathSound;
 
         /// <summary>
         /// Seconds of invincibility granted after each respawn.
         /// </summary>
-        [ExportGroup("Respawn")]
+        [ExportGroup("Respawn Protection")]
         [Export] private float _invincibilityDuration = 3f;
 
         /// <summary>True while the player has no health.</summary>

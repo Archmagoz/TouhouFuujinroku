@@ -1,8 +1,8 @@
 using Godot;
 
-using TouhouFuujinroku.Interfaces;
+using NighthalkCoven.TouhouFuujinroku.Interfaces;
 
-namespace TouhouFuujinroku.Entities.Enemies.GenericEnemies.Weapons
+namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Weapons
 {
     /// <summary>
     /// Owns the cooldown and shot quota. The owning enemy calls <see cref="TryFire"/> and derived weapons define the projectile pattern in <see cref="Fire"/>.
@@ -12,7 +12,7 @@ namespace TouhouFuujinroku.Entities.Enemies.GenericEnemies.Weapons
         /// <summary>
         /// Projectile scene passed to the firing pattern when a shot is accepted.
         /// </summary>
-        [ExportGroup("Configuration")]
+        [ExportGroup("Firing")]
         [Export] private PackedScene _bulletPrefab;
 
         /// <summary>
@@ -28,7 +28,7 @@ namespace TouhouFuujinroku.Entities.Enemies.GenericEnemies.Weapons
         /// <summary>
         /// Optional audio player used by the default shot playback.
         /// </summary>
-        [ExportGroup("Components")]
+        [ExportGroup("Shot Audio")]
         [Export] private AudioStreamPlayer2D _shotSound;
 
         /// <summary>Projectile configured by the scene, exposed to firing patterns.</summary>

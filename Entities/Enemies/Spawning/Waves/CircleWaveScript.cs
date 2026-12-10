@@ -1,6 +1,6 @@
 using Godot;
 
-namespace TouhouFuujinroku.Entities.Enemies.Spawning.Waves
+namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning.Waves
 {
     /// <summary>
     /// Orbiting formations.

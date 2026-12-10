@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" uid="uid://cfbir8gq80lfi" path="res://Entities/Enemies/Bosses/Cirno/CirnoRandomFlood.cs" id="1_weapon"]
-[ext_resource type="PackedScene" uid="uid://bltjhi4vk5tf3" path="res://Entities/Enemies/GenericEnemies/Projectile/GreenDot.tscn" id="2_bullet"]
+[ext_resource type="PackedScene" uid="uid://bltjhi4vk5tf3" path="res://Entities/Enemies/Projectiles/GreenDot.tscn" id="2_bullet"]
 [ext_resource type="AudioStream" uid="uid://cxu5am01eiop" path="res://Entities/Enemies/Assets/GenericShotSFX.wav" id="3_sound"]
 
 [node name="CirnoRandomFlood" type="Node2D" unique_id=1324098204 node_paths=PackedStringArray("_shotSound")]

@@ -1,6 +1,6 @@
 using Godot;
 
-namespace TouhouFuujinroku.UI.Hud.Lives
+namespace NighthalkCoven.TouhouFuujinroku.UI.Hud.Lives
 {
     /// <summary>
     /// Renders stars from the container in child order. The rightmost configured star is hidden first as lives are lost.

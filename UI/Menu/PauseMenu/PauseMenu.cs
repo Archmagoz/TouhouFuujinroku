@@ -1,8 +1,8 @@
 using Godot;
 
-using TouhouFuujinroku.Global.Controllers;
+using NighthalkCoven.TouhouFuujinroku.Global.Controllers;
 
-namespace TouhouFuujinroku.UI.Menu.PauseMenu
+namespace NighthalkCoven.TouhouFuujinroku.UI.Menu.PauseMenu
 {
     /// <summary>
     /// Keeps processing while the scene tree is paused so the same input action can resume gameplay.
@@ -12,6 +12,7 @@ namespace TouhouFuujinroku.UI.Menu.PauseMenu
         /// <summary>
         /// Button that receives focus when the menu opens, so keyboard and gamepad navigation work immediately.
         /// </summary>
+        [ExportGroup("Initial Focus")]
         [Export] private TextureButton _resumeButton;
 
         /// <summary>Whether the pause menu is currently open and the game is paused by it.</summary>

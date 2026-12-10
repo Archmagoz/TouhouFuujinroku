@@ -1,8 +1,8 @@
 using Godot;
 
-using TouhouFuujinroku.Entities.Enemies.Spawning;
+using NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning;
 
-namespace TouhouFuujinroku.Levels.Level01
+namespace NighthalkCoven.TouhouFuujinroku.Levels.Level01
 {
     /// <summary>
     /// Three easy waves of small fairies followed by three medium waves of mixed formations.

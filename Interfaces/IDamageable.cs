@@ -1,4 +1,4 @@
-namespace TouhouFuujinroku.Interfaces
+namespace NighthalkCoven.TouhouFuujinroku.Interfaces
 {
     /// <summary>
     /// Contract for entities that can receive and process damage.

@@ -1,6 +1,6 @@
-using TouhouFuujinroku.Global.Controllers;
+using NighthalkCoven.TouhouFuujinroku.Global.Controllers;
 
-namespace TouhouFuujinroku.UI.Menu.MainMenu
+namespace NighthalkCoven.TouhouFuujinroku.UI.Menu.MainMenu
 {
 	/// <summary>
 	/// Starts the persistent menu music and accepts scene connections for the start, options and quit buttons.

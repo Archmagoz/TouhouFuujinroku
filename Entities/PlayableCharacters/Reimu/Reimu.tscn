@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://ldiv54j5b0m3"]
 
-[ext_resource type="Texture2D" uid="uid://jveli1y7vv" path="res://Entities/PlayableCharacters/Assets/PlayableCharacters.png" id="1_118g0"]
+[ext_resource type="Texture2D" uid="uid://jveli1y7vv" path="res://Entities/PlayableCharacters/Reimu/Assets/PlayableCharacters.png" id="1_118g0"]
 [ext_resource type="Script" uid="uid://dirlw4yfch0mq" path="res://Entities/PlayableCharacters/Reimu/Reimu.cs" id="1_v87c3"]
 [ext_resource type="PackedScene" uid="uid://csx4k1ewihkwm" path="res://Components/PlayerHealthComponent.tscn" id="2_6xvey"]
 [ext_resource type="Script" uid="uid://c47fphfrle78r" path="res://Entities/PlayableCharacters/Reimu/ReimuAnimatedSprite.cs" id="3_6xvey"]
 [ext_resource type="PackedScene" uid="uid://dxj0lkshro5gy" path="res://Components/SpeedComponent.tscn" id="3_buwra"]
 [ext_resource type="PackedScene" uid="uid://bd843vt4pvk5p" path="res://Entities/PlayableCharacters/Reimu/ReimuWeapon.tscn" id="6_e10mn"]
-[ext_resource type="AudioStream" uid="uid://dufkjcah1pypw" path="res://Entities/PlayableCharacters/Assets/DeadSFX.wav" id="7_e10mn"]
+[ext_resource type="AudioStream" uid="uid://dufkjcah1pypw" path="res://Entities/PlayableCharacters/Reimu/Assets/DeadSFX.wav" id="7_e10mn"]
 [ext_resource type="Script" uid="uid://qknjyoeaqaa1" path="res://Entities/PlayableCharacters/Reimu/ReimuHitbox.cs" id="8_kkc3p"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_v87c3"]
@@ -237,12 +237,11 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_118g0"]
 radius = 5.0
 
-[node name="Reimu" type="CharacterBody2D" unique_id=2024202319 node_paths=PackedStringArray("_sprite", "_weapon", "_hitbox", "_health", "_speed", "_deathSound") groups=["player"]]
+[node name="Reimu" type="CharacterBody2D" unique_id=2024202319 node_paths=PackedStringArray("_sprite", "_weapon", "_health", "_speed", "_deathSound") groups=["player"]]
 collision_mask = 26
 script = ExtResource("1_v87c3")
 _sprite = NodePath("ReimuAnimatedSprite")
 _weapon = NodePath("ReimuWeapon")
-_hitbox = NodePath("ReimuHitbox")
 _health = NodePath("PlayerHealthComponent")
 _speed = NodePath("SpeedComponent")
 _deathSound = NodePath("DeadSFX")

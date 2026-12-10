@@ -1,6 +1,6 @@
 using Godot;
 
-namespace TouhouFuujinroku.Components
+namespace NighthalkCoven.TouhouFuujinroku.Components
 {
     /// <summary>
     /// Applies a per-instance shader material to the target. The shader blends RGB toward the flash color while preserving the sprite alpha.

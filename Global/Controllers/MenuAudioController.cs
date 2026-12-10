@@ -1,6 +1,6 @@
 using Godot;
 
-namespace TouhouFuujinroku.Global.Controllers
+namespace NighthalkCoven.TouhouFuujinroku.Global.Controllers
 {
     /// <summary>
     /// Global access point for menu audio: background music and UI sound effects.

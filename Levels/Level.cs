@@ -2,14 +2,14 @@ using Godot;
 
 using SystemDict = System.Collections.Generic.Dictionary<Godot.PackedScene, int>;
 
-using TouhouFuujinroku.Entities.Enemies.Spawning;
-using TouhouFuujinroku.Entities.Enemies.Bosses;
-using TouhouFuujinroku.Entities.PlayableCharacters.Reimu;
-using TouhouFuujinroku.Entities.Projectile;
-using TouhouFuujinroku.Global.Controllers;
-using TouhouFuujinroku.UI.Hud;
+using NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning;
+using NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Bosses;
+using NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters.Reimu;
+using NighthalkCoven.TouhouFuujinroku.Entities.Projectile;
+using NighthalkCoven.TouhouFuujinroku.Global.Controllers;
+using NighthalkCoven.TouhouFuujinroku.UI.Hud;
 
-namespace TouhouFuujinroku.Levels
+namespace NighthalkCoven.TouhouFuujinroku.Levels
 {
     /// <summary>
     /// Coordinates the projectile pool, HUD and wave timeline. Connect the player signals in the level scene and call <c>base._Ready()</c> when overriding initialization.
@@ -19,7 +19,7 @@ namespace TouhouFuujinroku.Levels
         /// <summary>
         /// Plays the level's enemy script. The level only chooses WHICH script runs.
         /// </summary>
-        [ExportGroup("Components")]
+        [ExportGroup("Level Nodes")]
         [Export] private WaveDirector _waveDirector;
 
         /// <summary>
@@ -44,7 +44,7 @@ namespace TouhouFuujinroku.Levels
         [Export] private Boss _boss;
 
         /// <summary>Player bullet prefab, prewarmed in the projectile pool.</summary>
-        [ExportGroup("Projectiles")]
+        [ExportGroup("Projectile Pool Prewarm")]
         [Export] private PackedScene _reimuBulletPrefab;
 
         /// <summary>Common enemy bullet prefab, prewarmed in the projectile pool.</summary>
@@ -59,7 +59,7 @@ namespace TouhouFuujinroku.Levels
         /// <summary>
         /// Seconds before leaving after the boss dies, or after the final spawn in levels without a boss.
         /// </summary>
-        [ExportGroup("Flow")]
+        [ExportGroup("Clear Timing")]
         [Export] private float _clearDelay = 6f;
 
         public override void _Ready()

@@ -1,11 +1,14 @@
 using Godot;
 
-namespace TouhouFuujinroku.Entities.Enemies.GenericEnemies.Weapons
+using NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Weapons;
+
+namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.GenericEnemies.Weapons
 {
 	/// <summary>Generic rotating ring that adds a small angle offset on every salvo.</summary>
 	[GlobalClass]
 	public partial class SpiralWeapon : EnemyWeapon
 	{
+		[ExportGroup("Spiral Pattern")]
 		[Export] private int _projectilesPerSalvo = 6;
 		[Export] private float _angleStep = 0.22f;
 

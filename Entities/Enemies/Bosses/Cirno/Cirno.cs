@@ -1,14 +1,14 @@
 using Godot;
 
-using TouhouFuujinroku.Interfaces;
+using NighthalkCoven.TouhouFuujinroku.Interfaces;
 
-namespace TouhouFuujinroku.Entities.Enemies.Bosses.Cirno
+namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Bosses.Cirno
 {
 	/// <summary>Cirno boss controller that alternates between her two spell patterns.</summary>
 	[GlobalClass]
 	public partial class Cirno : Boss
 	{
-		[ExportGroup("Cirno")]
+		[ExportGroup("Attack Weapons")]
 		[Export] private CirnoShotgun _shotgun;
 		[Export] private CirnoRandomFlood _randomFlood;
 

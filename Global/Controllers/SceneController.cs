@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-namespace TouhouFuujinroku.Global.Controllers
+namespace NighthalkCoven.TouhouFuujinroku.Global.Controllers
 {
 	/// <summary>
 	/// Identifies every scene the controller knows how to load.

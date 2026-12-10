@@ -1,6 +1,6 @@
 using Godot;
 
-namespace TouhouFuujinroku.Entities.PlayableCharacters.Reimu
+namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters.Reimu
 {
 	/// <summary>
 	/// The player's collision shape, able to draw itself. While focus mode is active the shape is drawn over

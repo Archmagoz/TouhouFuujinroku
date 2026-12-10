@@ -3,9 +3,9 @@ using Godot.Collections;
 
 using System.Collections.Generic;
 
-using TouhouFuujinroku.Interfaces;
+using NighthalkCoven.TouhouFuujinroku.Interfaces;
 
-namespace TouhouFuujinroku.Entities.PlayableCharacters.Reimu
+namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters.Reimu
 {
 	/// <summary>
 	/// Reimu's weapon: four orbiting option sprites that trail the player, rotate continuously,
@@ -24,10 +24,26 @@ namespace TouhouFuujinroku.Entities.PlayableCharacters.Reimu
 	public partial class ReimuWeapon : Node2D
 	{
 		/// <summary>
+		/// Seconds between shots.
+		/// </summary>
+		[ExportGroup("Firing")]
+		[Export] private float _fireRate = 0.1f;
+
+		/// <summary>
+		/// Bullet prefab rented from the projectile pool on each shot.
+		/// </summary>
+		[Export] private PackedScene _bulletPrefab;
+
+		/// <summary>
+		/// Audio played on each shot. Optional, may be null.
+		/// </summary>
+		[ExportGroup("Shot Audio")]
+		[Export] private AudioStreamPlayer2D _shotSound;
+
+		/// <summary>
 		/// How fast each sprite chases its target position. Higher is snappier.
 		/// </summary>
-		[ExportGroup("Configuration")]
-		[ExportSubgroup("Formation")]
+		[ExportGroup("Formation")]
 		[Export] private float _followSpeed = 64f;
 
 		/// <summary>
@@ -44,22 +60,6 @@ namespace TouhouFuujinroku.Entities.PlayableCharacters.Reimu
 		/// Vertical distance, in pixels, the bottom sprites shift forward on focus. Negative is up.
 		/// </summary>
 		[Export] private float _focusForwardY = -15f;
-
-		/// <summary>
-		/// Seconds between shots.
-		/// </summary>
-		[ExportSubgroup("Firing")]
-		[Export] private float _fireRate = 0.1f;
-
-		/// <summary>
-		/// Bullet prefab rented from the projectile pool on each shot.
-		/// </summary>
-		[Export] private PackedScene _bulletPrefab;
-
-		/// <summary>
-		/// Audio played on each shot. Optional, may be null.
-		/// </summary>
-		[Export] private AudioStreamPlayer2D _shotSound;
 
 		/// <summary>
 		/// Sprite rotation speed in radians per second: one full clockwise rotation per second.

@@ -1,6 +1,6 @@
-using TouhouFuujinroku.Global.Controllers;
+using NighthalkCoven.TouhouFuujinroku.Global.Controllers;
 
-namespace TouhouFuujinroku.UI.Menu.OptionsMenu
+namespace NighthalkCoven.TouhouFuujinroku.UI.Menu.OptionsMenu
 {
     /// <summary>
     /// Hosts the per-channel volume controls and the return button.

@@ -1,9 +1,9 @@
 using Godot;
 
-using TouhouFuujinroku.Interfaces;
-using TouhouFuujinroku.Components;
+using NighthalkCoven.TouhouFuujinroku.Interfaces;
+using NighthalkCoven.TouhouFuujinroku.Components;
 
-namespace TouhouFuujinroku.Entities.Projectile
+namespace NighthalkCoven.TouhouFuujinroku.Entities.Projectile
 {
 	/// <summary>
 	/// Straight-moving projectile that damages any <see cref="IDamageable"/> it touches.
@@ -19,7 +19,7 @@ namespace TouhouFuujinroku.Entities.Projectile
 		/// <summary>
 		/// Travel speed in pixels per second.
 		/// </summary>
-		[ExportGroup("Configuration")]
+		[ExportGroup("Projectile Behavior")]
 		[Export] private SpeedComponent _speed;
 
 		/// <summary>

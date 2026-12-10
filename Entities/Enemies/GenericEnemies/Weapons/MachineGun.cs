@@ -1,11 +1,14 @@
 using Godot;
 
-namespace TouhouFuujinroku.Entities.Enemies.GenericEnemies.Weapons
+using NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Weapons;
+
+namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.GenericEnemies.Weapons
 {
 	/// <summary>Repeating automatic fire that stays active for a configurable two-second window.</summary>
 	[GlobalClass]
 	public partial class MachineGun : EnemyWeapon
 	{
+		[ExportGroup("Firing Cycle")]
 		[Export] private float _activeDuration = 2f;
 		[Export] private float _restDuration = 1f;
 

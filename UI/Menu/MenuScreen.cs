@@ -2,9 +2,9 @@ using Godot;
 
 using System.Collections.Generic;
 
-using TouhouFuujinroku.Global.Controllers;
+using NighthalkCoven.TouhouFuujinroku.Global.Controllers;
 
-namespace TouhouFuujinroku.UI.Menu
+namespace NighthalkCoven.TouhouFuujinroku.UI.Menu
 {
     /// <summary>
     /// Applies shared focus feedback and maps mouse hover to keyboard and gamepad focus. Scene textures represent the focused state and each button starts with the configured unfocused tint.

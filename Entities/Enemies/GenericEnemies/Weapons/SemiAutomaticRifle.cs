@@ -1,11 +1,14 @@
 using Godot;
 
-namespace TouhouFuujinroku.Entities.Enemies.GenericEnemies.Weapons
+using NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Weapons;
+
+namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.GenericEnemies.Weapons
 {
 	/// <summary>Fires five aimed rounds per trigger cycle, then waits before starting another cycle.</summary>
 	[GlobalClass]
 	public partial class SemiAutomaticRifle : EnemyWeapon
 	{
+		[ExportGroup("Burst Pattern")]
 		[Export] private int _roundsPerBurst = 5;
 		[Export] private float _burstRest = 1.25f;
 

@@ -1,6 +1,6 @@
 using Godot;
 
-namespace TouhouFuujinroku.Components
+namespace NighthalkCoven.TouhouFuujinroku.Components
 {
 	/// <summary>
 	/// Clamps health to the configured range and emits <see cref="Death"/> once per transition to zero.
@@ -27,6 +27,7 @@ namespace TouhouFuujinroku.Components
 		/// and the baseline restored by <see cref="Reset"/>. Clamped to at least 1 on ready.
 		/// Derived components may override it before <c>base._Ready()</c> runs.
 		/// </summary>
+		[ExportGroup("Health")]
 		[Export] public int MaxHealth { get; protected set; } = 100;
 
 		/// <summary>
