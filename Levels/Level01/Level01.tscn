@@ -25,13 +25,13 @@ size = Vector2(20, 422)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4tne8"]
 size = Vector2(314, 20)
 
-[node name="Level01" type="Node2D" unique_id=641409104 node_paths=PackedStringArray("_waveDirector", "_projectilePool", "_player", "_hud", "_boss")]
+[node name="Level01" type="Node2D" unique_id=641409104 node_paths=PackedStringArray("_waveDirector", "_projectilePool", "_player", "_boss", "_hud")]
 script = ExtResource("1_i4sge")
 _waveDirector = NodePath("WaveDirector")
 _projectilePool = NodePath("ProjectilePool")
 _player = NodePath("Reimu")
-_hud = NodePath("Hud")
 _boss = NodePath("Cirno")
+_hud = NodePath("Hud")
 _projectilePrewarm = Dictionary[PackedScene, int]({
 ExtResource("2_8fwil"): 128,
 ExtResource("3_1qgca"): 128,
