@@ -1,10 +1,10 @@
 using Godot;
 
-using NighthalkCoven.TouhouFuujinroku.Global.Controllers;
 using NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Bosses;
 using NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning;
 using NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters;
 using NighthalkCoven.TouhouFuujinroku.Entities.Projectiles;
+using NighthalkCoven.TouhouFuujinroku.Global.Controllers;
 using NighthalkCoven.TouhouFuujinroku.UI.Hud;
 
 namespace NighthalkCoven.TouhouFuujinroku.Levels
