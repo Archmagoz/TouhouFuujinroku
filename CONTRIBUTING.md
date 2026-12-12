@@ -3,8 +3,8 @@
 ## Project structure
 
 - `Components/` contains reusable node behavior such as health, speed, and damage feedback. `Interfaces/` defines the damage, score, and projectile-pool contracts.
-- `Entities/` groups playable characters, enemies, and projectile infrastructure. Keep generic enemy weapons in `Entities/Enemies/Weapons/` and boss-specific weapons beside their bosses.
-- `Levels/` connects the HUD, player, wave director, boss, and level-owned pool. Define spawn timelines in wave scripts and trajectories in path patterns. Assign the player and the projectile prewarm counts in each level scene.
+- `Entities/` groups playable characters, enemies, and projectile infrastructure. Give each regular enemy its own `[GlobalClass]` subclass of `GenericEnemy` and attach it to the root of its matching scene. Keep generic enemy weapons in `Entities/Enemies/Weapons/` and boss-specific weapons beside their bosses.
+- `Levels/` connects the HUD, player, wave director, boss, and level-owned pool. Define spawn timelines in wave scripts and trajectories in path patterns. Assign the player, enemy scenes, ordered boss scenes, and projectile prewarm counts in each level scene. Enemy scene filenames without extensions must match the wave IDs. The level prepares one instance per scheduled spawn.
 - `UI/` contains the HUD and menus. `Global/` holds application-wide navigation, menu audio, audio settings, and fullscreen input.
 
 ## C# conventions

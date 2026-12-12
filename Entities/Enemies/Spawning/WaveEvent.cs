@@ -7,6 +7,6 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
     /// <param name="Count">Number of enemies in the group.</param>
     /// <param name="Interval">Seconds between consecutive enemies (0 = all at once).</param>
     /// <param name="Path">Trajectory shared by every enemy in the group.</param>
-    /// <param name="EnemyId">Enemy identifier resolved by the director into a prefab.</param>
+    /// <param name="EnemyId">Enemy identifier used to take a prepared instance from the level.</param>
     public sealed record WaveEvent(float Time, int Count, float Interval, PathPattern Path, string EnemyId);
 }

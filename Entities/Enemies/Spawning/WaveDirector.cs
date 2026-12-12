@@ -1,11 +1,10 @@
+using System;
 using System.Collections.Generic;
 
 using Godot;
 
 using NighthalkCoven.TouhouFuujinroku.Entities.Enemies.GenericEnemies;
 using NighthalkCoven.TouhouFuujinroku.Interfaces;
-
-using EnemySceneMap = Godot.Collections.Dictionary<string, Godot.PackedScene>;
 
 namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
 {
@@ -30,15 +29,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
         [Signal] public delegate void EnemyDefeatedEventHandler(long points);
 
         /// <summary>
-        /// Maps <see cref="EnemyIds"/> keys to prefabs. Every id used by a script must be registered here.
-        /// </summary>
-        [ExportGroup("Spawning")]
-        [Export] private EnemySceneMap _enemyPrefabs = [];
-
-        /// <summary>
         /// Rectangle, in level-local coordinates, that normalized path points are mapped onto.
         /// Adjust it to match the actual gameplay area.
         /// </summary>
+        [ExportGroup("Spawning")]
         [Export] private Rect2 _playfield = new(-254f, -212f, 312f, 424f);
 
         /// <summary>
@@ -50,6 +44,8 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
         /// Pool supplied by the owning level. The director does not resolve global services.
         /// </summary>
         private IProjectilePool _projectilePool;
+
+        private Func<string, GenericEnemy> _takeEnemy;
 
         /// <summary>Current script timeline, sorted by time.</summary>
         private IReadOnlyList<WaveEvent> _events = [];
@@ -95,11 +91,12 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
         public void SetProjectilePool(IProjectilePool projectilePool) => _projectilePool = projectilePool;
 
         /// <summary>
-        /// Starts a timeline from time zero and discards pending spawn groups.
+        /// Starts a sorted timeline from time zero. Each spawn takes one prepared node from the level.
         /// </summary>
-        public void Play(WaveScript script)
+        public void Play(IReadOnlyList<WaveEvent> events, Func<string, GenericEnemy> takeEnemy)
         {
-            _events = script.Build();
+            _events = events;
+            _takeEnemy = takeEnemy;
             _nextEventIndex = 0;
             _elapsed = 0f;
             _activeGroups.Clear();
@@ -186,11 +183,8 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
         /// </summary>
         private void SpawnEnemy(WaveEvent spawnEvent)
         {
-            if (!_enemyPrefabs.TryGetValue(spawnEvent.EnemyId, out var prefab) || prefab == null)
-            {
-                GD.PushWarning($"WaveDirector: no prefab registered for enemy id '{spawnEvent.EnemyId}'.");
-                return;
-            }
+            var enemy = _takeEnemy(spawnEvent.EnemyId);
+            if (enemy == null) return;
 
             var path = new Path2D { Curve = BuildCurve(spawnEvent.Path) };
 
@@ -199,7 +193,6 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
             path.AddChild(follow);
             AddChild(path);
 
-            var enemy = prefab.Instantiate<GenericEnemy>();
             AddChild(enemy);
             enemy.SetPath(follow);
             enemy.SetProjectilePool(_projectilePool);

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ce7l62b4iwtvb"]
 
-[ext_resource type="Script" uid="uid://cayeg228t3472" path="res://Entities/Enemies/GenericEnemies/GenericEnemy.cs" id="1_17o3k"]
+[ext_resource type="Script" uid="uid://wmyfd7g7t2bl" path="res://Entities/Enemies/GenericEnemies/Fairies/RedFairy.cs" id="1_17o3k"]
 [ext_resource type="Texture2D" uid="uid://td8dhft4ai7c" path="res://Entities/Enemies/Assets/Enemies.png" id="2_mavy2"]
 [ext_resource type="PackedScene" uid="uid://cv3x6sl4ju7vj" path="res://Entities/Enemies/Weapons/MachineGun.tscn" id="3_gfcu3"]
 [ext_resource type="PackedScene" uid="uid://dxj0lkshro5gy" path="res://Components/SpeedComponent.tscn" id="5_mlqn6"]
@@ -125,7 +125,7 @@ _sprite = NodePath("AnimatedSprite")
 _health = NodePath("HealthComponent")
 _speed = NodePath("SpeedComponent")
 _damageFlash = NodePath("DamageFlashComponent")
-metadata/_custom_type_script = "uid://cayeg228t3472"
+metadata/_custom_type_script = "uid://wmyfd7g7t2bl"
 
 [node name="AnimatedSprite" type="AnimatedSprite2D" parent="." unique_id=1203939961]
 sprite_frames = SubResource("SpriteFrames_wno3y")

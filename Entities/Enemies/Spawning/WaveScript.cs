@@ -13,7 +13,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
 
         /// <summary>
         /// Composes the script and returns its events ordered by spawn time.
-        /// Called once by the director when playback starts.
+        /// Called once by the level before preparing enemies.
         /// </summary>
         /// <returns>Events sorted by <see cref="WaveEvent.Time"/>.</returns>
         public IReadOnlyList<WaveEvent> Build()
@@ -38,7 +38,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
         /// <param name="interval">Seconds between consecutive enemies (0 = all at once).</param>
         /// <param name="path">Trajectory shared by every enemy in the group.</param>
         /// <param name="enemyId">Enemy identifier, see <see cref="EnemyIds"/>.</param>
-        protected void Spawn(float time, int count, float interval, PathPattern path, string enemyId = EnemyIds.Generic)
+        protected void Spawn(float time, int count, float interval, PathPattern path, string enemyId = EnemyIds.BlueFairy)
         {
             _events.Add(new WaveEvent(time, count, interval, path, enemyId));
         }

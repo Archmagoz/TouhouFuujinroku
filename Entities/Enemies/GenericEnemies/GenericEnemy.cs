@@ -9,8 +9,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.GenericEnemies
     /// <summary>
     /// Follows a trajectory supplied by the wave director. Each enemy scene configures its weapon, health, speed and hit feedback through exports.
     /// </summary>
-    [GlobalClass]
-    public partial class GenericEnemy : Area2D, IDamageable, IScoreable
+    public abstract partial class GenericEnemy : Area2D, IDamageable, IScoreable
     {
         /// <summary>
         /// Raised once on death, carrying the point value. Subscribed to by score listeners (e.g. the HUD).

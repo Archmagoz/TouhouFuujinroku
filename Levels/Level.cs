@@ -1,12 +1,17 @@
+using System.Collections.Generic;
+using System.IO;
+
 using Godot;
-using Godot.Collections;
 
 using NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Bosses;
+using NighthalkCoven.TouhouFuujinroku.Entities.Enemies.GenericEnemies;
 using NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning;
 using NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters;
 using NighthalkCoven.TouhouFuujinroku.Entities.Projectiles;
 using NighthalkCoven.TouhouFuujinroku.Global.Controllers;
 using NighthalkCoven.TouhouFuujinroku.UI.Hud;
+
+using GodotCollections = Godot.Collections;
 
 namespace NighthalkCoven.TouhouFuujinroku.Levels
 {
@@ -33,18 +38,22 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels
         [Export] private PlayableCharacter _player;
 
         /// <summary>
-        /// Optional boss present in the level. Bosses use the same projectile pool as regular enemies.
-        /// </summary>
-        [Export] private Boss _boss;
-
-        /// <summary>
         /// Single entry point for everything displayed on the HUD. Optional. The level never reaches into its widgets.
         /// </summary>
         [Export] private Hud _hud;
 
+        /// <summary>Enemy scene filenames match the IDs requested by the timeline.</summary>
+        [ExportGroup("Encounters")]
+        [Export] private GodotCollections.Array<PackedScene> _enemyScenes = [];
+
+        /// <summary>Bosses appear in array order after the last wave clears.</summary>
+        [Export] private GodotCollections.Array<PackedScene> _bossScenes = [];
+
+        [Export] private Vector2 _bossPosition = new(-98f, -150f);
+
         /// <summary>Projectile scenes and the number of inactive instances to create for each at startup.</summary>
         [ExportGroup("Projectile Pool Prewarm")]
-        [Export] private Dictionary<PackedScene, int> _projectilePrewarm = [];
+        [Export] private GodotCollections.Dictionary<PackedScene, int> _projectilePrewarm = [];
 
         /// <summary>
         /// Seconds before leaving after the boss dies, or after the final spawn in levels without a boss.
@@ -52,19 +61,43 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels
         [ExportGroup("Clear Timing")]
         [Export] private float _clearDelay = 6f;
 
+        private readonly Dictionary<string, Queue<GenericEnemy>> _enemies = new();
+        private readonly Queue<Boss> _bosses = new();
+
         public override void _Ready()
         {
             MenuAudioController.Instance.StopMusic();
             _projectilePool.Initialize(_projectilePrewarm);
             _player?.SetProjectilePool(_projectilePool);
-            _boss?.SetProjectilePool(_projectilePool);
 
-            if (_boss == null)
+            var events = CreateWaveScript().Build();
+            PrepareEnemies(events);
+            foreach (var scene in _bossScenes)
+            {
+                if (scene == null) continue;
+
+                var boss = scene.Instantiate<Boss>();
+                boss.Position = _bossPosition;
+                _bosses.Enqueue(boss);
+            }
+
+            if (_bosses.Count == 0)
                 _waveDirector.ScriptFinished += LeaveAfterClearDelay;
 
             _waveDirector.SetProjectilePool(_projectilePool);
             ReportInitialLives();
-            _waveDirector.Play(CreateWaveScript());
+            _waveDirector.Play(events, TakeEnemy);
+        }
+
+        public override void _ExitTree()
+        {
+            // Unspawned nodes have no parent to free them on an early exit.
+            foreach (var queue in _enemies.Values)
+                while (queue.TryDequeue(out var enemy))
+                    enemy.Free();
+
+            while (_bosses.TryDequeue(out var boss))
+                boss.Free();
         }
 
         protected abstract WaveScript CreateWaveScript();
@@ -79,24 +112,64 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels
 
         private void OnGameOver() => LeaveLevel();
 
-        /// <summary>
-        /// Clears remaining projectiles before enabling a boss staged with disabled processing.
-        /// </summary>
-        private void OnEnemiesCleared()
+        private void PrepareEnemies(IReadOnlyList<WaveEvent> events)
         {
-            if (!IsInstanceValid(_boss) || !_boss.IsInsideTree() || _boss.IsQueuedForDeletion()) return;
-            if (_boss.ProcessMode != ProcessModeEnum.Disabled) return;
+            var scenes = new Dictionary<string, PackedScene>();
+            foreach (var scene in _enemyScenes)
+            {
+                if (scene == null) continue;
 
-            _projectilePool.ReturnAll();
-            _boss.StartEncounter();
+                var id = Path.GetFileNameWithoutExtension(scene.ResourcePath);
+                if (!scenes.TryAdd(id, scene))
+                    GD.PushWarning($"Duplicate enemy scene ID '{id}' in {Name}.");
+            }
+
+            foreach (var group in events)
+            {
+                if (!scenes.TryGetValue(group.EnemyId, out var scene))
+                {
+                    GD.PushWarning($"Missing enemy scene '{group.EnemyId}' in {Name}.");
+                    continue;
+                }
+
+                if (!_enemies.TryGetValue(group.EnemyId, out var queue))
+                    _enemies[group.EnemyId] = queue = new Queue<GenericEnemy>();
+
+                for (int i = 0; i < group.Count; i++)
+                    queue.Enqueue(scene.Instantiate<GenericEnemy>());
+            }
         }
 
-        /// <summary>
-        /// Defers returning projectiles to the pool because the boss can die during a collision callback.
-        /// </summary>
+        private GenericEnemy TakeEnemy(string id) =>
+            _enemies.TryGetValue(id, out var queue) && queue.TryDequeue(out var enemy) ? enemy : null;
+
+        private void OnEnemiesCleared()
+        {
+            if (_bosses.Count > 0)
+                Callable.From(StartNextBoss).CallDeferred();
+        }
+
+        private void StartNextBoss()
+        {
+            if (!IsInsideTree() || !_bosses.TryDequeue(out var boss)) return;
+
+            _projectilePool.ReturnAll();
+            boss.Died += OnBossDefeated;
+            boss.SetProjectilePool(_projectilePool);
+            AddChild(boss);
+            boss.StartEncounter();
+        }
+
         private void OnBossDefeated(long points)
         {
             OnEnemyDefeated(points);
+            // Collision callbacks cannot safely change the physics tree.
+            if (_bosses.Count > 0)
+            {
+                Callable.From(StartNextBoss).CallDeferred();
+                return;
+            }
+
             Callable.From(_projectilePool.ReturnAll).CallDeferred();
             LeaveAfterClearDelay();
         }
