@@ -32,7 +32,6 @@ _player = NodePath("Reimu")
 _hud = NodePath("Hud")
 _enemyScenes = Array[PackedScene]([ExtResource("9_kpwub")])
 _bossScenes = Array[PackedScene]([ExtResource("13_n0rhh")])
-_bossPosition = Vector2(-104, -158)
 _projectilePrewarm = Dictionary[PackedScene, int]({
 ExtResource("2_amjf5"): 128,
 ExtResource("3_axnee"): 128,

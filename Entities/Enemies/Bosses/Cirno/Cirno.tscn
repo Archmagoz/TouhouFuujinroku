@@ -79,6 +79,7 @@ libraries/ = SubResource("AnimationLibrary_xcw1q")
 autoplay = &"default"
 
 [node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=814275933]
+visible = false
 position = Vector2(1, 0)
 shape = SubResource("CapsuleShape2D_3yea8")
 debug_color = Color(0.99999994, 0.017124055, 0.016496334, 0.41960785)

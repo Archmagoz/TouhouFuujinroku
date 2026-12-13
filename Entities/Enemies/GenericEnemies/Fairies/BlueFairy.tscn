@@ -132,6 +132,7 @@ sprite_frames = SubResource("SpriteFrames_wno3y")
 autoplay = "default"
 
 [node name="Hitbox" type="CollisionShape2D" parent="." unique_id=208143053]
+visible = false
 shape = SubResource("CircleShape2D_p7e3w")
 
 [node name="Shotgun" parent="." unique_id=2111850642 instance=ExtResource("5_tx7gd")]

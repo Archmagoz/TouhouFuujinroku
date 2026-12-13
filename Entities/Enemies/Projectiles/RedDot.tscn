@@ -22,6 +22,7 @@ metadata/_custom_type_script = "uid://c5fkupb13gquw"
 texture = SubResource("AtlasTexture_5afww")
 
 [node name="Hitbox" type="CollisionShape2D" parent="." unique_id=1750529550]
+visible = false
 shape = SubResource("CircleShape2D_66tj1")
 debug_color = Color(0.98913294, 0, 0.29938826, 0.41960785)
 

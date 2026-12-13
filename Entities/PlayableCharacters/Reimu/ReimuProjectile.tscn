@@ -24,6 +24,7 @@ metadata/_custom_type_script = "uid://c5fkupb13gquw"
 texture = SubResource("AtlasTexture_r1q6k")
 
 [node name="Hitbox" type="CollisionShape2D" parent="." unique_id=943714919]
+visible = false
 position = Vector2(12.5, 0)
 shape = SubResource("RectangleShape2D_70rho")
 
