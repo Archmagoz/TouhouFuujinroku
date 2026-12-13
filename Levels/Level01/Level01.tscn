@@ -35,8 +35,8 @@ _enemyScenes = Array[PackedScene]([ExtResource("3_1aqau"), ExtResource("3_redfai
 _bossScenes = Array[PackedScene]([ExtResource("13_cirno")])
 _projectilePrewarm = Dictionary[PackedScene, int]({
 ExtResource("2_8fwil"): 128,
-ExtResource("3_1qgca"): 128,
-ExtResource("4_7mon3"): 128
+ExtResource("3_1qgca"): 32,
+ExtResource("4_7mon3"): 32
 })
 _clearDelay = 2.0
 
