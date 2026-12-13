@@ -49,8 +49,6 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels
         /// <summary>Bosses appear in array order after the last wave clears.</summary>
         [Export] private GodotCollections.Array<PackedScene> _bossScenes = [];
 
-        [Export] private Vector2 _bossPosition = new(-98f, -150f);
-
         /// <summary>Projectile scenes and the number of inactive instances to create for each at startup.</summary>
         [ExportGroup("Projectile Pool Prewarm")]
         [Export] private GodotCollections.Dictionary<PackedScene, int> _projectilePrewarm = [];
@@ -61,7 +59,8 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels
         [ExportGroup("Clear Timing")]
         [Export] private float _clearDelay = 6f;
 
-        private readonly Dictionary<string, Queue<GenericEnemy>> _enemies = new();
+        private readonly Dictionary<string, Queue<GenericEnemy>> _enemies = [];
+        private readonly Vector2 _bossPosition = new(-98f, -150f);
         private readonly Queue<Boss> _bosses = new();
 
         public override void _Ready()
