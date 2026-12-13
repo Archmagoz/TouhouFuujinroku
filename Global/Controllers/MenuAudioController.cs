@@ -26,10 +26,22 @@ namespace NighthalkCoven.TouhouFuujinroku.Global.Controllers
 
         public override void _Ready()
         {
+            if (Instance != null)
+            {
+                QueueFree();
+                return;
+            }
+
             Instance = this;
 
             _menuBgmPlayer = GetNode<AudioStreamPlayer>("MenuBGM");
             _selectSfxPlayer = GetNode<AudioStreamPlayer>("SelectSFX");
+        }
+
+        public override void _ExitTree()
+        {
+            if (Instance == this)
+                Instance = null;
         }
 
         public void PlayMenuSelectSFX() => _selectSfxPlayer.Play();

@@ -100,6 +100,9 @@ namespace NighthalkCoven.TouhouFuujinroku.Global.Controllers
         /// </summary>
         private readonly Dictionary<Scene, PackedScene> _cache = [];
 
+        /// <summary>Base scripts shared by the cached scenes.</summary>
+        private readonly List<CSharpScript> _warmupScripts = [];
+
         /// <summary>
         /// Loads currently running. Prevents issuing duplicate threaded requests for the same scene
         /// (e.g. a warm-up still running when the player already clicked the button).
@@ -132,6 +135,15 @@ namespace NighthalkCoven.TouhouFuujinroku.Global.Controllers
             BuildFadeOverlay();
             SetProcessInput(false);
 
+            // Godot 4.8 Mono leaks a RefCounted when a worker first resolves a C# base
+            // script through a derived script. Resolve these dependencies on the main thread.
+            _warmupScripts.Add(GD.Load<CSharpScript>("res://Components/Component.cs"));
+            _warmupScripts.Add(GD.Load<CSharpScript>("res://Levels/Level.cs"));
+            _warmupScripts.Add(GD.Load<CSharpScript>("res://Entities/Enemies/GenericEnemies/GenericEnemy.cs"));
+            _warmupScripts.Add(GD.Load<CSharpScript>("res://Entities/Enemies/Weapons/EnemyWeapon.cs"));
+            _warmupScripts.Add(GD.Load<CSharpScript>("res://Entities/PlayableCharacters/PlayableCharacter.cs"));
+            _warmupScripts.Add(GD.Load<CSharpScript>("res://Entities/Enemies/Bosses/Boss.cs"));
+
             // Fire-and-forget: the result is stored in _cache by the loading routine.
             foreach (var id in WarmupScenes)
                 Preload(id);
@@ -143,6 +155,15 @@ namespace NighthalkCoven.TouhouFuujinroku.Global.Controllers
         {
             if (Instance == this)
                 Instance = null;
+
+            // No more ProcessFrame signals will arrive to collect pending requests.
+            // Wait here while the C# scripts are still available to the loader.
+            foreach (var id in _inFlight.Keys)
+                ResourceLoader.LoadThreadedGet(_scenePaths[id]);
+
+            _inFlight.Clear();
+            _warmupScripts.Clear();
+            _cache.Clear();
         }
 
         /// <summary>Requests a scene change from a Godot callback.</summary>
@@ -298,8 +319,8 @@ namespace NighthalkCoven.TouhouFuujinroku.Global.Controllers
                     return null;
                 }
 
-                // useSubThreads lets the loader parallelise dependencies (textures, scripts, etc.).
-                Error requestError = ResourceLoader.LoadThreadedRequest(path, "PackedScene", useSubThreads: true);
+                // Keep the scene asynchronous without scheduling separate dependency loads.
+                Error requestError = ResourceLoader.LoadThreadedRequest(path, "PackedScene");
 
                 if (requestError != Error.Ok)
                 {

@@ -22,11 +22,6 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Bosses
 
         protected Vector2 StartingPosition { get; private set; }
 
-        public override void _Ready()
-        {
-            StartingPosition = GlobalPosition;
-        }
-
         public override void _PhysicsProcess(double delta)
         {
             if (_health.IsDead) return;
@@ -39,6 +34,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Bosses
         /// <summary>Reveals the boss and enables combat after the waves clear.</summary>
         public void StartEncounter()
         {
+            StartingPosition = GlobalPosition;
             ProcessMode = ProcessModeEnum.Inherit;
             Show();
         }

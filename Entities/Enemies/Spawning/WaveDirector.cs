@@ -193,7 +193,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
             path.AddChild(follow);
             AddChild(path);
 
-            AddChild(enemy);
+            enemy.Reparent(this, keepGlobalTransform: false);
             enemy.SetPath(follow);
             enemy.SetProjectilePool(_projectilePool);
             _liveEnemies++;
