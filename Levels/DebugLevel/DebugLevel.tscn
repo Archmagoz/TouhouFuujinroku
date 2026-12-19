@@ -98,6 +98,7 @@ zoom = Vector2(1.7, 1.7)
 
 [connection signal="AllEnemiesCleared" from="WaveDirector" to="." method="OnEnemiesCleared"]
 [connection signal="EnemyDefeated" from="WaveDirector" to="." method="OnEnemyDefeated"]
-[connection signal="Died" from="Reimu" to="PlayfieldClearer" method="OnPlayerDied"]
+[connection signal="BossDefeated" from="." to="PlayfieldClearer" method="ClearProjectilesOnly"]
+[connection signal="Died" from="Reimu" to="PlayfieldClearer" method="ClearWaveAndProjectiles"]
 [connection signal="GameOver" from="Reimu" to="." method="OnGameOver"]
 [connection signal="LivesChanged" from="Reimu" to="." method="OnPlayerLivesChanged"]

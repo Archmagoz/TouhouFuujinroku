@@ -6,7 +6,7 @@ using NighthalkCoven.TouhouFuujinroku.Entities.Projectiles;
 namespace NighthalkCoven.TouhouFuujinroku.Levels.Tools
 {
     /// <summary>
-    /// Connect the player death signal in the level scene to cancel active spawns, return projectiles and flash the overlay.
+    /// Coordinates the screen flash and playfield cleanup. The player handles its own respawn position.
     /// </summary>
     [GlobalClass]
     public partial class PlayfieldClearer : CanvasLayer
@@ -17,7 +17,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels.Tools
         [Export] private WaveDirector _waveDirector;
 
         /// <summary>
-        /// Pool whose active projectiles are returned when the player dies.
+        /// Pool whose active projectiles are returned on either clear.
         /// </summary>
         [Export] private ProjectilePool _projectilePool;
 
@@ -110,25 +110,36 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels.Tools
             );
         }
 
+        /// <summary>
+        /// Flashes the screen, cancels pending spawns in the current wave and removes active enemies
+        /// and projectiles so the player can respawn without facing the same attack.
+        /// </summary>
+        public void ClearWaveAndProjectiles() => ClearWithFlash(clearWave: true);
+
+        /// <summary>
+        /// Flashes the screen and returns all active projectiles to the pool. This clears lingering
+        /// shots after a boss defeat while preserving active enemies and the wave schedule.
+        /// </summary>
+        public void ClearProjectilesOnly() => ClearWithFlash(clearWave: false);
+
         #endregion
 
         #region Private Methods
 
-        /// <summary>
-        /// Defers the playfield clear because Godot restricts collision changes while flushing physics queries.
-        /// </summary>
-        private void OnPlayerDied()
+        private void ClearWithFlash(bool clearWave)
         {
             Flash();
-            Callable.From(ClearPlayfield).CallDeferred();
-        }
+            // Death signals can arrive while Godot is flushing physics queries. Defer collision changes until it finishes.
+            Callable.From(() =>
+            {
+                if (clearWave)
+                {
+                    _waveDirector.CancelCurrentWave();
+                    _waveDirector.ClearEnemies();
+                }
 
-        private void ClearPlayfield()
-        {
-            _waveDirector.CancelCurrentWave();
-            _waveDirector.ClearEnemies();
-
-            _projectilePool?.ReturnAll();
+                _projectilePool?.ReturnAll();
+            }).CallDeferred();
         }
 
         private void BuildOverlay()

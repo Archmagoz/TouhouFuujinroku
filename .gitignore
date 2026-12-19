@@ -1,16 +1,10 @@
-android/
-.release/
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# VsCode specific ignores
 .vscode/
 .vs/
-.rc/
-.godot/
-.import/
-.mono/
-data_*/
-.nomedia
-export.cfg
-export_credentials.cfg
-*.translation
-mono_crash.*.json
-*.import
-*.tmp
+
+# Exclude release builds
+.release/

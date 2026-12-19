@@ -138,7 +138,6 @@ shape = SubResource("CircleShape2D_p7e3w")
 [node name="Shotgun" parent="." unique_id=2111850642 instance=ExtResource("5_tx7gd")]
 _spreadDegrees = 40.0
 _shotCount = 3
-_initialFireDelay = 0.5
 
 [node name="SpeedComponent" parent="." unique_id=1899239882 instance=ExtResource("6_ft0qj")]
 DefaultSpeed = 125.0

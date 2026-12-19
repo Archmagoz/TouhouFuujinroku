@@ -63,8 +63,10 @@ _health = NodePath("HealthComponent")
 _damageFlash = NodePath("DamageFlashComponent")
 
 [node name="CirnoShotgun" parent="." unique_id=700782406 instance=ExtResource("4_shotgun")]
+_initialFireDelay = 1.0
 
 [node name="CirnoRandomFlood" parent="." unique_id=1324098204 instance=ExtResource("5_flood")]
+_initialFireDelay = 1.0
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1958648167]
 texture = ExtResource("1_pn5w4")

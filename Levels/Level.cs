@@ -69,6 +69,16 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels
 
         #endregion
 
+        #region Signals and Events
+
+        /// <summary>
+        /// Emitted after awarding the boss score so scene listeners can request cleanup
+        /// before the next encounter starts without coupling the boss to level effects.
+        /// </summary>
+        [Signal] public delegate void BossDefeatedEventHandler();
+
+        #endregion
+
         #region Godot
 
         public override void _Ready()
@@ -188,6 +198,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels
         private void OnBossDefeated(long points)
         {
             OnEnemyDefeated(points);
+            EmitSignal(SignalName.BossDefeated);
             // Collision callbacks cannot safely change the physics tree.
             if (_bosses.Count > 0)
             {
@@ -195,7 +206,6 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels
                 return;
             }
 
-            Callable.From(_projectilePool.ReturnAll).CallDeferred();
             LeaveAfterClearDelay();
         }
 
