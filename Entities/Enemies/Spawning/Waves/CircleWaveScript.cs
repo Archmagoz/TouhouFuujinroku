@@ -16,7 +16,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning.Waves
             // t = 1s: 10 enemies enter from the left, orbit the screen center for 1.5 turns (clockwise)
             // and exit to the right. Starting on the left edge of the circle, 1.5 turns ends exactly
             // on its right edge, so the exit segment is a clean horizontal line.
-            var centerOrbit = PathPattern.Circle(
+            PathPattern centerOrbit = PathPattern.Circle(
                 from: new Vector2(-0.1f, 0.4f),
                 center: new Vector2(0.5f, 0.4f),
                 radius: 0.2f,
@@ -29,7 +29,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning.Waves
             Spawn(time: 9f, count: 10, interval: 0.3f, path: centerOrbit.Mirrored());
 
             // t = 17s: two small rings at once. Enemies dive from the top, loop once, and retreat upward.
-            var leftRing = PathPattern.Circle(
+            PathPattern leftRing = PathPattern.Circle(
                 from: new Vector2(0.3f, -0.1f),
                 center: new Vector2(0.3f, 0.3f),
                 radius: 0.14f,

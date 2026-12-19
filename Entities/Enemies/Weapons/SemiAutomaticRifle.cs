@@ -2,10 +2,12 @@ using Godot;
 
 namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Weapons
 {
-    /// <summary>Fires five aimed rounds per trigger cycle, then waits before starting another cycle.</summary>
+    /// <summary>Fires aimed bursts with a configurable rest between bursts.</summary>
     [GlobalClass]
     public partial class SemiAutomaticRifle : EnemyWeapon
     {
+        #region Fields
+
         [ExportGroup("Burst Pattern")]
         [Export] private int _roundsPerBurst = 5;
 
@@ -14,6 +16,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Weapons
         private int _roundsFired;
 
         private float _restTime;
+
+        #endregion
+
+        #region Godot
 
         public override void _Ready()
         {
@@ -26,6 +32,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Weapons
             base._PhysicsProcess(delta);
             if (_restTime > 0f) _restTime -= (float)delta;
         }
+
+        #endregion
+
+        #region Public Methods
 
         public override void TryFire()
         {
@@ -40,7 +50,13 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Weapons
             }
         }
 
+        #endregion
+
+        #region Protected Methods
+
         protected override void Fire(PackedScene prefab) =>
             ProjectilePool?.Rent(prefab, GlobalPosition, GetPlayerAngle());
+
+        #endregion
     }
 }

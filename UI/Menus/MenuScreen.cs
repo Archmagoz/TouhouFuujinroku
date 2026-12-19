@@ -11,6 +11,8 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus
     /// </summary>
     public abstract partial class MenuScreen : Control
     {
+        #region Fields
+
         /// <summary>Seconds to reach the stretch peak.</summary>
         private const float StretchDuration = 0.06f;
 
@@ -56,6 +58,10 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus
         /// </summary>
         private readonly List<TextureButton> _registeredButtons = [];
 
+        #endregion
+
+        #region Godot
+
         /// <summary>
         /// Registers authored buttons before readiness so derived menus can implement <c>_Ready</c> independently.
         /// </summary>
@@ -77,6 +83,10 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus
 
             _focusedButton = null;
         }
+
+        #endregion
+
+        #region Protected Methods
 
         /// <summary>
         /// Registers runtime buttons for focus feedback. Set their initial <c>SelfModulate</c> to the unfocused tint before calling this method.
@@ -115,6 +125,10 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus
             button.Scale = Vector2.One;
             button.SelfModulate = UnfocusedTint;
         }
+
+        #endregion
+
+        #region Private Methods
 
         private void OnButtonFocusEntered()
         {
@@ -206,5 +220,7 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus
             if (tween != null && tween.IsValid())
                 tween.Kill();
         }
+
+        #endregion
     }
 }

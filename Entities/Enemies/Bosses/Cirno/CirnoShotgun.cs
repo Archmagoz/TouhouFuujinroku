@@ -8,6 +8,8 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Bosses.Cirno
     [GlobalClass]
     public partial class CirnoShotgun : EnemyWeapon
     {
+        #region Fields
+
         [ExportGroup("Spread Pattern")]
         [Export] private int _rows = 3;
 
@@ -15,11 +17,19 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Bosses.Cirno
 
         [Export] private float _spread = 0.8f;
 
+        #endregion
+
+        #region Godot
+
         public override void _Ready()
         {
             base._Ready();
             ResetShotQuota(int.MaxValue);
         }
+
+        #endregion
+
+        #region Protected Methods
 
         protected override void Fire(PackedScene prefab)
         {
@@ -35,5 +45,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Bosses.Cirno
                 }
             }
         }
+
+        #endregion
     }
 }

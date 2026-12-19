@@ -8,19 +8,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Components
     [GlobalClass]
     public partial class HealthComponent : Component
     {
-        /// <summary>
-        /// Emitted whenever the current health value actually changes.
-        /// Not emitted on initialization, so listeners should read <see cref="CurrentHealth"/> once when connecting.
-        /// </summary>
-        /// <param name="current">Health value after the change.</param>
-        /// <param name="max">Maximum health value.</param>
-        [Signal] public delegate void HealthChangedEventHandler(int current, int max);
-
-        /// <summary>
-        /// Emitted exactly once each time health transitions from alive to dead.
-        /// Emitted after <see cref="HealthChanged"/> for the same change.
-        /// </summary>
-        [Signal] public delegate void DeathEventHandler();
+        #region Fields
 
         /// <summary>
         /// Maximum health value, assigned via the editor. Also the initial value on spawn
@@ -36,8 +24,30 @@ namespace NighthalkCoven.TouhouFuujinroku.Components
         /// </summary>
         public int CurrentHealth { get; private set; }
 
-        /// <summary> True once health has reached zero. </summary>
+        /// <summary>True once health has reached zero.</summary>
         public bool IsDead => CurrentHealth <= 0;
+
+        #endregion
+
+        #region Signals and Events
+
+        /// <summary>
+        /// Emitted whenever the current health value actually changes.
+        /// Not emitted on initialization, so listeners should read <see cref="CurrentHealth"/> once when connecting.
+        /// </summary>
+        /// <param name="current">Health value after the change.</param>
+        /// <param name="max">Maximum health value.</param>
+        [Signal] public delegate void HealthChangedEventHandler(int current, int max);
+
+        /// <summary>
+        /// Emitted exactly once each time health transitions from alive to dead.
+        /// Emitted after <see cref="HealthChanged"/> for the same change.
+        /// </summary>
+        [Signal] public delegate void DeathEventHandler();
+
+        #endregion
+
+        #region Godot
 
         public override void _Ready()
         {
@@ -46,6 +56,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Components
             // Initialize directly (not through UpdateHealth) so no signal is emitted during setup.
             CurrentHealth = MaxHealth;
         }
+
+        #endregion
+
+        #region Public Methods
 
         public void ApplyDamage(int damage)
         {
@@ -74,12 +88,20 @@ namespace NighthalkCoven.TouhouFuujinroku.Components
             UpdateHealth(0);
         }
 
+        #endregion
+
+        #region Protected Methods
+
         protected virtual void OnDeath() =>
             EmitSignal(SignalName.Death);
 
+        #endregion
+
+        #region Private Methods
+
         private void UpdateHealth(int value)
         {
-            var oldHealth = CurrentHealth;
+            int oldHealth = CurrentHealth;
 
             CurrentHealth = Mathf.Clamp(value, 0, MaxHealth);
 
@@ -92,5 +114,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Components
             if (CurrentHealth == 0 && oldHealth > 0)
                 OnDeath();
         }
+
+        #endregion
     }
 }

@@ -13,6 +13,8 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters.Reimu
     [GlobalClass]
     public partial class ReimuAnimatedSprite : AnimatedSprite2D
     {
+        #region Fields
+
         /// <summary>Idle animation, played while there is no horizontal input.</summary>
         private const string DefaultAnimation = "default";
 
@@ -30,6 +32,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters.Reimu
 
         /// <summary>Death animation, played once when the player dies.</summary>
         private const string DeathAnimation = "death";
+
+        #endregion
+
+        #region Public Methods
 
         /// <summary>
         /// Selects the animation that matches the current horizontal input.
@@ -52,6 +58,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters.Reimu
             Play(DeathAnimation);
         }
 
+        #endregion
+
+        #region Private Methods
+
         /// <summary>
         /// Handles the <c>animation_finished</c> signal, connected in the editor.
         /// Transitions an intro clip into its corresponding loop.
@@ -69,16 +79,16 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters.Reimu
 
         private void PlayLeft()
         {
-            // Already in the left cycle — let it finish naturally.
             if (Animation == LeftAnimation || Animation == LeftLoopAnimation) return;
             Play(LeftAnimation);
         }
 
         private void PlayRight()
         {
-            // Already in the right cycle — let it finish naturally.
             if (Animation == RightAnimation || Animation == RightLoopAnimation) return;
             Play(RightAnimation);
         }
+
+        #endregion
     }
 }

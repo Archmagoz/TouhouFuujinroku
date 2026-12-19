@@ -12,6 +12,8 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Projectiles
     [GlobalClass]
     public partial class ProjectilePool : Node, IProjectilePool
     {
+        #region Fields
+
         /// <summary>
         /// Inactive instances grouped by prefab to preserve each projectile type.
         /// </summary>
@@ -28,6 +30,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Projectiles
         /// </summary>
         private bool _initialized;
 
+        #endregion
+
+        #region Public Methods
+
         /// <summary>
         /// Marks the pool as ready to serve projectiles. Calls <see cref="Clear"/> first,
         /// so re-entering a level starts from a clean state.
@@ -42,13 +48,13 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Projectiles
 
             if (prewarm == null) return;
 
-            foreach (var (prefab, count) in prewarm)
+            foreach ((PackedScene prefab, int count) in prewarm)
             {
                 if (prefab == null || count <= 0) continue;
 
                 for (int i = 0; i < count; i++)
                 {
-                    var projectile = CreateProjectile(prefab);
+                    Projectile projectile = CreateProjectile(prefab);
                     if (projectile == null) break;
 
                     Return(projectile);
@@ -63,7 +69,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Projectiles
         /// </summary>
         public void Clear()
         {
-            foreach (var child in GetChildren())
+            foreach (Node child in GetChildren())
                 child.QueueFree();
 
             _pools.Clear();
@@ -89,7 +95,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Projectiles
                 return null;
             }
 
-            var projectile = GetOrCreate(prefab);
+            Projectile projectile = GetOrCreate(prefab);
             if (projectile == null) return null;
 
             _rented.Add(projectile);
@@ -124,7 +130,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Projectiles
 
             SetProjectileActive(projectile, false);
 
-            if (!_pools.TryGetValue(projectile.Prefab, out var queue))
+            if (!_pools.TryGetValue(projectile.Prefab, out Queue<Projectile> queue))
             {
                 queue = new Queue<Projectile>();
                 _pools[projectile.Prefab] = queue;
@@ -141,13 +147,17 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Projectiles
         public void ReturnAll()
         {
             // Snapshot the rented set because Return removes entries from it.
-            foreach (var projectile in new List<Projectile>(_rented))
+            foreach (Projectile projectile in new List<Projectile>(_rented))
                 Return(projectile);
         }
 
+        #endregion
+
+        #region Private Methods
+
         private Projectile GetOrCreate(PackedScene prefab)
         {
-            if (_pools.TryGetValue(prefab, out var queue) && queue.Count > 0)
+            if (_pools.TryGetValue(prefab, out Queue<Projectile> queue) && queue.Count > 0)
                 return queue.Dequeue();
 
             return CreateProjectile(prefab);
@@ -162,7 +172,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Projectiles
         /// <returns>The new disabled projectile, or null (with an error) if the root node is not a <see cref="Projectile"/>.</returns>
         private Projectile CreateProjectile(PackedScene prefab)
         {
-            var node = prefab.Instantiate();
+            Node node = prefab.Instantiate();
 
             if (node is not Projectile projectile)
             {
@@ -198,5 +208,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Projectiles
             projectile.Monitoring = active;
             projectile.Monitorable = active;
         }
+
+        #endregion
     }
 }

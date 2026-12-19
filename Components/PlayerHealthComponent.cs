@@ -8,23 +8,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Components
     [GlobalClass]
     public partial class PlayerHealthComponent : HealthComponent
     {
-        /// <summary>
-        /// Emitted whenever the number of remaining lives actually changes.
-        /// Not emitted on initialization, so listeners should read <see cref="CurrentLives"/> once when connecting.
-        /// </summary>
-        /// <param name="current">Remaining lives after the change.</param>
-        [Signal] public delegate void LivesChangedEventHandler(int current);
-
-        /// <summary>
-        /// Emitted after the respawn delay, once health has been fully restored.
-        /// </summary>
-        [Signal] public delegate void RespawnedEventHandler();
-
-        /// <summary>
-        /// Emitted when the last life is lost. No respawn follows and the entity stays dead
-        /// until <see cref="Restart"/> is called.
-        /// </summary>
-        [Signal] public delegate void GameOverEventHandler();
+        #region Fields
 
         /// <summary>
         /// Number of lives the player starts with, assigned via the editor.
@@ -51,6 +35,32 @@ namespace NighthalkCoven.TouhouFuujinroku.Components
         /// </summary>
         private int _respawnToken;
 
+        #endregion
+
+        #region Signals and Events
+
+        /// <summary>
+        /// Emitted whenever the number of remaining lives actually changes.
+        /// Not emitted on initialization, so listeners should read <see cref="CurrentLives"/> once when connecting.
+        /// </summary>
+        /// <param name="current">Remaining lives after the change.</param>
+        [Signal] public delegate void LivesChangedEventHandler(int current);
+
+        /// <summary>
+        /// Emitted after the respawn delay, once health has been fully restored.
+        /// </summary>
+        [Signal] public delegate void RespawnedEventHandler();
+
+        /// <summary>
+        /// Emitted when the last life is lost. No respawn follows and the entity stays dead
+        /// until <see cref="Restart"/> is called.
+        /// </summary>
+        [Signal] public delegate void GameOverEventHandler();
+
+        #endregion
+
+        #region Godot
+
         public override void _Ready()
         {
             base._Ready();
@@ -61,6 +71,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Components
             // Initialize directly (not through UpdateLives) so no signal is emitted during setup.
             CurrentLives = MaxLives;
         }
+
+        #endregion
+
+        #region Public Methods
 
         /// <summary>
         /// Restores all lives and full health and invalidates any pending respawn.
@@ -73,6 +87,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Components
             Reset();
         }
 
+        #endregion
+
+        #region Protected Methods
+
         /// <summary>
         /// Emits <see cref="HealthComponent.Death"/> before consuming a life. The last life ends the run. Otherwise, the respawn timer pauses with the scene tree.
         /// </summary>
@@ -80,7 +98,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Components
         {
             base.OnDeath();
 
-            var token = ++_respawnToken;
+            int token = ++_respawnToken;
 
             UpdateLives(CurrentLives - 1);
 
@@ -103,17 +121,23 @@ namespace NighthalkCoven.TouhouFuujinroku.Components
             EmitSignal(SignalName.Respawned);
         }
 
+        #endregion
+
+        #region Private Methods
+
         /// <summary>
         /// Emits <see cref="LivesChanged"/> only when the clamped life count differs from the current value.
         /// </summary>
         private void UpdateLives(int value)
         {
-            var oldLives = CurrentLives;
+            int oldLives = CurrentLives;
 
             CurrentLives = Mathf.Clamp(value, 0, MaxLives);
 
             if (CurrentLives != oldLives)
                 EmitSignal(SignalName.LivesChanged, CurrentLives);
         }
+
+        #endregion
     }
 }

@@ -1,4 +1,5 @@
 using Godot;
+using Godot.Collections;
 
 namespace NighthalkCoven.TouhouFuujinroku.UI.Hud.Score
 {
@@ -7,6 +8,8 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Hud.Score
     /// </summary>
     public partial class ScoreDisplay : Control
     {
+        #region Fields
+
         /// <summary>
         /// Current score value.
         /// </summary>
@@ -18,11 +21,19 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Hud.Score
         /// </summary>
         private Sprite2D[] _digits;
 
+        #endregion
+
+        #region Godot
+
         public override void _Ready()
         {
             LoadDigits();
             UpdateDisplay();
         }
+
+        #endregion
+
+        #region Public Methods
 
         public void AddScore(long points)
         {
@@ -36,6 +47,10 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Hud.Score
             UpdateDisplay();
         }
 
+        #endregion
+
+        #region Private Methods
+
         /// <summary>
         /// Locates the <see cref="HBoxContainer"/> child and collects its <see cref="Sprite2D"/> children in child order.
         /// The array index equals the decimal place shown by that sprite, so the first child must be the units digit.
@@ -45,7 +60,7 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Hud.Score
         {
             HBoxContainer container = null;
 
-            foreach (var child in GetChildren())
+            foreach (Node child in GetChildren())
                 if (child is HBoxContainer hbox)
                 {
                     container = hbox;
@@ -54,7 +69,7 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Hud.Score
 
             if (container == null) return;
 
-            var children = container.GetChildren();
+            Array<Node> children = container.GetChildren();
             _digits = new Sprite2D[children.Count];
 
             for (int i = 0; i < children.Count; i++)
@@ -83,5 +98,7 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Hud.Score
                 _digits[i].Visible = true;
             }
         }
+
+        #endregion
     }
 }

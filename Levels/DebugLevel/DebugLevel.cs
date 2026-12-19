@@ -1,5 +1,5 @@
-using NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning.Waves;
 using NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning;
+using NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning.Waves;
 
 namespace NighthalkCoven.TouhouFuujinroku.Levels.DebugLevel
 {

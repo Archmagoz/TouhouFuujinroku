@@ -1,6 +1,5 @@
-using System.Collections.Generic;
 using System;
-
+using System.Collections.Generic;
 using Godot;
 
 namespace NighthalkCoven.TouhouFuujinroku.Global.Settings.Audio
@@ -27,6 +26,8 @@ namespace NighthalkCoven.TouhouFuujinroku.Global.Settings.Audio
     /// </summary>
     public static class AudioSettings
     {
+        #region Fields
+
         /// <summary>Highest volume percentage.</summary>
         public const int MaxVolume = 100;
 
@@ -70,16 +71,20 @@ namespace NighthalkCoven.TouhouFuujinroku.Global.Settings.Audio
             { VolumeChannel.Se,  MaxVolume },
         };
 
+        #endregion
+
+        #region Public Methods
+
         /// <summary>
         /// Reads the saved settings (if any) and applies them to the audio buses.
         /// A missing file is not an error: the defaults are applied instead.
         /// </summary>
         public static void Load()
         {
-            var config = new ConfigFile();
+            ConfigFile config = new ConfigFile();
             bool hasFile = config.Load(SettingsPath) == Error.Ok;
 
-            foreach (var channel in Enum.GetValues<VolumeChannel>())
+            foreach (VolumeChannel channel in Enum.GetValues<VolumeChannel>())
             {
                 if (hasFile)
                     _volumes[channel] = Mathf.Clamp(config.GetValue(Section, SettingsKeys[channel], MaxVolume).AsInt32(), 0, MaxVolume);
@@ -102,6 +107,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Global.Settings.Audio
             ApplyVolume(channel);
             Save();
         }
+
+        #endregion
+
+        #region Private Methods
 
         /// <summary>
         /// Pushes the volume of a channel to its bus. Zero mutes the bus; any other value is converted
@@ -131,17 +140,19 @@ namespace NighthalkCoven.TouhouFuujinroku.Global.Settings.Audio
         /// </summary>
         private static void Save()
         {
-            var config = new ConfigFile();
+            ConfigFile config = new ConfigFile();
 
             // Loaded first so keys written by other settings are preserved. A missing file is fine.
             config.Load(SettingsPath);
 
-            foreach (var (channel, volume) in _volumes)
+            foreach ((VolumeChannel channel, int volume) in _volumes)
                 config.SetValue(Section, SettingsKeys[channel], volume);
 
             Error error = config.Save(SettingsPath);
             if (error != Error.Ok)
                 GD.PushError($"[AudioSettings] Failed to save '{SettingsPath}': {error}.");
         }
+
+        #endregion
     }
 }

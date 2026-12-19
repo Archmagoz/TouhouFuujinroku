@@ -22,7 +22,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Global.Keybinds
         {
             if (@event.IsActionPressed("toggle_fullscreen"))
             {
-                var mode = DisplayServer.WindowGetMode();
+                DisplayServer.WindowMode mode = DisplayServer.WindowGetMode();
 
                 if (mode == DisplayServer.WindowMode.Fullscreen)
                     DisplayServer.WindowSetMode(DisplayServer.WindowMode.Windowed);

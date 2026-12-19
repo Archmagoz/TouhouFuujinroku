@@ -9,6 +9,8 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Weapons
     /// </summary>
     public abstract partial class EnemyWeapon : Node2D
     {
+        #region Fields
+
         /// <summary>
         /// Projectile scene passed to the firing pattern when a shot is accepted.
         /// </summary>
@@ -25,6 +27,9 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Weapons
         /// </summary>
         [Export] private float _fireRate;
 
+        /// <summary>Seconds of active processing before the first shot.</summary>
+        [Export(PropertyHint.Range, "0,10,0.05,or_greater")] private float _initialFireDelay = 0.5f;
+
         /// <summary>
         /// Optional audio player used by the default shot playback.
         /// </summary>
@@ -37,7 +42,6 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Weapons
         /// <summary>Seconds between accepted firing calls.</summary>
         protected float FireRate => _fireRate;
 
-        /// <summary>Audio configured for this weapon.</summary>
         protected AudioStreamPlayer2D ShotSound => _shotSound;
 
         /// <summary>True when a derived repeating weapon can accept a shot.</summary>
@@ -54,19 +58,28 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Weapons
         private int _remainingShots;
 
         /// <summary>
-        /// Seconds until the next shot is allowed. Starts at 0, so the first shot is available immediately.
+        /// Seconds until the next shot is allowed.
         /// </summary>
         private float _cooldown;
+
+        #endregion
+
+        #region Godot
 
         public override void _Ready()
         {
             _remainingShots = _shotCount;
+            _cooldown = _initialFireDelay;
         }
 
         public override void _PhysicsProcess(double delta)
         {
             if (_cooldown > 0f) _cooldown -= (float)delta;
         }
+
+        #endregion
+
+        #region Public Methods
 
         public void SetProjectilePool(IProjectilePool projectilePool) => ProjectilePool = projectilePool;
 
@@ -83,16 +96,22 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Weapons
             Fire(_bulletPrefab);
         }
 
+        #endregion
+
+        #region Protected Methods
+
         /// <summary>Replaces the finite quota for weapons whose pattern repeats indefinitely.</summary>
         protected void ResetShotQuota(int amount) => _remainingShots = amount;
 
         /// <summary>Returns the player angle from the weapon, or straight down when no player is available.</summary>
         protected float GetPlayerAngle()
         {
-            var player = GetTree().GetFirstNodeInGroup("player") as Node2D;
+            Node2D player = GetTree().GetFirstNodeInGroup("player") as Node2D;
             return player == null ? Mathf.Pi / 2f : GlobalPosition.AngleToPoint(player.GlobalPosition);
         }
 
         protected abstract void Fire(PackedScene prefab);
+
+        #endregion
     }
 }

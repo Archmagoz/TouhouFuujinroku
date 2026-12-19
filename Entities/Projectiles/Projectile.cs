@@ -16,13 +16,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Projectiles
     [GlobalClass]
     public partial class Projectile : Area2D
     {
-        /// <summary>
-        /// Distance from the origin, on either axis, beyond which a projectile is considered off-screen and
-        /// returned to the pool. Evaluated against <c>Position</c> instead of viewport coordinates, which avoids
-        /// viewport transform issues (resizes, fullscreen toggles, camera movement). Assumes the level root
-        /// sits at the world origin, so local and world coordinates match.
-        /// </summary>
-        private const float CullBoundary = 1000f;
+        #region Fields
 
         /// <summary>
         /// Travel speed in pixels per second.
@@ -34,6 +28,14 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Projectiles
         /// Damage applied to each <see cref="IDamageable"/> on contact.
         /// </summary>
         [Export] private int _damage = 1;
+
+        /// <summary>
+        /// Distance from the origin, on either axis, beyond which a projectile is considered off-screen and
+        /// returned to the pool. Evaluated against <c>Position</c> instead of viewport coordinates, which avoids
+        /// viewport transform issues (resizes, fullscreen toggles, camera movement). Assumes the level root
+        /// sits at the world origin, so local and world coordinates match.
+        /// </summary>
+        private const float CullBoundary = 1000f;
 
         /// <summary>
         /// Prefab this instance was created from. Stamped by <c>ProjectilePool.CreateProjectile()</c> and used to
@@ -51,6 +53,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Projectiles
         /// </summary>
         private Vector2 _direction;
 
+        #endregion
+
+        #region Godot
+
         public override void _PhysicsProcess(double delta)
         {
             Position += _direction * _speed.CurrentSpeed * (float)delta;
@@ -59,6 +65,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Projectiles
             if (Mathf.Abs(Position.X) > CullBoundary || Mathf.Abs(Position.Y) > CullBoundary)
                 Pool?.Return(this);
         }
+
+        #endregion
+
+        #region Internal Methods
 
         /// <summary>
         /// Prepares the projectile for a new flight. Called by <c>ProjectilePool.Rent()</c> before
@@ -72,6 +82,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Projectiles
             Rotation = angle;
             _direction = Vector2.FromAngle(angle);
         }
+
+        #endregion
+
+        #region Private Methods
 
         /// <summary>
         /// Applies damage to any <see cref="IDamageable"/> area that overlaps the projectile.
@@ -95,5 +109,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Projectiles
             if (body is IDamageable damageable)
                 damageable.ApplyDamage(_damage);
         }
+
+        #endregion
     }
 }

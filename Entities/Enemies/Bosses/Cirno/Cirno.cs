@@ -8,6 +8,8 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Bosses.Cirno
     [GlobalClass]
     public partial class Cirno : Boss
     {
+        #region Fields
+
         [ExportGroup("Attack Weapons")]
         [Export] private CirnoShotgun _shotgun;
 
@@ -29,11 +31,19 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Bosses.Cirno
 
         private bool _flooding;
 
+        #endregion
+
+        #region Public Methods
+
         public override void SetProjectilePool(IProjectilePool projectilePool)
         {
             _shotgun.SetProjectilePool(projectilePool);
             _randomFlood.SetProjectilePool(projectilePool);
         }
+
+        #endregion
+
+        #region Protected Methods
 
         protected override void HandleMovement(float elapsed)
         {
@@ -61,5 +71,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Bosses.Cirno
             if (_flooding) _randomFlood.TryFire();
             else _shotgun.TryFire();
         }
+
+        #endregion
     }
 }

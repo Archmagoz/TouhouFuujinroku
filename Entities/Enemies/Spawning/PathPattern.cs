@@ -19,6 +19,8 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
     /// </summary>
     public sealed class PathPattern
     {
+        #region Fields
+
         /// <summary>Sampling density of circular arcs, in points per full revolution.</summary>
         private const int PointsPerTurn = 48;
 
@@ -28,10 +30,18 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
         /// <summary>Deferred point generator that resolves the pattern for a given playfield.</summary>
         private readonly Func<Rect2, Vector2[]> _generator;
 
+        #endregion
+
+        #region Constructors
+
         private PathPattern(Func<Rect2, Vector2[]> generator)
         {
             _generator = generator;
         }
+
+        #endregion
+
+        #region Public Methods
 
         /// <summary>
         /// Resolves the pattern into level-local points for the given playfield.
@@ -47,7 +57,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
         /// <returns>A new, mirrored pattern. The original is left untouched.</returns>
         public PathPattern Mirrored() => new(playfield =>
         {
-            var points = _generator(playfield);
+            Vector2[] points = _generator(playfield);
             float axis = playfield.Position.X * 2f + playfield.Size.X;
 
             for (int i = 0; i < points.Length; i++)
@@ -70,11 +80,11 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
         public static PathPattern Polyline(params Vector2[] waypoints)
         {
             // Snapshot the waypoints so caller mutations cannot change a scheduled trajectory.
-            var copy = (Vector2[])waypoints.Clone();
+            Vector2[] copy = (Vector2[])waypoints.Clone();
 
             return new PathPattern(playfield =>
             {
-                var points = new Vector2[copy.Length];
+                Vector2[] points = new Vector2[copy.Length];
                 for (int i = 0; i < copy.Length; i++)
                     points[i] = ToWorld(copy[i], playfield);
                 return points;
@@ -108,7 +118,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
                 int steps = Mathf.Max(2, Mathf.CeilToInt(Mathf.Abs(turns) * PointsPerTurn));
 
                 // Layout: [from] + (steps + 1) arc points + [to].
-                var points = new Vector2[steps + 3];
+                Vector2[] points = new Vector2[steps + 3];
                 points[0] = worldFrom;
 
                 for (int i = 0; i <= steps; i++)
@@ -139,7 +149,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
                 float worldAmplitude = amplitude * Mathf.Min(playfield.Size.X, playfield.Size.Y);
                 int steps = Mathf.Max(2, Mathf.CeilToInt(cycles * PointsPerSineCycle));
 
-                var points = new Vector2[steps + 1];
+                Vector2[] points = new Vector2[steps + 1];
                 for (int i = 0; i <= steps; i++)
                 {
                     float u = (float)i / steps;
@@ -151,9 +161,15 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
             });
         }
 
+        #endregion
+
+        #region Private Methods
+
         private static Vector2 ToWorld(Vector2 normalized, Rect2 playfield)
         {
             return playfield.Position + normalized * playfield.Size;
         }
+
+        #endregion
     }
 }

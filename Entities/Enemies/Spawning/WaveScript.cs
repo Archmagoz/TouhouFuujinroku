@@ -8,8 +8,13 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
     /// </summary>
     public abstract class WaveScript
     {
-        /// <summary>Events collected while <see cref="Compose"/> runs.</summary>
+        #region Fields
+
         private readonly List<WaveEvent> _events = [];
+
+        #endregion
+
+        #region Public Methods
 
         /// <summary>
         /// Composes the script and returns its events ordered by spawn time.
@@ -24,6 +29,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
             // OrderBy is stable, so events sharing the same time keep their authored order.
             return _events.OrderBy(e => e.Time).ToList();
         }
+
+        #endregion
+
+        #region Protected Methods
 
         /// <summary>
         /// Describes the script timeline. Override and call <see cref="Spawn"/> for each spawn group.
@@ -42,5 +51,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
         {
             _events.Add(new WaveEvent(time, count, interval, path, enemyId));
         }
+
+        #endregion
     }
 }

@@ -8,7 +8,13 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Bosses
     /// <summary>Runs the encounter lifecycle and delegates movement and attacks to each boss.</summary>
     public abstract partial class Boss : Area2D, IDamageable, IScoreable
     {
-        [Signal] public delegate void DiedEventHandler(long points);
+        #region Fields
+
+        [ExportGroup("Entrance")]
+        [Export(PropertyHint.Range, "0,10,0.05,or_greater")] private float _entranceDuration = 1.2f;
+
+        private Vector2 _entranceStart;
+        private float _entranceTime;
 
         [ExportGroup("Scoring")]
         [Export] private long _pointValue;
@@ -22,19 +28,48 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Bosses
 
         protected Vector2 StartingPosition { get; private set; }
 
+        #endregion
+
+        #region Signals and Events
+
+        [Signal] public delegate void DiedEventHandler(long points);
+
+        #endregion
+
+        #region Godot
+
         public override void _PhysicsProcess(double delta)
         {
             if (_health.IsDead) return;
 
             float elapsed = (float)delta;
+            if (_entranceTime < _entranceDuration)
+            {
+                _entranceTime = Mathf.Min(_entranceTime + elapsed, _entranceDuration);
+                float progress = _entranceTime / _entranceDuration;
+                GlobalPosition = _entranceStart.Lerp(StartingPosition, progress * (2f - progress));
+                return;
+            }
+
             HandleMovement(elapsed);
             HandleAttacks(elapsed);
         }
 
-        /// <summary>Reveals the boss and enables combat after the waves clear.</summary>
-        public void StartEncounter()
+        #endregion
+
+        #region Public Methods
+
+        /// <summary>Descends from above the playfield to the prepared combat position.</summary>
+        public void StartEncounter(float playfieldTop)
         {
             StartingPosition = GlobalPosition;
+            _entranceTime = 0f;
+            if (_entranceDuration > 0f)
+            {
+                Position = new Vector2(Position.X, playfieldTop - 48f);
+                _entranceStart = GlobalPosition;
+                ResetPhysicsInterpolation();
+            }
             ProcessMode = ProcessModeEnum.Inherit;
             Show();
         }
@@ -50,9 +85,17 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Bosses
 
         public abstract void SetProjectilePool(IProjectilePool projectilePool);
 
+        #endregion
+
+        #region Protected Methods
+
         protected abstract void HandleMovement(float elapsed);
 
         protected abstract void HandleAttacks(float elapsed);
+
+        #endregion
+
+        #region Private Methods
 
         private void OnDeath()
         {
@@ -60,5 +103,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Bosses
             QueueFree();
             EmitSignal(SignalName.Died, PointValue);
         }
+
+        #endregion
     }
 }

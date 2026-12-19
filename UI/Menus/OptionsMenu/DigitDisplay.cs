@@ -10,6 +10,8 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus.OptionsMenu
     [GlobalClass]
     public partial class DigitDisplay : Node2D
     {
+        #region Fields
+
         /// <summary>
         /// Number of digits, counted from the units, that are always visible. Digits beyond this count are hidden
         /// while they would be a leading zero. With 2, 5 is shown as "05", 50 as "50" and 100 as "100".
@@ -42,11 +44,15 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus.OptionsMenu
         /// <summary>True for the bright look, false for the dimmed one.</summary>
         private bool _highlighted;
 
+        #endregion
+
+        #region Godot
+
         public override void _Ready()
         {
-            var digits = new List<Sprite2D>();
+            List<Sprite2D> digits = new List<Sprite2D>();
 
-            foreach (var child in GetChildren())
+            foreach (Node child in GetChildren())
                 if (child is Sprite2D sprite)
                     digits.Add(sprite);
 
@@ -57,6 +63,10 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus.OptionsMenu
 
             Render();
         }
+
+        #endregion
+
+        #region Public Methods
 
         /// <summary>
         /// Clamps the input to the range representable by the configured digit sprites.
@@ -72,6 +82,10 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus.OptionsMenu
             _highlighted = highlighted;
             Render();
         }
+
+        #endregion
+
+        #region Private Methods
 
         private void Render()
         {
@@ -131,5 +145,7 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus.OptionsMenu
 
             return result;
         }
+
+        #endregion
     }
 }

@@ -42,15 +42,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Global.Controllers
     /// </summary>
     public partial class SceneController : Node
     {
-        /// <summary>
-        /// Emitted before fading out, with the target <see cref="Scene"/> identifier.
-        /// </summary>
-        [Signal] public delegate void TransitionStartedEventHandler(int scene);
-
-        /// <summary>
-        /// Emitted after transition cleanup, including failed navigation, with the target <see cref="Scene"/> identifier.
-        /// </summary>
-        [Signal] public delegate void TransitionFinishedEventHandler(int scene);
+        #region Fields
 
         /// <summary>
         /// Canvas layer of the fade overlay. High enough to draw above any gameplay or UI CanvasLayer.
@@ -62,11 +54,6 @@ namespace NighthalkCoven.TouhouFuujinroku.Global.Controllers
         /// </summary>
         public static SceneController Instance { get; private set; }
 
-        /// <summary>
-        /// Scenes requested in the background at startup so the first transition to them is instant.
-        /// </summary>
-        private static readonly Scene[] WarmupScenes = [Scene.MainMenu, Scene.OptionsMenu, Scene.Level01];
-
         // Kept as plain properties because this script is typically registered as a script-only
         // autoload, where [Export] values cannot be edited in the inspector.
 
@@ -76,11 +63,15 @@ namespace NighthalkCoven.TouhouFuujinroku.Global.Controllers
         /// <summary>Duration, in seconds, of the fade back to the scene. 0 or less skips the animation.</summary>
         public float FadeInDuration { get; set; } = 0.15f;
 
-        /// <summary>Color of the transition overlay.</summary>
         public Color FadeColor { get; set; } = Colors.Black;
 
         /// <summary>True while a scene transition is in progress.</summary>
         public bool IsTransitioning => _isTransitioning;
+
+        /// <summary>
+        /// Scenes requested in the background at startup so the first transition to them is instant.
+        /// </summary>
+        private static readonly Scene[] WarmupScenes = [Scene.MainMenu, Scene.OptionsMenu, Scene.Level01];
 
         /// <summary>
         /// Single source of truth for scene paths. Every scene is loaded the same way (threaded request),
@@ -109,7 +100,6 @@ namespace NighthalkCoven.TouhouFuujinroku.Global.Controllers
         /// </summary>
         private readonly Dictionary<Scene, Task<PackedScene>> _inFlight = [];
 
-        /// <summary>Canvas layer hosting the fade overlay.</summary>
         private CanvasLayer _fadeLayer;
 
         /// <summary>Full-screen rectangle whose alpha is animated to cover and reveal the screen.</summary>
@@ -117,6 +107,24 @@ namespace NighthalkCoven.TouhouFuujinroku.Global.Controllers
 
         /// <summary>True while a transition (or a quit) is running. Further requests are rejected.</summary>
         private bool _isTransitioning;
+
+        #endregion
+
+        #region Signals and Events
+
+        /// <summary>
+        /// Emitted before fading out, with the target <see cref="Scene"/> identifier.
+        /// </summary>
+        [Signal] public delegate void TransitionStartedEventHandler(int scene);
+
+        /// <summary>
+        /// Emitted after transition cleanup, including failed navigation, with the target <see cref="Scene"/> identifier.
+        /// </summary>
+        [Signal] public delegate void TransitionFinishedEventHandler(int scene);
+
+        #endregion
+
+        #region Godot
 
         public override void _Ready()
         {
@@ -145,7 +153,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Global.Controllers
             _warmupScripts.Add(GD.Load<CSharpScript>("res://Entities/Enemies/Bosses/Boss.cs"));
 
             // Fire-and-forget: the result is stored in _cache by the loading routine.
-            foreach (var id in WarmupScenes)
+            foreach (Scene id in WarmupScenes)
                 Preload(id);
         }
 
@@ -158,13 +166,17 @@ namespace NighthalkCoven.TouhouFuujinroku.Global.Controllers
 
             // No more ProcessFrame signals will arrive to collect pending requests.
             // Wait here while the C# scripts are still available to the loader.
-            foreach (var id in _inFlight.Keys)
+            foreach (Scene id in _inFlight.Keys)
                 ResourceLoader.LoadThreadedGet(_scenePaths[id]);
 
             _inFlight.Clear();
             _warmupScripts.Clear();
             _cache.Clear();
         }
+
+        #endregion
+
+        #region Public Methods
 
         /// <summary>Requests a scene change from a Godot callback.</summary>
         public void TransitionTo(Scene id) => _ = TransitionToAsync(id);
@@ -211,6 +223,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Global.Controllers
 
         /// <summary>Waits for a background load and reports whether the scene is available.</summary>
         public async Task<bool> PreloadAsync(Scene id) => await GetSceneAsync(id) is not null;
+
+        #endregion
+
+        #region Private Methods
 
         private async Task<bool> ChangeSceneAsync(Scene? destination)
         {
@@ -286,10 +302,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Global.Controllers
         /// <returns>A task producing the loaded scene, or null if loading failed.</returns>
         private Task<PackedScene> GetSceneAsync(Scene id)
         {
-            if (_cache.TryGetValue(id, out var cached))
+            if (_cache.TryGetValue(id, out PackedScene cached))
                 return Task.FromResult(cached);
 
-            if (_inFlight.TryGetValue(id, out var running))
+            if (_inFlight.TryGetValue(id, out Task<PackedScene> running))
                 return running;
 
             Task<PackedScene> task = LoadSceneAsync(id);
@@ -313,7 +329,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Global.Controllers
         {
             try
             {
-                if (!_scenePaths.TryGetValue(id, out var path))
+                if (!_scenePaths.TryGetValue(id, out string path))
                 {
                     GD.PushWarning($"[SceneController] No scene registered for '{id}'. Add it to _scenePaths.");
                     return null;
@@ -330,7 +346,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Global.Controllers
 
                 while (true)
                 {
-                    var status = ResourceLoader.LoadThreadedGetStatus(path);
+                    ResourceLoader.ThreadLoadStatus status = ResourceLoader.LoadThreadedGetStatus(path);
 
                     switch (status)
                     {
@@ -448,5 +464,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Global.Controllers
 
             await ToSignal(tween, Tween.SignalName.Finished);
         }
+
+        #endregion
     }
 }

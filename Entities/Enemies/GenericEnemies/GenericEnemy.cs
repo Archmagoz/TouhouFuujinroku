@@ -11,11 +11,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.GenericEnemies
     /// </summary>
     public abstract partial class GenericEnemy : Area2D, IDamageable, IScoreable
     {
-        /// <summary>
-        /// Raised once on death, carrying the point value. Subscribed to by score listeners (e.g. the HUD).
-        /// Not raised when the enemy despawns by reaching the end of its path.
-        /// </summary>
-        [Signal] public delegate void DiedEventHandler(long points);
+        #region Fields
 
         /// <summary>
         /// Points awarded to the player on death. Each variant declares its own value directly in the scene.
@@ -58,6 +54,20 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.GenericEnemies
         /// </summary>
         private bool _dying;
 
+        #endregion
+
+        #region Signals and Events
+
+        /// <summary>
+        /// Raised once on death, carrying the point value. Subscribed to by score listeners (e.g. the HUD).
+        /// Not raised when the enemy despawns by reaching the end of its path.
+        /// </summary>
+        [Signal] public delegate void DiedEventHandler(long points);
+
+        #endregion
+
+        #region Godot
+
         public override void _PhysicsProcess(double delta)
         {
             if (_dying) return;
@@ -65,6 +75,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.GenericEnemies
             HandleMovement(delta);
             _weapon.TryFire();
         }
+
+        #endregion
+
+        #region Public Methods
 
         public void SetProjectilePool(IProjectilePool projectilePool) =>
             _weapon.SetProjectilePool(projectilePool);
@@ -93,6 +107,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.GenericEnemies
             GlobalPosition = _pathFollow.GlobalPosition;
         }
 
+        #endregion
+
+        #region Private Methods
+
         /// <summary>
         /// Awards points before starting the death animation. The wave director tracks the enemy until the animation finishes and the node leaves the tree.
         /// </summary>
@@ -120,5 +138,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.GenericEnemies
                 QueueFree();
             }
         }
+
+        #endregion
     }
 }

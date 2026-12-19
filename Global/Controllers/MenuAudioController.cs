@@ -12,6 +12,8 @@ namespace NighthalkCoven.TouhouFuujinroku.Global.Controllers
     /// </summary>
     public partial class MenuAudioController : Node
     {
+        #region Fields
+
         /// <summary>
         /// Singleton instance, assigned in <c>_Ready</c>. Not guarded against duplicates, so the controller
         /// must exist exactly once (e.g. as an Autoload).
@@ -23,6 +25,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Global.Controllers
 
         /// <summary>Selection sound effect player, resolved from the <c>SelectSFX</c> child.</summary>
         private AudioStreamPlayer _selectSfxPlayer;
+
+        #endregion
+
+        #region Godot
 
         public override void _Ready()
         {
@@ -44,6 +50,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Global.Controllers
                 Instance = null;
         }
 
+        #endregion
+
+        #region Public Methods
+
         public void PlayMenuSelectSFX() => _selectSfxPlayer.Play();
 
         /// <summary>
@@ -59,5 +69,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Global.Controllers
         }
 
         public void StopMusic() => _menuBgmPlayer.Stop();
+
+        #endregion
     }
 }

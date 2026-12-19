@@ -11,6 +11,8 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus.OptionsMenu
     [GlobalClass]
     public partial class VolumeButton : TextureButton
     {
+        #region Fields
+
         /// <summary>
         /// Audio channel whose volume this button edits.
         /// </summary>
@@ -28,6 +30,10 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus.OptionsMenu
         [ExportGroup("Display")]
         [Export] private DigitDisplay _display;
 
+        #endregion
+
+        #region Godot
+
         public override void _Ready() => Refresh();
 
         public override void _GuiInput(InputEvent @event)
@@ -42,6 +48,10 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus.OptionsMenu
             // Consume horizontal input so volume adjustments do not also move focus.
             AcceptEvent();
         }
+
+        #endregion
+
+        #region Private Methods
 
         /// <summary>
         /// Wraps to zero when the next step would exceed the maximum volume.
@@ -71,5 +81,7 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus.OptionsMenu
             _display.SetValue(AudioSettings.GetVolume(_channel));
             _display.SetHighlighted(HasFocus());
         }
+
+        #endregion
     }
 }

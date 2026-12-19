@@ -138,6 +138,7 @@ shape = SubResource("CircleShape2D_p7e3w")
 [node name="MachineGun" parent="." unique_id=1609941345 instance=ExtResource("3_gfcu3")]
 _activeDuration = 1.2
 _restDuration = 2.0
+_initialFireDelay = 0.5
 
 [node name="SpeedComponent" parent="." unique_id=1899239882 instance=ExtResource("5_mlqn6")]
 DefaultSpeed = 125.0

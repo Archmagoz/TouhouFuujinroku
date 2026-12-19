@@ -2,10 +2,12 @@ using Godot;
 
 namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Weapons
 {
-    /// <summary>Repeating automatic fire that stays active for a configurable two-second window.</summary>
+    /// <summary>Repeats fire for a configurable duration.</summary>
     [GlobalClass]
     public partial class MachineGun : EnemyWeapon
     {
+        #region Fields
+
         [ExportGroup("Firing Cycle")]
         [Export] private float _activeDuration = 2f;
 
@@ -14,6 +16,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Weapons
         private float _activeTime;
 
         private float _restTime;
+
+        #endregion
+
+        #region Godot
 
         public override void _Ready()
         {
@@ -32,15 +38,24 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Weapons
             if (_restTime > 0f) _restTime -= (float)delta;
         }
 
+        #endregion
+
+        #region Public Methods
+
         public override void TryFire()
         {
-            if (_restTime > 0f) return;
+            if (_restTime > 0f || !ReadyToFire) return;
             if (_activeTime <= 0f) _activeTime = _activeDuration;
-            if (!ReadyToFire) return;
             base.TryFire();
         }
 
+        #endregion
+
+        #region Protected Methods
+
         protected override void Fire(PackedScene prefab) =>
             ProjectilePool?.Rent(prefab, GlobalPosition, GetPlayerAngle());
+
+        #endregion
     }
 }

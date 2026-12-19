@@ -20,6 +20,8 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels
     /// </summary>
     public abstract partial class Level : Node2D
     {
+        #region Fields
+
         /// <summary>
         /// Executes the timeline returned by <see cref="CreateWaveScript"/>.
         /// </summary>
@@ -60,8 +62,14 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels
         [Export] private float _clearDelay = 6f;
 
         private readonly Dictionary<string, Queue<GenericEnemy>> _enemies = [];
+
         private readonly Vector2 _bossPosition = new(-98f, -150f);
+
         private readonly Queue<Boss> _bosses = new();
+
+        #endregion
+
+        #region Godot
 
         public override void _Ready()
         {
@@ -69,14 +77,14 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels
             _projectilePool.Initialize(_projectilePrewarm);
             _player?.SetProjectilePool(_projectilePool);
 
-            var events = CreateWaveScript().Build();
+            IReadOnlyList<WaveEvent> events = CreateWaveScript().Build();
             PrepareEnemies(events, CreateReserve("InactiveEnemies"));
-            var inactiveBosses = CreateReserve("InactiveBosses");
-            foreach (var scene in _bossScenes)
+            Node2D inactiveBosses = CreateReserve("InactiveBosses");
+            foreach (PackedScene scene in _bossScenes)
             {
                 if (scene == null) continue;
 
-                var boss = scene.Instantiate<Boss>();
+                Boss boss = scene.Instantiate<Boss>();
                 boss.Position = _bossPosition;
                 inactiveBosses.AddChild(boss);
                 _bosses.Enqueue(boss);
@@ -90,21 +98,9 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels
             _waveDirector.Play(events, TakeEnemy);
         }
 
-        /// <summary>
-        /// Keeps prepared entities in the level hierarchy. Inherited disabled processing
-        /// also removes their areas from the physics space until they are reparented.
-        /// </summary>
-        private Node2D CreateReserve(string name)
-        {
-            var reserve = new Node2D
-            {
-                Name = name,
-                Visible = false,
-                ProcessMode = ProcessModeEnum.Disabled,
-            };
-            AddChild(reserve);
-            return reserve;
-        }
+        #endregion
+
+        #region Protected Methods
 
         protected abstract WaveScript CreateWaveScript();
 
@@ -114,36 +110,56 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels
         /// </summary>
         protected virtual void LeaveLevel() => SceneController.Instance.TransitionTo(Scene.MainMenu);
 
+        #endregion
+
+        #region Private Methods
+
+        /// <summary>
+        /// Keeps prepared entities in the level hierarchy. Inherited disabled processing
+        /// also removes their areas from the physics space until they are reparented.
+        /// </summary>
+        private Node2D CreateReserve(string name)
+        {
+            Node2D reserve = new Node2D
+            {
+                Name = name,
+                Visible = false,
+                ProcessMode = ProcessModeEnum.Disabled,
+            };
+            AddChild(reserve);
+            return reserve;
+        }
+
         private void OnPlayerLivesChanged(int current) => _hud?.ReportLives(current);
 
         private void OnGameOver() => LeaveLevel();
 
         private void PrepareEnemies(IReadOnlyList<WaveEvent> events, Node2D reserve)
         {
-            var scenes = new Dictionary<string, PackedScene>();
-            foreach (var scene in _enemyScenes)
+            Dictionary<string, PackedScene> scenes = new Dictionary<string, PackedScene>();
+            foreach (PackedScene scene in _enemyScenes)
             {
                 if (scene == null) continue;
 
-                var id = Path.GetFileNameWithoutExtension(scene.ResourcePath);
+                string id = Path.GetFileNameWithoutExtension(scene.ResourcePath);
                 if (!scenes.TryAdd(id, scene))
                     GD.PushWarning($"Duplicate enemy scene ID '{id}' in {Name}.");
             }
 
-            foreach (var group in events)
+            foreach (WaveEvent group in events)
             {
-                if (!scenes.TryGetValue(group.EnemyId, out var scene))
+                if (!scenes.TryGetValue(group.EnemyId, out PackedScene scene))
                 {
                     GD.PushWarning($"Missing enemy scene '{group.EnemyId}' in {Name}.");
                     continue;
                 }
 
-                if (!_enemies.TryGetValue(group.EnemyId, out var queue))
+                if (!_enemies.TryGetValue(group.EnemyId, out Queue<GenericEnemy> queue))
                     _enemies[group.EnemyId] = queue = new Queue<GenericEnemy>();
 
                 for (int i = 0; i < group.Count; i++)
                 {
-                    var enemy = scene.Instantiate<GenericEnemy>();
+                    GenericEnemy enemy = scene.Instantiate<GenericEnemy>();
                     reserve.AddChild(enemy);
                     queue.Enqueue(enemy);
                 }
@@ -151,7 +167,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels
         }
 
         private GenericEnemy TakeEnemy(string id) =>
-            _enemies.TryGetValue(id, out var queue) && queue.TryDequeue(out var enemy) ? enemy : null;
+            _enemies.TryGetValue(id, out Queue<GenericEnemy> queue) && queue.TryDequeue(out GenericEnemy enemy) ? enemy : null;
 
         private void OnEnemiesCleared()
         {
@@ -161,13 +177,12 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels
 
         private void StartNextBoss()
         {
-            if (!IsInsideTree() || !_bosses.TryDequeue(out var boss)) return;
+            if (!IsInsideTree() || !_bosses.TryDequeue(out Boss boss)) return;
 
-            _projectilePool.ReturnAll();
             boss.Died += OnBossDefeated;
             boss.SetProjectilePool(_projectilePool);
             boss.Reparent(this, keepGlobalTransform: false);
-            boss.StartEncounter();
+            boss.StartEncounter(_waveDirector.Playfield.Position.Y);
         }
 
         private void OnBossDefeated(long points)
@@ -210,5 +225,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels
 
             _hud.ReportLives(_player.Lives);
         }
+
+        #endregion
     }
 }

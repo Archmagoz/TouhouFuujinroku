@@ -10,6 +10,8 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Hud
     /// </summary>
     public partial class Hud : Control
     {
+        #region Fields
+
         /// <summary>
         /// Widget that displays and accumulates the player's score.
         /// </summary>
@@ -21,6 +23,10 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Hud
         /// </summary>
         [Export] private LivesDisplay _lives;
 
+        #endregion
+
+        #region Public Methods
+
         public void ReportScore(long points) => _score.AddScore(points);
 
         public void ReportLives(int lives) => _lives.SetLives(lives);
@@ -29,5 +35,7 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Hud
         /// Resets the score. The level supplies the life count separately through <see cref="ReportLives"/>.
         /// </summary>
         public void Reset() => _score.Reset();
+
+        #endregion
     }
 }

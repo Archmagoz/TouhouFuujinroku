@@ -10,6 +10,69 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters
     /// </summary>
     public abstract partial class PlayableCharacter : CharacterBody2D, IDamageable
     {
+        #region Fields
+
+        /// <summary>Lives and one-hit health state. Its signals drive the death, respawn, lives, and game over handlers.</summary>
+        [ExportGroup("Health and Movement")]
+        [Export] private PlayerHealthComponent _health;
+
+        /// <summary>Source of the movement speed. Halved while focus is held.</summary>
+        [Export] private SpeedComponent _speed;
+
+        /// <summary>Death sound played when the player dies, before the respawn delay.</summary>
+        [ExportGroup("Death Audio")]
+        [Export] private AudioStreamPlayer2D _deathSound;
+
+        /// <summary>
+        /// Seconds of invincibility granted after each respawn.
+        /// </summary>
+        [ExportGroup("Respawn Protection")]
+        [Export] private float _invincibilityDuration = 3f;
+
+        /// <summary>
+        /// Number of frames the shoot input stays active after the button is released (about 0.1 s at 60 fps).
+        /// </summary>
+        private const int ShootBufferFrames = 6;
+
+        /// <summary>
+        /// Duration, in seconds, of each visible or faded phase of the invincibility blink.
+        /// </summary>
+        private const float BlinkInterval = 0.08f;
+
+        /// <summary>
+        /// Opacity during the faded phase of the invincibility blink.
+        /// </summary>
+        private const float FadedAlpha = 0.35f;
+
+        public bool IsDead => _health.IsDead;
+
+        /// <summary>True while the player ignores damage after a respawn.</summary>
+        public bool IsInvincible => _invincibilityTimeLeft > 0f;
+
+        /// <summary>Remaining lives, including the one currently in play.</summary>
+        public int Lives => _health.CurrentLives;
+
+        public int MaxLives => _health.MaxLives;
+
+        /// <summary>
+        /// Position the player had when the level started. Every respawn returns here.
+        /// </summary>
+        private Vector2 _spawnPosition;
+
+        /// <summary>
+        /// Seconds of invincibility remaining. Zero or less means the player can be hurt.
+        /// </summary>
+        private float _invincibilityTimeLeft;
+
+        /// <summary>
+        /// Frames remaining on the shoot buffer. Absorbs brief input gaps so shots are not skipped.
+        /// </summary>
+        private int _shootBuffer;
+
+        #endregion
+
+        #region Signals and Events
+
         /// <summary>
         /// Emitted whenever the number of remaining lives changes, after the new value is already in effect.
         /// Read <see cref="Lives"/> for the initial value before any changes are emitted.
@@ -32,64 +95,9 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters
         /// </summary>
         [Signal] public delegate void GameOverEventHandler();
 
-        /// <summary>
-        /// Number of frames the shoot input stays active after the button is released (about 0.1 s at 60 fps).
-        /// </summary>
-        private const int ShootBufferFrames = 6;
+        #endregion
 
-        /// <summary>
-        /// Duration, in seconds, of each visible or faded phase of the invincibility blink.
-        /// </summary>
-        private const float BlinkInterval = 0.08f;
-
-        /// <summary>
-        /// Opacity during the faded phase of the invincibility blink.
-        /// </summary>
-        private const float FadedAlpha = 0.35f;
-
-        /// <summary>Lives and one-hit health state. Its signals drive the death, respawn, lives, and game over handlers.</summary>
-        [ExportGroup("Health and Movement")]
-        [Export] private PlayerHealthComponent _health;
-
-        /// <summary>Source of the movement speed. Halved while focus is held.</summary>
-        [Export] private SpeedComponent _speed;
-
-        /// <summary>Death sound played when the player dies, before the respawn delay.</summary>
-        [ExportGroup("Death Audio")]
-        [Export] private AudioStreamPlayer2D _deathSound;
-
-        /// <summary>
-        /// Seconds of invincibility granted after each respawn.
-        /// </summary>
-        [ExportGroup("Respawn Protection")]
-        [Export] private float _invincibilityDuration = 3f;
-
-        /// <summary>True while the player has no health.</summary>
-        public bool IsDead => _health.IsDead;
-
-        /// <summary>True while the player ignores damage after a respawn.</summary>
-        public bool IsInvincible => _invincibilityTimeLeft > 0f;
-
-        /// <summary>Remaining lives, including the one currently in play.</summary>
-        public int Lives => _health.CurrentLives;
-
-        /// <summary>Maximum number of lives.</summary>
-        public int MaxLives => _health.MaxLives;
-
-        /// <summary>
-        /// Position the player had when the level started. Every respawn returns here.
-        /// </summary>
-        private Vector2 _spawnPosition;
-
-        /// <summary>
-        /// Seconds of invincibility remaining. Zero or less means the player can be hurt.
-        /// </summary>
-        private float _invincibilityTimeLeft;
-
-        /// <summary>
-        /// Frames remaining on the shoot buffer. Absorbs brief input gaps so shots are not skipped.
-        /// </summary>
-        private int _shootBuffer;
+        #region Godot
 
         /// <summary>
         /// Captures the initial global position for subsequent respawns.
@@ -103,7 +111,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters
         {
             if (IsDead) return;
 
-            var movementInput = Input.GetVector("left", "right", "up", "down");
+            Vector2 movementInput = Input.GetVector("left", "right", "up", "down");
 
             UpdateInvincibility(delta);
             HandleFocus(delta);
@@ -111,6 +119,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters
             UpdatePresentation(movementInput.X);
             HandleShooting();
         }
+
+        #endregion
+
+        #region Public Methods
 
         /// <summary>
         /// Forwards damage to the <see cref="PlayerHealthComponent"/>, unless the player is invincible.
@@ -127,18 +139,12 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters
         /// <summary>Supplies the level-owned pool before the character can fire.</summary>
         public abstract void SetProjectilePool(IProjectilePool projectilePool);
 
-        /// <summary>
-        /// Runs before <see cref="Died"/> so listeners observe the character in its death state.
-        /// </summary>
-        protected abstract void OnDeathPresentation();
+        #endregion
+
+        #region Protected Methods
 
         /// <summary>
-        /// Restores the visuals after the body has returned to its authored spawn position.
-        /// </summary>
-        protected abstract void OnRespawnPresentation();
-
-        /// <summary>
-        /// Updates the visuals every physics frame.
+        /// Updates movement visuals while the character is alive.
         /// </summary>
         /// <param name="horizontalInput">Horizontal input in the range -1 to 1, so the sprite can lean toward the movement.</param>
         protected abstract void UpdatePresentation(float horizontalInput);
@@ -150,13 +156,27 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters
         /// <param name="delta">Physics frame time in seconds, for focus transitions.</param>
         protected abstract void ApplyFocus(bool focused, double delta);
 
-        protected abstract void Fire();
-
         /// <summary>
         /// Applies the invincibility tint to every visual that should blink.
         /// </summary>
         /// <param name="tint">Color to apply. Alpha carries the blink.</param>
         protected abstract void ApplyTint(Color tint);
+
+        /// <summary>
+        /// Runs before <see cref="Died"/> so listeners observe the character in its death state.
+        /// </summary>
+        protected abstract void OnDeathPresentation();
+
+        /// <summary>
+        /// Restores the visuals after the body has returned to its authored spawn position.
+        /// </summary>
+        protected abstract void OnRespawnPresentation();
+
+        protected abstract void Fire();
+
+        #endregion
+
+        #region Private Methods
 
         /// <summary>
         /// Clears buffered input so a shot queued before death cannot carry over into the next life.
@@ -235,5 +255,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters
 
             ApplyTint(new Color(1f, 1f, 1f, faded ? FadedAlpha : 1f));
         }
+
+        #endregion
     }
 }

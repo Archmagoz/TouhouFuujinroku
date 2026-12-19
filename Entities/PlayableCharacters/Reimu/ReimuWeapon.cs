@@ -1,6 +1,5 @@
-using Godot.Collections;
 using Godot;
-
+using Godot.Collections;
 using NighthalkCoven.TouhouFuujinroku.Interfaces;
 
 namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters.Reimu
@@ -21,10 +20,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters.Reimu
     [GlobalClass]
     public partial class ReimuWeapon : Node2D
     {
-        /// <summary>
-        /// Sprite rotation speed in radians per second: one full clockwise rotation per second.
-        /// </summary>
-        private static readonly float RotationSpeed = Mathf.Tau;
+        #region Fields
 
         /// <summary>
         /// Seconds between shots.
@@ -63,6 +59,11 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters.Reimu
         /// Vertical distance, in pixels, the bottom sprites shift forward on focus. Negative is up.
         /// </summary>
         [Export] private float _focusForwardY = -15f;
+
+        /// <summary>
+        /// Sprite rotation speed in radians per second: one full clockwise rotation per second.
+        /// </summary>
+        private static readonly float RotationSpeed = Mathf.Tau;
 
         /// <summary>
         /// Option sprites, collected in <c>_Ready</c>. Order: 0 bottom-left, 1 top-left, 2 top-right, 3 bottom-right.
@@ -104,12 +105,16 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters.Reimu
         /// </summary>
         private IProjectilePool _projectilePool;
 
+        #endregion
+
+        #region Godot
+
         /// <summary>
         /// Collects child sprites and stores their scene-authored offsets as the normal formation.
         /// </summary>
         public override void _Ready()
         {
-            foreach (var child in GetChildren())
+            foreach (Node child in GetChildren())
                 if (child is Sprite2D sprite)
                     _sprites.Add(sprite);
 
@@ -124,7 +129,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters.Reimu
                 _offsets[i] = _normalOffsets[i];
                 _positions[i] = _sprites[i].GlobalPosition;
 
-                foreach (var child in _sprites[i].GetChildren())
+                foreach (Node child in _sprites[i].GetChildren())
                     if (child is Marker2D marker)
                         _fireOrigins.Add(marker);
             }
@@ -160,6 +165,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters.Reimu
             }
         }
 
+        #endregion
+
+        #region Public Methods
+
         public void SetProjectilePool(IProjectilePool projectilePool) => _projectilePool = projectilePool;
 
         /// <summary>
@@ -189,7 +198,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters.Reimu
 
             _cooldown = _fireRate;
 
-            foreach (var marker in _fireOrigins)
+            foreach (Marker2D marker in _fireOrigins)
                 _projectilePool?.Rent(_bulletPrefab, marker.GlobalPosition, angle: -Mathf.Pi / 2f);
 
             _shotSound?.Play();
@@ -208,6 +217,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters.Reimu
             }
         }
 
+        #endregion
+
+        #region Private Methods
+
         /// <summary>
         /// Computes a frame-rate-independent interpolation weight via exponential decay: 1 - e^(-speed * delta).
         /// </summary>
@@ -216,5 +229,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters.Reimu
         /// <returns>A weight between 0 and 1 to pass to <c>Lerp</c>.</returns>
         private static float ExponentialLerp(float speed, float delta) =>
             1f - Mathf.Exp(-speed * delta);
+
+        #endregion
     }
 }

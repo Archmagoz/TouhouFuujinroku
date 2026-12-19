@@ -17,23 +17,35 @@ Use four spaces, Allman braces, UTF-8, LF endings, and a final newline. Use expr
 
 Place `[Signal]` on the same line as its delegate declaration and `[Export]` on the same line as its field or property declaration. Place `[GlobalClass]` and `[ExportGroup]` on their own lines above the declaration.
 
-## Member order
+## Local variables
 
-1. Signals and events
-2. Constants
-3. Static properties and fields
-4. Exported properties and fields, grouped for the Inspector
-5. Instance properties
-6. Instance fields
-7. Constructors
-8. Godot lifecycle overrides
-9. Public methods
-10. Protected methods
-11. Internal methods
-12. Private methods
-13. Private nested types
+Use explicit types for local declarations, loop variables and inline `out` arguments. Use `var` only when a type has no source name, such as an anonymous type. Keep the original inferred type when converting existing code. The same static type has the same runtime cost either way. This project favors seeing the type at the declaration, especially for Godot API calls and numeric calculations.
 
-Within each category, use public, protected, internal, then private accessibility. Preserve Inspector group order and initializer dependencies. Keep related methods together within their accessibility group. Order Godot callbacks as `_EnterTree`, `_Ready`, `_Input`, `_ShortcutInput`, `_UnhandledKeyInput`, `_UnhandledInput`, `_GuiInput`, `_Process`, `_PhysicsProcess`, `_Draw`, and `_ExitTree`.
+Use target-typed `new()` when it avoids repeating a long type. The three `csharp_style_var_*` rules in `.editorconfig` express this preference for explicit types.
+
+## Member order and navigation
+
+Use one flat [C# region](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/preprocessor-directives/preprocessor-if#defining-regions) per populated section in the order below. Skip regions when a type has only one section. Indent directives at member level and leave one blank line inside each boundary. Use the exact names below without decorative separators.
+
+1. `Fields` includes fields and properties. Start with exports in Inspector order, then constants, then all remaining fields and properties. Within constants and again within remaining members, order by public, protected, internal, then private. Keep static members with their visibility group. Preserve initializer dependencies.
+2. `Signals and Events` includes signal delegates and C# events.
+3. `Constructors`
+4. `Godot` contains engine callbacks in lifecycle order (`_EnterTree`, `_Ready`, `_Input`, `_ShortcutInput`, `_UnhandledKeyInput`, `_UnhandledInput`, `_GuiInput`, `_Process`, `_PhysicsProcess`, `_Draw`, `_ExitTree`).
+5. `Public Methods`
+6. `Protected Methods`
+7. `Internal Methods`
+8. `Private Methods`
+9. `Nested Types`
+
+Keep related methods together within each section. Place signal handlers with methods of the same visibility. Keep attributes and documentation attached to their declaration. Explain constraints, timing, units and side effects. Remove comments that only repeat a name or a configurable default.
+
+```csharp
+#region Public Methods
+
+public void ResetScore() => Score = 0;
+
+#endregion
+```
 
 ## Godot changes
 

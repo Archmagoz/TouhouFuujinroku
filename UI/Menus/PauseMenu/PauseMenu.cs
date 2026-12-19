@@ -9,8 +9,7 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus.PauseMenu
     /// </summary>
     public partial class PauseMenu : MenuScreen
     {
-        /// <summary>Name of the Input Map action that toggles the pause menu.</summary>
-        private static readonly StringName PauseAction = "pause";
+        #region Fields
 
         /// <summary>
         /// Button that receives focus when the menu opens, so keyboard and gamepad navigation work immediately.
@@ -20,6 +19,13 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus.PauseMenu
 
         /// <summary>Whether the pause menu is currently open and the game is paused by it.</summary>
         public bool IsOpen => Visible;
+
+        /// <summary>Name of the Input Map action that toggles the pause menu.</summary>
+        private static readonly StringName PauseAction = "pause";
+
+        #endregion
+
+        #region Godot
 
         public override void _Ready()
         {
@@ -50,6 +56,10 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus.PauseMenu
             }
         }
 
+        #endregion
+
+        #region Public Methods
+
         public void Open()
         {
             if (IsOpen) return;
@@ -66,6 +76,10 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus.PauseMenu
             Visible = false;
             GetTree().Paused = false;
         }
+
+        #endregion
+
+        #region Private Methods
 
         private void OnResumePressed()
         {
@@ -87,5 +101,7 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus.PauseMenu
                 Open();
             }
         }
+
+        #endregion
     }
 }

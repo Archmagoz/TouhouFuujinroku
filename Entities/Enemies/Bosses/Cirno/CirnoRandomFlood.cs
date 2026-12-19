@@ -8,12 +8,18 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Bosses.Cirno
     [GlobalClass]
     public partial class CirnoRandomFlood : EnemyWeapon
     {
+        #region Fields
+
         [ExportGroup("Flood Pattern")]
         [Export] private int _projectilesPerFlood = 30;
 
         [Export] private float _randomSpread = 0.35f;
 
         private readonly RandomNumberGenerator _random = new();
+
+        #endregion
+
+        #region Godot
 
         public override void _Ready()
         {
@@ -23,6 +29,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Bosses.Cirno
 
             ResetShotQuota(int.MaxValue);
         }
+
+        #endregion
+
+        #region Protected Methods
 
         protected override void Fire(PackedScene prefab)
         {
@@ -34,5 +44,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Bosses.Cirno
                 ProjectilePool?.Rent(prefab, GlobalPosition, angle);
             }
         }
+
+        #endregion
     }
 }

@@ -8,6 +8,25 @@ namespace NighthalkCoven.TouhouFuujinroku.Components
     [GlobalClass]
     public partial class DamageFlashComponent : Component
     {
+        #region Fields
+
+        /// <summary>
+        /// Visual node that blinks. Typically the enemy's <see cref="AnimatedSprite2D"/>.
+        /// </summary>
+        [ExportGroup("Target")]
+        [Export] private CanvasItem _target;
+
+        /// <summary>
+        /// Color the target blends toward at the peak of the flash. Its alpha channel is ignored.
+        /// </summary>
+        [ExportGroup("Flash")]
+        [Export] private Color _flashColor = Colors.White;
+
+        /// <summary>
+        /// Seconds the flash takes to fade back to the normal look. Keep it short so rapid hits stay readable.
+        /// </summary>
+        [Export(PropertyHint.Range, "0.02,0.5,0.01")] private float _duration = 0.08f;
+
         /// <summary>
         /// Shader source: blends the sprite color toward <c>flash_color</c> by <c>flash_amount</c>
         /// (0 = untouched, 1 = solid color) without touching alpha.
@@ -34,23 +53,6 @@ namespace NighthalkCoven.TouhouFuujinroku.Components
         private static Shader _sharedShader;
 
         /// <summary>
-        /// Visual node that blinks. Typically the enemy's <see cref="AnimatedSprite2D"/>.
-        /// </summary>
-        [ExportGroup("Target")]
-        [Export] private CanvasItem _target;
-
-        /// <summary>
-        /// Color the target blends toward at the peak of the flash. Its alpha channel is ignored.
-        /// </summary>
-        [ExportGroup("Flash")]
-        [Export] private Color _flashColor = Colors.White;
-
-        /// <summary>
-        /// Seconds the flash takes to fade back to the normal look. Keep it short so rapid hits stay readable.
-        /// </summary>
-        [Export(PropertyHint.Range, "0.02,0.5,0.01")] private float _duration = 0.08f;
-
-        /// <summary>
         /// Material owned by this component and assigned to the target.
         /// </summary>
         private ShaderMaterial _material;
@@ -59,6 +61,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Components
         /// Current flash animation, retained so a new flash can restart it cleanly.
         /// </summary>
         private Tween _tween;
+
+        #endregion
+
+        #region Godot
 
         public override void _Ready()
         {
@@ -72,6 +78,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Components
 
             _target.Material = _material;
         }
+
+        #endregion
+
+        #region Public Methods
 
         /// <summary>
         /// Restarts the flash at full intensity, then fades back to the original sprite color.
@@ -88,5 +98,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Components
             _tween = CreateTween();
             _tween.TweenProperty(_material, FlashAmountPath, 0f, _duration);
         }
+
+        #endregion
     }
 }

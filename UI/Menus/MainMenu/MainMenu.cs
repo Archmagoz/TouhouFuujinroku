@@ -7,6 +7,8 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus.MainMenu
     /// </summary>
     public partial class MainMenu : MenuScreen
     {
+        #region Godot
+
         public override void _Ready()
         {
             // Idempotent: does nothing if the music is already playing (first boot, or coming back
@@ -14,10 +16,16 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus.MainMenu
             MenuAudioController.Instance.PlayMusic();
         }
 
+        #endregion
+
+        #region Private Methods
+
         private void OnGameStartPressed() => SceneController.Instance.TransitionTo(Scene.Level01);
 
         private void OnOptionsPressed() => SceneController.Instance.TransitionTo(Scene.OptionsMenu);
 
         private void OnQuitPressed() => SceneController.Instance.QuitGame();
+
+        #endregion
     }
 }

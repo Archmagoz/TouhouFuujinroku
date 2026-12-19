@@ -10,6 +10,8 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters.Reimu
     /// </summary>
     public partial class Reimu : PlayableCharacter
     {
+        #region Fields
+
         /// <summary>Sprite that reflects movement direction and plays the death animation.</summary>
         [ExportGroup("Character Nodes")]
         [Export] private ReimuAnimatedSprite _sprite;
@@ -19,15 +21,27 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters.Reimu
 
         private ReimuHitbox _hitbox;
 
+        #endregion
+
+        #region Godot
+
         public override void _Ready()
         {
             base._Ready();
             _hitbox = GetNode<ReimuHitbox>("ReimuHitbox");
         }
 
+        #endregion
+
+        #region Public Methods
+
         /// <inheritdoc/>
         public override void SetProjectilePool(IProjectilePool projectilePool) =>
             _weapon.SetProjectilePool(projectilePool);
+
+        #endregion
+
+        #region Protected Methods
 
         /// <summary>
         /// Hides the sprite, weapon, and hitbox indicator immediately.
@@ -68,5 +82,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters.Reimu
             _sprite.Modulate = tint;
             _weapon.Modulate = tint;
         }
+
+        #endregion
     }
 }

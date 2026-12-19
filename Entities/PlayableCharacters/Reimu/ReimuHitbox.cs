@@ -19,25 +19,30 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters.Reimu
     /// </summary>
     public partial class ReimuHitbox : CollisionShape2D
     {
-        /// <summary> Color of the core, which matches the real collision shape. </summary>
+        #region Fields
+
+        /// <summary>Color of the core, which matches the real collision shape.</summary>
         [ExportGroup("Appearance")]
         [Export] public Color FillColor { get; private set; } = Colors.White;
 
-        /// <summary> Color of the border drawn around the core. </summary>
         [Export] public Color BorderColor { get; private set; } = new(1f, 0.1f, 0.1f);
 
-        /// <summary> Thickness of the border in pixels, measured outward from the collision shape's edge. </summary>
+        /// <summary>Thickness of the border in pixels, measured outward from the collision shape's edge.</summary>
         [Export(PropertyHint.Range, "0,8,0.25")] public float BorderThickness { get; private set; } = 2f;
 
-        /// <summary> Seconds to fade in and out when focus starts or ends. </summary>
+        /// <summary>Seconds to fade in and out when focus starts or ends.</summary>
         [ExportGroup("Animation")]
         [Export] public float FadeDuration { get; private set; } = 0.1f;
 
-        /// <summary> Whether focus mode is active, meaning the shape is shown or fading in. </summary>
+        /// <summary>Whether focus mode is active, meaning the shape is shown or fading in.</summary>
         private bool _focused;
 
-        /// <summary> Current fade animation, retained so a new one can take over from the current opacity. </summary>
+        /// <summary>Current fade animation, retained so a new one can take over from the current opacity.</summary>
         private Tween _tween;
+
+        #endregion
+
+        #region Godot
 
         public override void _Ready() =>
             HideImmediately();
@@ -56,6 +61,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters.Reimu
             else
                 Shape.Draw(GetCanvasItem(), FillColor);
         }
+
+        #endregion
+
+        #region Public Methods
 
         /// <summary>
         /// Fades the drawn shape in or out. Does nothing if the state is unchanged, so it can be called
@@ -94,6 +103,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters.Reimu
             Conceal();
         }
 
+        #endregion
+
+        #region Private Methods
+
         private void Conceal() =>
             Visible = false;
 
@@ -107,5 +120,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters.Reimu
             DrawCircle(Vector2.Zero, radius + BorderThickness, BorderColor);
             DrawCircle(Vector2.Zero, radius, FillColor);
         }
+
+        #endregion
     }
 }

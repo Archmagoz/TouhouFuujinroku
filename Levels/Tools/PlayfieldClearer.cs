@@ -11,10 +11,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels.Tools
     [GlobalClass]
     public partial class PlayfieldClearer : CanvasLayer
     {
-        /// <summary>
-        /// Overlay layer: above gameplay and HUD, below the scene transition fade (128).
-        /// </summary>
-        private const int OverlayLayerIndex = 100;
+        #region Fields
 
         [ExportGroup("Playfield Nodes")]
         [Export] private WaveDirector _waveDirector;
@@ -46,6 +43,11 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels.Tools
         [Export] private float _fadeOutDuration = 0.5f;
 
         /// <summary>
+        /// Overlay layer: above gameplay and HUD, below the scene transition fade (128).
+        /// </summary>
+        private const int OverlayLayerIndex = 100;
+
+        /// <summary>
         /// Full-screen rectangle whose opacity is animated.
         /// </summary>
         private ColorRect _overlay;
@@ -54,6 +56,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels.Tools
         /// Current flash animation, retained so a new flash can restart it cleanly.
         /// </summary>
         private Tween _tween;
+
+        #endregion
+
+        #region Godot
 
         public override void _Ready()
         {
@@ -66,6 +72,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels.Tools
         {
             _tween?.Kill();
         }
+
+        #endregion
+
+        #region Public Methods
 
         /// <summary>
         /// Restarts the overlay animation from zero opacity when called during an active flash.
@@ -100,6 +110,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels.Tools
             );
         }
 
+        #endregion
+
+        #region Private Methods
+
         /// <summary>
         /// Defers the playfield clear because Godot restricts collision changes while flushing physics queries.
         /// </summary>
@@ -131,5 +145,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels.Tools
 
             AddChild(_overlay);
         }
+
+        #endregion
     }
 }

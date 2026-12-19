@@ -12,16 +12,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Components
     [GlobalClass]
     public partial class SpeedComponent : Component
     {
-        /// <summary>
-        /// Defines the handler for changes to the effective speed.
-        /// </summary>
-        /// <remarks>
-        /// The signal is emitted after <see cref="CurrentSpeed"/> is updated when the new
-        /// value differs from the previous value beyond Godot's approximate equality tolerance.
-        /// Read <see cref="CurrentSpeed"/> after <see cref="_Ready"/> for the initial value.
-        /// </remarks>
-        /// <param name="current">The new effective speed after clamping.</param>
-        [Signal] public delegate void SpeedChangedEventHandler(float current);
+        #region Fields
 
         /// <summary>
         /// Gets the editor-configured base speed used during initialization and by <see cref="Reset"/>.
@@ -57,6 +48,25 @@ namespace NighthalkCoven.TouhouFuujinroku.Components
         /// </summary>
         private float _baseSpeed;
 
+        #endregion
+
+        #region Signals and Events
+
+        /// <summary>
+        /// Defines the handler for changes to the effective speed.
+        /// </summary>
+        /// <remarks>
+        /// The signal is emitted after <see cref="CurrentSpeed"/> is updated when the new
+        /// value differs from the previous value beyond Godot's approximate equality tolerance.
+        /// Read <see cref="CurrentSpeed"/> after <see cref="_Ready"/> for the initial value.
+        /// </remarks>
+        /// <param name="current">The new effective speed after clamping.</param>
+        [Signal] public delegate void SpeedChangedEventHandler(float current);
+
+        #endregion
+
+        #region Godot
+
         public override void _Ready()
         {
             MaxSpeed = Mathf.Max(0f, MaxSpeed);
@@ -65,6 +75,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Components
             _baseSpeed = DefaultSpeed;
             CurrentSpeed = _baseSpeed;
         }
+
+        #endregion
+
+        #region Public Methods
 
         public void AddSpeed(float amount) =>
             SetSpeed(_baseSpeed + Mathf.Max(0f, amount));
@@ -90,14 +104,20 @@ namespace NighthalkCoven.TouhouFuujinroku.Components
             SetMultiplier(1f);
         }
 
+        #endregion
+
+        #region Private Methods
+
         private void UpdateSpeed(float value)
         {
-            var oldSpeed = CurrentSpeed;
+            float oldSpeed = CurrentSpeed;
 
             CurrentSpeed = Mathf.Clamp(value, 0f, MaxSpeed);
 
             if (!Mathf.IsEqualApprox(CurrentSpeed, oldSpeed))
                 EmitSignal(SignalName.SpeedChanged, CurrentSpeed);
         }
+
+        #endregion
     }
 }

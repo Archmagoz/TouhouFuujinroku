@@ -6,6 +6,8 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Weapons
     [GlobalClass]
     public partial class SpiralWeapon : EnemyWeapon
     {
+        #region Fields
+
         [ExportGroup("Spiral Pattern")]
         [Export] private int _projectilesPerSalvo = 6;
 
@@ -13,11 +15,19 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Weapons
 
         private float _rotation;
 
+        #endregion
+
+        #region Godot
+
         public override void _Ready()
         {
             base._Ready();
             ResetShotQuota(int.MaxValue);
         }
+
+        #endregion
+
+        #region Protected Methods
 
         protected override void Fire(PackedScene prefab)
         {
@@ -29,5 +39,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Weapons
             }
             _rotation += _angleStep;
         }
+
+        #endregion
     }
 }
