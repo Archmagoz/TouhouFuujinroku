@@ -9,7 +9,7 @@ atlas = ExtResource("2_66tj1")
 region = Rect2(124, 258, 12, 12)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_66tj1"]
-radius = 5.0990195
+radius = 5.0
 
 [node name="GreenDot" type="Area2D" unique_id=1961630398 node_paths=PackedStringArray("_speed")]
 z_index = 1
@@ -24,10 +24,10 @@ texture = SubResource("AtlasTexture_5afww")
 [node name="Hitbox" type="CollisionShape2D" parent="." unique_id=1750529550]
 visible = false
 shape = SubResource("CircleShape2D_66tj1")
-debug_color = Color(0.98913294, 0, 0.29938826, 0.41960785)
+debug_color = Color(0, 0.64250135, 0.3106987, 0.41960785)
 
 [node name="SpeedComponent" parent="." unique_id=1458467243 instance=ExtResource("3_5afww")]
-DefaultSpeed = 250.0
-MaxSpeed = 250.0
+DefaultSpeed = 400.0
+MaxSpeed = 400.0
 
 [connection signal="body_entered" from="." to="." method="OnBodyEntered"]

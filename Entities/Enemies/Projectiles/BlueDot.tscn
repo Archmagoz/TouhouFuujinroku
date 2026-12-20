@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://gmhl3fpfki7h"]
+
+[ext_resource type="Script" uid="uid://c5fkupb13gquw" path="res://Entities/Projectiles/Projectile.cs" id="1_da8vy"]
+[ext_resource type="Texture2D" uid="uid://denrm6c45kvrm" path="res://Entities/Assets/Projectiles.png" id="2_jwdd6"]
+[ext_resource type="PackedScene" uid="uid://dxj0lkshro5gy" path="res://Components/SpeedComponent.tscn" id="3_fo3gp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_da8vy"]
+atlas = ExtResource("2_jwdd6")
+region = Rect2(108, 258, 12, 12)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_36f3a"]
+radius = 5.0
+
+[node name="BlueDot" type="Area2D" unique_id=266539985 node_paths=PackedStringArray("_speed")]
+z_index = 1
+collision_layer = 8
+script = ExtResource("1_da8vy")
+_speed = NodePath("SpeedComponent")
+metadata/_custom_type_script = "uid://c5fkupb13gquw"
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1035679867]
+texture = SubResource("AtlasTexture_da8vy")
+
+[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=552878313]
+visible = false
+shape = SubResource("CircleShape2D_36f3a")
+
+[node name="SpeedComponent" parent="." unique_id=1458467243 instance=ExtResource("3_fo3gp")]
+DefaultSpeed = 250.0
+MaxSpeed = 250.0
+
+[connection signal="body_entered" from="." to="." method="OnBodyEntered"]

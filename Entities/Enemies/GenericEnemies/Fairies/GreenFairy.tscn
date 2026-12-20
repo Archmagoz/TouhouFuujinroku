@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://dteanvmhv2en4"]
+
+[ext_resource type="PackedScene" uid="uid://bq3cf4g2vknw7" path="res://Entities/Enemies/GenericEnemies/GenericEnemy.tscn" id="1_olktb"]
+[ext_resource type="Texture2D" uid="uid://td8dhft4ai7c" path="res://Entities/Enemies/Assets/Enemies.png" id="2_p3qbl"]
+[ext_resource type="PackedScene" uid="uid://ccur3suge0twb" path="res://Entities/Enemies/Weapons/SemiAutomaticRifle.tscn" id="3_wnf7m"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p3qbl"]
+atlas = ExtResource("2_p3qbl")
+region = Rect2(304, 1542, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_by6ie"]
+atlas = ExtResource("2_p3qbl")
+region = Rect2(336, 1542, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7chyr"]
+atlas = ExtResource("2_p3qbl")
+region = Rect2(368, 1542, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ia8g"]
+atlas = ExtResource("2_p3qbl")
+region = Rect2(400, 1542, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jgjmp"]
+atlas = ExtResource("2_p3qbl")
+region = Rect2(432, 1542, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ea82"]
+atlas = ExtResource("2_p3qbl")
+region = Rect2(464, 1542, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_250k1"]
+atlas = ExtResource("2_p3qbl")
+region = Rect2(496, 1542, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5lfqn"]
+atlas = ExtResource("2_p3qbl")
+region = Rect2(528, 1542, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m3qv8"]
+atlas = ExtResource("2_p3qbl")
+region = Rect2(48, 1446, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wnf7m"]
+atlas = ExtResource("2_p3qbl")
+region = Rect2(80, 1446, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ogxey"]
+atlas = ExtResource("2_p3qbl")
+region = Rect2(112, 1446, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jouru"]
+atlas = ExtResource("2_p3qbl")
+region = Rect2(144, 1446, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u6k8r"]
+atlas = ExtResource("2_p3qbl")
+region = Rect2(176, 1446, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_olktb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p3qbl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_by6ie")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7chyr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ia8g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jgjmp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ea82")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_250k1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5lfqn")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m3qv8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wnf7m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ogxey")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jouru")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u6k8r")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="GreenFairy" unique_id=111588079 node_paths=PackedStringArray("_weapon") instance=ExtResource("1_olktb")]
+_pointValue = 550
+_weapon = NodePath("SemiAutomaticRifle")
+
+[node name="AnimatedSprite" parent="." index="0" unique_id=1203939961]
+sprite_frames = SubResource("SpriteFrames_olktb")
+
+[node name="HealthComponent" parent="." index="3" unique_id=1821635083]
+MaxHealth = 3
+
+[node name="SemiAutomaticRifle" parent="." index="5" unique_id=589009247 instance=ExtResource("3_wnf7m")]

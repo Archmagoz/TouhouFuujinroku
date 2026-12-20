@@ -15,6 +15,9 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Bosses.Cirno
 
         [Export] private float _randomSpread = 0.35f;
 
+        /// <summary>Each shot draws uniformly from the base projectile and these alternatives.</summary>
+        [Export] private PackedScene[] _alternateProjectiles = [];
+
         private readonly RandomNumberGenerator _random = new();
 
         #endregion
@@ -41,7 +44,9 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Bosses.Cirno
             {
                 float angle = phase + Mathf.Tau * i / _projectilesPerFlood
                     + _random.RandfRange(-_randomSpread, _randomSpread);
-                ProjectilePool?.Rent(prefab, GlobalPosition, angle);
+                int index = _random.RandiRange(0, _alternateProjectiles.Length);
+                PackedScene projectile = index == 0 ? prefab : _alternateProjectiles[index - 1] ?? prefab;
+                ProjectilePool?.Rent(projectile, GlobalPosition, angle);
             }
         }
 

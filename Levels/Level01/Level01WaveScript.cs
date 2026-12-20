@@ -5,7 +5,7 @@ using NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning;
 namespace NighthalkCoven.TouhouFuujinroku.Levels.Level01
 {
     /// <summary>
-    /// Alternating fairy formations build toward a final crossing before the boss encounter.
+    /// Alternating fairy formations build toward a mixed attack before the boss encounter.
     /// </summary>
     public sealed class Level01WaveScript : WaveScript
     {
@@ -26,6 +26,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels.Level01
             OpeningSweeps();
             AlternatingColumns();
             CrossingFormations();
+            MixedFormation();
         }
 
         #endregion
@@ -71,6 +72,27 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels.Level01
 
             Spawn(time: 16f, count: 3, interval: 0.8f, path: crossing, enemyId: EnemyIds.BlueFairy);
             Spawn(time: 17.5f, count: 3, interval: 0.8f, path: crossing.Mirrored(), enemyId: EnemyIds.BlueFairy);
+        }
+
+        private void MixedFormation()
+        {
+            PathPattern sweep = PathPattern.Line(
+                new Vector2(OffLeft, 0.2f),
+                new Vector2(OffRight, 0.32f));
+            PathPattern flank = PathPattern.Polyline(
+                new Vector2(0.24f, OffTop),
+                new Vector2(0.36f, 0.3f),
+                new Vector2(OffLeft, 0.4f));
+            PathPattern cover = PathPattern.Line(
+                new Vector2(OffLeft, 0.12f),
+                new Vector2(OffRight, 0.12f));
+
+            Spawn(time: 23f, count: 2, interval: 0.7f, path: sweep, enemyId: EnemyIds.BlueFairy);
+            Spawn(time: 23.8f, count: 1, interval: 0f, path: flank.Mirrored(), enemyId: EnemyIds.GreenFairy);
+            Spawn(time: 24.6f, count: 1, interval: 0f, path: cover.Mirrored(), enemyId: EnemyIds.RedFairy);
+            Spawn(time: 26f, count: 2, interval: 0.7f, path: sweep.Mirrored(), enemyId: EnemyIds.BlueFairy);
+            Spawn(time: 26.8f, count: 1, interval: 0f, path: flank, enemyId: EnemyIds.GreenFairy);
+            Spawn(time: 27.6f, count: 1, interval: 0f, path: cover, enemyId: EnemyIds.RedFairy);
         }
 
         #endregion

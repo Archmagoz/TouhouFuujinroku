@@ -9,7 +9,8 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.GenericEnemies
     /// <summary>
     /// Follows a trajectory supplied by the wave director. Each enemy scene configures its weapon, health, speed and hit feedback through exports.
     /// </summary>
-    public abstract partial class GenericEnemy : Area2D, IDamageable, IScoreable
+    [GlobalClass]
+    public partial class GenericEnemy : Area2D, IDamageable, IScoreable
     {
         #region Fields
 
@@ -20,7 +21,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.GenericEnemies
         [Export] private long _pointValue;
 
         /// <summary>
-        /// Weapon node composed directly into this scene — configured entirely on the weapon side.
+        /// Optional weapon whose instance defines the firing pattern and projectile.
         /// </summary>
         [ExportGroup("Combat Components")]
         [Export] private EnemyWeapon _weapon;
@@ -73,7 +74,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.GenericEnemies
             if (_dying) return;
 
             HandleMovement(delta);
-            _weapon.TryFire();
+            _weapon?.TryFire();
         }
 
         #endregion
@@ -81,7 +82,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.GenericEnemies
         #region Public Methods
 
         public void SetProjectilePool(IProjectilePool projectilePool) =>
-            _weapon.SetProjectilePool(projectilePool);
+            _weapon?.SetProjectilePool(projectilePool);
 
         /// <summary>
         /// Flashes only on nonfatal hits. The synchronous health signal starts the death animation before this method returns.

@@ -3,8 +3,11 @@
 [ext_resource type="Texture2D" uid="uid://bpo2qsweic4wa" path="res://Entities/Enemies/Bosses/Cirno/Assets/Cirno.png" id="1_pn5w4"]
 [ext_resource type="PackedScene" uid="uid://qnkfyeixmb6m" path="res://Components/HealthComponent.tscn" id="2_health"]
 [ext_resource type="Script" uid="uid://dr3xcceksbdlk" path="res://Entities/Enemies/Bosses/Cirno/Cirno.cs" id="3_cirno"]
+[ext_resource type="PackedScene" uid="uid://gmhl3fpfki7h" path="res://Entities/Enemies/Projectiles/BlueDot.tscn" id="3_lx2m1"]
 [ext_resource type="PackedScene" uid="uid://nyrhs1ujbbth" path="res://Entities/Enemies/Bosses/Cirno/CirnoShotgun.tscn" id="4_shotgun"]
 [ext_resource type="PackedScene" uid="uid://clfg5xr73mynj" path="res://Entities/Enemies/Bosses/Cirno/CirnoRandomFlood.tscn" id="5_flood"]
+[ext_resource type="PackedScene" uid="uid://b6ujcbh1esqmc" path="res://Entities/Enemies/Projectiles/RedDot.tscn" id="5_oe3yg"]
+[ext_resource type="PackedScene" uid="uid://bltjhi4vk5tf3" path="res://Entities/Enemies/Projectiles/GreenDot.tscn" id="6_75lom"]
 [ext_resource type="PackedScene" uid="uid://dn4gdcy8yree5" path="res://Components/DamageFlashComponent.tscn" id="7_flash"]
 
 [sub_resource type="Animation" id="Animation_xcw1q"]
@@ -63,9 +66,11 @@ _health = NodePath("HealthComponent")
 _damageFlash = NodePath("DamageFlashComponent")
 
 [node name="CirnoShotgun" parent="." unique_id=700782406 instance=ExtResource("4_shotgun")]
+_bulletPrefab = ExtResource("3_lx2m1")
 _initialFireDelay = 1.0
 
 [node name="CirnoRandomFlood" parent="." unique_id=1324098204 instance=ExtResource("5_flood")]
+_alternateProjectiles = [ExtResource("5_oe3yg"), ExtResource("3_lx2m1"), ExtResource("6_75lom")]
 _initialFireDelay = 1.0
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1958648167]

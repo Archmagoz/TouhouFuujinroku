@@ -3,7 +3,7 @@
 ## Project structure
 
 - `Components/` contains reusable node behavior such as health, speed, and damage feedback. `Interfaces/` defines the damage, score, and projectile-pool contracts.
-- `Entities/` groups playable characters, enemies, and projectile infrastructure. Give each regular enemy its own `[GlobalClass]` subclass of `GenericEnemy` and attach it to the root of its matching scene. Keep generic enemy weapons in `Entities/Enemies/Weapons/` and boss-specific weapons beside their bosses.
+- `Entities/` groups playable characters, enemies, and projectile infrastructure. Create regular enemies as inherited scenes of `Entities/Enemies/GenericEnemies/GenericEnemy.tscn`. Assign sprite frames with a non-looping `death` animation and customize the hitbox, stats, and score. For armed enemies, add a weapon scene, assign it to the root weapon field, and select the projectile on the weapon instance. Keep generic enemy weapons in `Entities/Enemies/Weapons/` and boss-specific weapons beside their bosses.
 - `Levels/` connects the HUD, player, wave director, boss, and level-owned pool. Define spawn timelines in wave scripts and trajectories in path patterns. Assign the player, enemy scenes, ordered boss scenes, and projectile prewarm counts in each level scene. Enemy scene filenames without extensions must match the wave IDs. The level prepares one instance per scheduled spawn.
 - `UI/` contains the HUD and menus. `Global/` holds application-wide navigation, menu audio, audio settings, and fullscreen input.
 

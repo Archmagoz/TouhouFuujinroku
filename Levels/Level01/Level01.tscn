@@ -8,10 +8,12 @@
 [ext_resource type="PackedScene" uid="uid://bltjhi4vk5tf3" path="res://Entities/Enemies/Projectiles/GreenDot.tscn" id="3_1qgca"]
 [ext_resource type="PackedScene" uid="uid://ce7l62b4iwtvb" path="res://Entities/Enemies/GenericEnemies/Fairies/RedFairy.tscn" id="3_redfairy"]
 [ext_resource type="PackedScene" uid="uid://b6ujcbh1esqmc" path="res://Entities/Enemies/Projectiles/RedDot.tscn" id="4_7mon3"]
+[ext_resource type="PackedScene" uid="uid://dteanvmhv2en4" path="res://Entities/Enemies/GenericEnemies/Fairies/GreenFairy.tscn" id="4_36wuo"]
 [ext_resource type="AudioStream" uid="uid://dcbtytkoeudq4" path="res://Levels/Level01/Assets/Level01Soundtrack.ogg" id="4_ysb1f"]
 [ext_resource type="PackedScene" uid="uid://b5rqan2nxnd3j" path="res://Levels/Level01/Assets/Background.tscn" id="5_8fwil"]
 [ext_resource type="PackedScene" uid="uid://ldiv54j5b0m3" path="res://Entities/PlayableCharacters/Reimu/Reimu.tscn" id="6_1qgca"]
 [ext_resource type="PackedScene" uid="uid://cljfb1nrmidxw" path="res://UI/Hud/Hud.tscn" id="7_6dskc"]
+[ext_resource type="PackedScene" uid="uid://gmhl3fpfki7h" path="res://Entities/Enemies/Projectiles/BlueDot.tscn" id="8_8skea"]
 [ext_resource type="PackedScene" uid="uid://c20a3y6bcxa7s" path="res://Levels/Tools/PlayfieldClearer.tscn" id="11_8fwil"]
 [ext_resource type="PackedScene" uid="uid://chlonc6jy2if0" path="res://UI/Menus/PauseMenu/PauseMenu.tscn" id="12_1qgca"]
 [ext_resource type="PackedScene" uid="uid://br0xs61i5sfab" path="res://Entities/Enemies/Bosses/Cirno/Cirno.tscn" id="13_cirno"]
@@ -31,12 +33,13 @@ _waveDirector = NodePath("WaveDirector")
 _projectilePool = NodePath("ProjectilePool")
 _player = NodePath("Reimu")
 _hud = NodePath("Hud")
-_enemyScenes = Array[PackedScene]([ExtResource("3_1aqau"), ExtResource("3_redfairy")])
+_enemyScenes = Array[PackedScene]([ExtResource("3_redfairy"), ExtResource("3_1aqau"), ExtResource("4_36wuo")])
 _bossScenes = Array[PackedScene]([ExtResource("13_cirno")])
 _projectilePrewarm = Dictionary[PackedScene, int]({
-ExtResource("2_8fwil"): 128,
+ExtResource("4_7mon3"): 32,
+ExtResource("8_8skea"): 32,
 ExtResource("3_1qgca"): 32,
-ExtResource("4_7mon3"): 32
+ExtResource("2_8fwil"): 128
 })
 _clearDelay = 2.0
 
