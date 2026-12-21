@@ -246,32 +246,32 @@ _health = NodePath("PlayerHealthComponent")
 _speed = NodePath("SpeedComponent")
 _deathSound = NodePath("DeadSFX")
 
-[node name="DeadSFX" type="AudioStreamPlayer2D" parent="." unique_id=1136081441]
-stream = ExtResource("7_e10mn")
-volume_db = -8.0
-bus = &"SE"
-
-[node name="SpeedComponent" parent="." unique_id=1899239882 instance=ExtResource("3_buwra")]
-DefaultSpeed = 160.0
-MaxSpeed = 160.0
-
-[node name="PlayerHealthComponent" parent="." unique_id=1355624808 instance=ExtResource("2_6xvey")]
-MaxHealth = 1
-
 [node name="ReimuAnimatedSprite" type="AnimatedSprite2D" parent="." unique_id=1329335674]
 position = Vector2(1, 0)
 sprite_frames = SubResource("SpriteFrames_yem7q")
 autoplay = "default"
 script = ExtResource("3_6xvey")
 
-[node name="ReimuWeapon" parent="." unique_id=150880922 instance=ExtResource("6_e10mn")]
-
 [node name="ReimuHitbox" type="CollisionShape2D" parent="." unique_id=227582417]
 shape = SubResource("CircleShape2D_118g0")
 script = ExtResource("8_kkc3p")
 
+[node name="ReimuWeapon" parent="." unique_id=150880922 instance=ExtResource("6_e10mn")]
+
+[node name="PlayerHealthComponent" parent="." unique_id=1355624808 instance=ExtResource("2_6xvey")]
+MaxHealth = 1
+
+[node name="SpeedComponent" parent="." unique_id=1899239882 instance=ExtResource("3_buwra")]
+DefaultSpeed = 160.0
+MaxSpeed = 160.0
+
+[node name="DeadSFX" type="AudioStreamPlayer2D" parent="." unique_id=1136081441]
+stream = ExtResource("7_e10mn")
+volume_db = -8.0
+bus = &"SE"
+
+[connection signal="animation_finished" from="ReimuAnimatedSprite" to="ReimuAnimatedSprite" method="OnAnimationFinished"]
 [connection signal="Death" from="PlayerHealthComponent" to="." method="OnPlayerDied"]
 [connection signal="GameOver" from="PlayerHealthComponent" to="." method="OnGameOver"]
 [connection signal="LivesChanged" from="PlayerHealthComponent" to="." method="OnLivesChanged"]
 [connection signal="Respawned" from="PlayerHealthComponent" to="." method="OnRespawned"]
-[connection signal="animation_finished" from="ReimuAnimatedSprite" to="ReimuAnimatedSprite" method="OnAnimationFinished"]
