@@ -1,6 +1,23 @@
 [gd_scene format=3 uid="uid://bwh36mwlh8s1t"]
 
 [ext_resource type="Script" uid="uid://c5fkupb13gquw" path="res://Entities/Projectiles/Projectile.cs" id="1_cafpg"]
+[ext_resource type="PackedScene" uid="uid://dxj0lkshro5gy" path="res://Components/SpeedComponent.tscn" id="2_speed"]
 
-[node name="Projectile" type="Area2D" unique_id=910705936]
+[sub_resource type="CircleShape2D" id="CircleShape2D_dot"]
+radius = 5.0
+
+[node name="Projectile" type="Area2D" unique_id=910705936 node_paths=PackedStringArray("_speed")]
+z_index = 1
+collision_layer = 8
 script = ExtResource("1_cafpg")
+_speed = NodePath("SpeedComponent")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=671896005]
+
+[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=1750529550]
+visible = false
+shape = SubResource("CircleShape2D_dot")
+
+[node name="SpeedComponent" parent="." unique_id=1458467243 instance=ExtResource("2_speed")]
+DefaultSpeed = 250.0
+MaxSpeed = 250.0

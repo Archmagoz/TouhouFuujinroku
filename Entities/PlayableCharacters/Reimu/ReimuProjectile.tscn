@@ -1,8 +1,7 @@
 [gd_scene format=3 uid="uid://b6la2jobdl0tv"]
 
+[ext_resource type="PackedScene" uid="uid://bwh36mwlh8s1t" path="res://Entities/Projectiles/Projectile.tscn" id="1_base"]
 [ext_resource type="Texture2D" uid="uid://jveli1y7vv" path="res://Entities/PlayableCharacters/Reimu/Assets/PlayableCharacters.png" id="1_70rho"]
-[ext_resource type="Script" uid="uid://c5fkupb13gquw" path="res://Entities/Projectiles/Projectile.cs" id="1_r1q6k"]
-[ext_resource type="PackedScene" uid="uid://dxj0lkshro5gy" path="res://Components/SpeedComponent.tscn" id="3_c0ix7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r1q6k"]
 atlas = ExtResource("1_70rho")
@@ -11,24 +10,20 @@ region = Rect2(67.87124, 176.94495, 56.172707, 6.1097565)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_70rho"]
 size = Vector2(29, 6)
 
-[node name="ReimuProjectile" type="Area2D" unique_id=1837741841 node_paths=PackedStringArray("_speed")]
+[node name="ReimuProjectile" unique_id=910705936 instance=ExtResource("1_base")]
 z_index = 2
 rotation = -1.5707964
 collision_layer = 4
 collision_mask = 16
-script = ExtResource("1_r1q6k")
-_speed = NodePath("SpeedComponent")
-metadata/_custom_type_script = "uid://c5fkupb13gquw"
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=1961293480]
+[node name="Sprite" parent="." index="0" unique_id=671896005]
 texture = SubResource("AtlasTexture_r1q6k")
 
-[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=943714919]
-visible = false
+[node name="Hitbox" parent="." index="1" unique_id=1750529550]
 position = Vector2(12.5, 0)
 shape = SubResource("RectangleShape2D_70rho")
 
-[node name="SpeedComponent" parent="." unique_id=1458467243 instance=ExtResource("3_c0ix7")]
+[node name="SpeedComponent" parent="." index="2" unique_id=1458467243]
 DefaultSpeed = 1000.0
 MaxSpeed = 1000.0
 
