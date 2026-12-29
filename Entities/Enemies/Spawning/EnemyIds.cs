@@ -7,12 +7,8 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
     /// </summary>
     public static class EnemyIds
     {
-        /// <summary>Blue fairy enemy, the common fodder unit.</summary>
         public const string BlueFairy = "BlueFairy";
-
         public const string GreenFairy = "GreenFairy";
-
-        /// <summary>Red fairy enemy, equipped with the machine gun.</summary>
         public const string RedFairy = "RedFairy";
     }
 }
