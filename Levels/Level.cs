@@ -26,6 +26,12 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels
         [Export] private Node2D _world;
 
         /// <summary>
+        /// Playable character. Optional. Queried once for the initial lives, then observed through its
+        /// <c>LivesChanged</c> signal (connected in the editor).
+        /// </summary>
+        [Export] private PlayableCharacter _player;
+
+        /// <summary>
         /// Executes the timeline returned by <see cref="CreateWaveScript"/>.
         /// </summary>
         [Export] private WaveDirector _waveDirector;
@@ -34,12 +40,6 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels
         /// Level-scoped pool shared by player and enemy weapons.
         /// </summary>
         [Export] private ProjectilePool _projectilePool;
-
-        /// <summary>
-        /// Playable character. Optional. Queried once for the initial lives, then observed through its
-        /// <c>LivesChanged</c> signal (connected in the editor).
-        /// </summary>
-        [Export] private PlayableCharacter _player;
 
         /// <summary>
         /// Single entry point for everything displayed on the HUD. Optional. The level never reaches into its widgets.
