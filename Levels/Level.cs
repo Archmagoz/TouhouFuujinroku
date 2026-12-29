@@ -191,7 +191,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels
             boss.Died += OnBossDefeated;
             boss.SetProjectilePool(_projectilePool);
             boss.Reparent(_world, keepGlobalTransform: false);
-            boss.StartEncounter(_waveDirector.Playfield.Position.Y);
+            boss.StartEncounter(_waveDirector.Playfield);
         }
 
         private void OnBossDefeated(long points)

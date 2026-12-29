@@ -9,9 +9,10 @@ region = Rect2(368, 73, 160, 18)
 
 [node name="Score" type="Control" unique_id=1159864689]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchor_right = 0.142
+anchor_bottom = 0.026
+offset_right = -0.32000732
+offset_bottom = 0.27999878
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_l0qi1")

@@ -9,11 +9,10 @@ region = Rect2(528, 34, 17, 16)
 
 [node name="Lives" type="Control" unique_id=1865502423]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = -874.0
-offset_bottom = -703.0
+anchor_right = 0.09
+anchor_bottom = 0.024
+offset_right = -0.40000153
+offset_bottom = -0.2800007
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_woiaj")

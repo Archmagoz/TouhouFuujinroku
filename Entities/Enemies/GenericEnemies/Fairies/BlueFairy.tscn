@@ -115,9 +115,9 @@ _weapon = NodePath("Shotgun")
 [node name="AnimatedSprite" parent="." index="0" unique_id=1203939961]
 sprite_frames = SubResource("SpriteFrames_wno3y")
 
-[node name="HealthComponent" parent="." index="3" unique_id=1821635083]
+[node name="HealthComponent" parent="Components" parent_id_path=PackedInt32Array(1698877312) index="1" unique_id=1821635083]
 MaxHealth = 4
 
-[node name="Shotgun" parent="." index="5" unique_id=2111850642 instance=ExtResource("5_tx7gd")]
+[node name="Shotgun" parent="." index="3" unique_id=2111850642 instance=ExtResource("5_tx7gd")]
 _spreadDegrees = 40.0
 _shotCount = 3

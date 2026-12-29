@@ -115,7 +115,7 @@ _weapon = NodePath("SemiAutomaticRifle")
 [node name="AnimatedSprite" parent="." index="0" unique_id=1203939961]
 sprite_frames = SubResource("SpriteFrames_olktb")
 
-[node name="HealthComponent" parent="." index="3" unique_id=1821635083]
+[node name="HealthComponent" parent="Components" parent_id_path=PackedInt32Array(1698877312) index="1" unique_id=1821635083]
 MaxHealth = 3
 
-[node name="SemiAutomaticRifle" parent="." index="5" unique_id=589009247 instance=ExtResource("3_wnf7m")]
+[node name="SemiAutomaticRifle" parent="." index="3" unique_id=589009247 instance=ExtResource("3_wnf7m")]

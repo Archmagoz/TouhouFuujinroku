@@ -13,6 +13,8 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Bosses
         [ExportGroup("Entrance")]
         [Export(PropertyHint.Range, "0,10,0.05,or_greater")] private float _entranceDuration = 1.2f;
 
+        [Export] private float _combatDepth = 62f;
+
         private Vector2 _entranceStart;
         private float _entranceTime;
 
@@ -59,17 +61,15 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Bosses
 
         #region Public Methods
 
-        /// <summary>Descends from above the playfield to the prepared combat position.</summary>
-        public void StartEncounter(float playfieldTop)
+        /// <summary>Descends along the playfield centerline to the configured depth.</summary>
+        public void StartEncounter(Rect2 playfield)
         {
-            StartingPosition = GlobalPosition;
+            Vector2 topCenter = new(playfield.GetCenter().X, playfield.Position.Y);
+            StartingPosition = topCenter + Vector2.Down * _combatDepth;
+            _entranceStart = topCenter + Vector2.Up * 48f;
             _entranceTime = 0f;
-            if (_entranceDuration > 0f)
-            {
-                Position = new Vector2(Position.X, playfieldTop - 48f);
-                _entranceStart = GlobalPosition;
-                ResetPhysicsInterpolation();
-            }
+            GlobalPosition = _entranceDuration > 0f ? _entranceStart : StartingPosition;
+            ResetPhysicsInterpolation();
             ProcessMode = ProcessModeEnum.Inherit;
             Show();
         }

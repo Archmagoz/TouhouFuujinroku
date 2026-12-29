@@ -15,9 +15,9 @@ collision_layer = 16
 collision_mask = 5
 script = ExtResource("1_17o3k")
 _sprite = NodePath("AnimatedSprite")
-_health = NodePath("HealthComponent")
-_speed = NodePath("SpeedComponent")
-_damageFlash = NodePath("DamageFlashComponent")
+_health = NodePath("Components/HealthComponent")
+_speed = NodePath("Components/SpeedComponent")
+_damageFlash = NodePath("Components/DamageFlashComponent")
 
 [node name="AnimatedSprite" type="AnimatedSprite2D" parent="." unique_id=1203939961]
 autoplay = "default"
@@ -26,13 +26,15 @@ autoplay = "default"
 visible = false
 shape = SubResource("CircleShape2D_p7e3w")
 
-[node name="SpeedComponent" parent="." unique_id=1899239882 instance=ExtResource("5_mlqn6")]
+[node name="Components" type="Node" parent="." unique_id=1698877312]
+
+[node name="SpeedComponent" parent="Components" unique_id=1899239882 instance=ExtResource("5_mlqn6")]
 DefaultSpeed = 125.0
 MaxSpeed = 125.0
 
-[node name="HealthComponent" parent="." unique_id=1821635083 instance=ExtResource("6_nhn1a")]
+[node name="HealthComponent" parent="Components" unique_id=1821635083 instance=ExtResource("6_nhn1a")]
 
-[node name="DamageFlashComponent" parent="." unique_id=1713472781 node_paths=PackedStringArray("_target") instance=ExtResource("7_ptggj")]
-_target = NodePath("../AnimatedSprite")
+[node name="DamageFlashComponent" parent="Components" unique_id=1713472781 node_paths=PackedStringArray("_target") instance=ExtResource("7_ptggj")]
+_target = NodePath("../../AnimatedSprite")
 
-[connection signal="Death" from="HealthComponent" to="." method="OnDeath"]
+[connection signal="Death" from="Components/HealthComponent" to="." method="OnDeath"]

@@ -8,11 +8,9 @@ region = Rect2(368, 73, 160, 18)
 
 [node name="HiScore" type="Control" unique_id=1159864689]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = -825.0
-offset_bottom = -702.0
+anchor_right = 0.141
+anchor_bottom = 0.025
+offset_right = -0.3600006
 grow_horizontal = 2
 grow_vertical = 2
 

@@ -25,9 +25,12 @@ region = Rect2(298.00137, 72.6156, 56.77426, 38.838554)
 [node name="Hud" type="Control" unique_id=1689239087 node_paths=PackedStringArray("_score", "_lives")]
 z_index = 10
 layout_mode = 3
-anchors_preset = 0
-offset_right = 565.0
-offset_bottom = 424.0
+anchor_right = 0.58900005
+anchor_bottom = 0.71000004
+offset_right = -0.44006348
+offset_bottom = -0.2000122
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_hdg5h")
 _score = NodePath("Score")
 _lives = NodePath("Lives")

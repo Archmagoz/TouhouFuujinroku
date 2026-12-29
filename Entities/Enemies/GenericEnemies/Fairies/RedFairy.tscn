@@ -115,9 +115,9 @@ _weapon = NodePath("MachineGun")
 [node name="AnimatedSprite" parent="." index="0" unique_id=1203939961]
 sprite_frames = SubResource("SpriteFrames_wno3y")
 
-[node name="HealthComponent" parent="." index="3" unique_id=1821635083]
+[node name="HealthComponent" parent="Components" parent_id_path=PackedInt32Array(1698877312) index="1" unique_id=1821635083]
 MaxHealth = 2
 
-[node name="MachineGun" parent="." index="5" unique_id=1609941345 instance=ExtResource("3_gfcu3")]
+[node name="MachineGun" parent="." index="3" unique_id=1609941345 instance=ExtResource("3_gfcu3")]
 _activeDuration = 1.2
 _restDuration = 2.0
