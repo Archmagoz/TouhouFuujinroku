@@ -14,6 +14,7 @@ autoplay = true
 bus = &"BGM"
 
 [node name="SelectSFX" type="AudioStreamPlayer" parent="." unique_id=584679746]
+process_mode = 3
 stream = ExtResource("3_0kamv")
 volume_db = -8.0
 bus = &"SE"

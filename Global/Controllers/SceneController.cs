@@ -18,9 +18,6 @@ namespace NighthalkCoven.TouhouFuujinroku.Global.Controllers
         /// <summary>Options menu.</summary>
         OptionsMenu,
 
-        /// <summary>Sandbox level used to test gameplay systems.</summary>
-        DebugLevel,
-
         /// <summary>Stage 1 level.</summary>
         Level01,
     }
@@ -82,7 +79,6 @@ namespace NighthalkCoven.TouhouFuujinroku.Global.Controllers
         {
             { Scene.MainMenu,    "res://UI/Menus/MainMenu/MainMenu.tscn" },
             { Scene.OptionsMenu, "res://UI/Menus/OptionsMenu/OptionsMenu.tscn" },
-            { Scene.DebugLevel,  "res://Levels/DebugLevel/DebugLevel.tscn" },
             { Scene.Level01,     "res://Levels/Level01/Level01.tscn" },
         };
 

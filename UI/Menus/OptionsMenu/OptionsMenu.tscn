@@ -26,11 +26,18 @@ region = Rect2(693, 400, 168, 30)
 atlas = ExtResource("2_ny034")
 region = Rect2(690.88257, 304.05157, 63.018982, 31.118988)
 
-[node name="OptionsMenu" type="Control" unique_id=961730160]
+[node name="OptionsMenu" type="Control" unique_id=961730160 node_paths=PackedStringArray("_initialFocusedButton")]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -311.3512
+offset_bottom = -233.5134
+grow_horizontal = 2
+grow_vertical = 2
 scale = Vector2(1.4799997, 1.4799997)
 script = ExtResource("1_0ha3t")
+_initialFocusedButton = NodePath("BtnSeVolume")
 
 [node name="Background" type="TextureRect" parent="." unique_id=262523885]
 layout_mode = 0
@@ -41,10 +48,10 @@ texture = SubResource("AtlasTexture_2y1lw")
 [node name="BtnSeVolume" type="TextureButton" parent="." unique_id=1689482436 node_paths=PackedStringArray("_display")]
 self_modulate = Color(0.2, 0.2, 0.2, 1)
 layout_mode = 0
-offset_left = 162.1622
-offset_top = 237.8379
-offset_right = 298.1622
-offset_bottom = 267.8379
+offset_left = 235.81087
+offset_top = 283.78384
+offset_right = 371.81085
+offset_bottom = 313.78384
 texture_normal = SubResource("AtlasTexture_88qle")
 script = ExtResource("3_essa6")
 _channel = 1
@@ -79,10 +86,10 @@ frame = 1
 [node name="BtnBgmVolume" type="TextureButton" parent="." unique_id=1387440970 node_paths=PackedStringArray("_display")]
 self_modulate = Color(0.2, 0.2, 0.2, 1)
 layout_mode = 0
-offset_left = 162.8379
-offset_top = 287.16223
-offset_right = 330.8379
-offset_bottom = 317.16223
+offset_left = 250.00008
+offset_top = 333.10815
+offset_right = 418.00006
+offset_bottom = 363.10815
 texture_normal = SubResource("AtlasTexture_gcocc")
 script = ExtResource("3_essa6")
 _display = NodePath("DigitDisplay")
@@ -116,10 +123,10 @@ frame = 1
 [node name="BtnQuit" type="TextureButton" parent="." unique_id=1217271505]
 self_modulate = Color(0.2, 0.2, 0.2, 1)
 layout_mode = 0
-offset_left = 223.00002
-offset_top = 344.0
-offset_right = 286.0
-offset_bottom = 375.0
+offset_left = 325.67575
+offset_top = 378.37848
+offset_right = 388.67575
+offset_bottom = 409.37848
 texture_normal = SubResource("AtlasTexture_b57bx")
 
 [connection signal="focus_entered" from="BtnSeVolume" to="BtnSeVolume" method="Refresh"]

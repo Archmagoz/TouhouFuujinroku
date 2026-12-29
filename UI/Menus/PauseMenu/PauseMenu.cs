@@ -11,12 +11,6 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus.PauseMenu
     {
         #region Fields
 
-        /// <summary>
-        /// Button that receives focus when the menu opens, so keyboard and gamepad navigation work immediately.
-        /// </summary>
-        [ExportGroup("Initial Focus")]
-        [Export] private TextureButton _resumeButton;
-
         /// <summary>Whether the pause menu is currently open and the game is paused by it.</summary>
         public bool IsOpen => Visible;
 
@@ -29,6 +23,7 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus.PauseMenu
 
         public override void _Ready()
         {
+            // Call the base method first so the initial focus is set before the music starts.
             base._Ready();
 
             // Keep receiving the pause action while the scene tree is paused.
@@ -66,7 +61,6 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus.PauseMenu
 
             GetTree().Paused = true;
             Visible = true;
-            _resumeButton?.GrabFocus();
         }
 
         public void Close()

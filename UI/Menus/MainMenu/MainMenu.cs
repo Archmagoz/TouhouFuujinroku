@@ -11,6 +11,9 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus.MainMenu
 
         public override void _Ready()
         {
+            // Call the base method first so the initial focus is set before the music starts.
+            base._Ready();
+
             // Idempotent: does nothing if the music is already playing (first boot, or coming back
             // from the options menu), and restarts it after the gameplay level stopped it.
             MenuAudioController.Instance.PlayMusic();
@@ -20,11 +23,11 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus.MainMenu
 
         #region Private Methods
 
-        private void OnGameStartPressed() => SceneController.Instance.TransitionTo(Scene.Level01);
+        private static void OnGameStartPressed() => SceneController.Instance.TransitionTo(Scene.Level01);
 
-        private void OnOptionsPressed() => SceneController.Instance.TransitionTo(Scene.OptionsMenu);
+        private static void OnOptionsPressed() => SceneController.Instance.TransitionTo(Scene.OptionsMenu);
 
-        private void OnQuitPressed() => SceneController.Instance.QuitGame();
+        private static void OnQuitPressed() => SceneController.Instance.QuitGame();
 
         #endregion
     }

@@ -13,6 +13,9 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus
     {
         #region Fields
 
+        /// Button that receives focus when the menu opens, so keyboard and gamepad navigation work immediately.
+        [Export] private TextureButton _initialFocusedButton;
+
         /// <summary>Seconds to reach the stretch peak.</summary>
         private const float StretchDuration = 0.06f;
 
@@ -51,6 +54,7 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus
         /// so this field is how they know which button to animate.
         /// </summary>
         private BaseButton _focusedButton;
+        private bool _settingInitialFocus;
 
         /// <summary>
         /// Buttons currently linked to the focus behavior. Kept so they can be unlinked symmetrically
@@ -62,11 +66,18 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus
 
         #region Godot
 
+        public override void _Ready()
+        {
+            FocusInitialButton();
+        }
+
         /// <summary>
         /// Registers authored buttons before readiness so derived menus can implement <c>_Ready</c> independently.
         /// </summary>
         public override void _EnterTree()
         {
+            VisibilityChanged += FocusInitialButton;
+
             // owned: false also finds buttons inside instanced sub-scenes, which are not owned by this scene.
             foreach (Node node in FindChildren("*", nameof(TextureButton), recursive: true, owned: false))
             {
@@ -77,6 +88,8 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus
 
         public override void _ExitTree()
         {
+            VisibilityChanged -= FocusInitialButton;
+
             // Iterates backwards because UnregisterButton removes entries from the list.
             for (int i = _registeredButtons.Count - 1; i >= 0; i--)
                 UnregisterButton(_registeredButtons[i]);
@@ -130,6 +143,22 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus
 
         #region Private Methods
 
+        private void FocusInitialButton()
+        {
+            if (!IsVisibleInTree() || _initialFocusedButton == null) return;
+
+            // GrabFocus emits FocusEntered synchronously, including on pause menu reopen.
+            _settingInitialFocus = true;
+            try
+            {
+                _initialFocusedButton.GrabFocus();
+            }
+            finally
+            {
+                _settingInitialFocus = false;
+            }
+        }
+
         private void OnButtonFocusEntered()
         {
             // At focus_entered time the viewport already reports the new focus owner.
@@ -142,6 +171,15 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus
                 AnimateFocus(_focusedButton, focused: false);
 
             _focusedButton = button;
+
+            if (_settingInitialFocus)
+            {
+                KillTween(button);
+                button.SelfModulate = FocusedTint;
+                button.PivotOffset = button.Size / 2f;
+                button.Scale = FocusedRestScale;
+                return;
+            }
 
             MenuAudioController.Instance.PlayMenuSelectSFX();
             AnimateFocus(button, focused: true);

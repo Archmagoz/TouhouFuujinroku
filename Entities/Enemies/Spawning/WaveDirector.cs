@@ -20,7 +20,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Enemies.Spawning
         /// Adjust it to match the actual gameplay area.
         /// </summary>
         [ExportGroup("Spawning")]
-        [Export] private Rect2 _playfield = new(-254f, -212f, 312f, 424f);
+        [Export] private Rect2 _playfield = new(30f, 0f, 312f, 424f);
 
         public Rect2 Playfield => _playfield;
 

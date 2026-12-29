@@ -14,6 +14,8 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Projectiles
     {
         #region Fields
 
+        private Rect2 _cullBounds;
+
         /// <summary>
         /// Inactive instances grouped by prefab to preserve each projectile type.
         /// </summary>
@@ -38,12 +40,15 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Projectiles
         /// Marks the pool as ready to serve projectiles. Calls <see cref="Clear"/> first,
         /// so re-entering a level starts from a clean state.
         /// </summary>
+        /// <param name="playfield">World bounds shared with the wave director.</param>
         /// <param name="prewarm">
         /// Prefab and count pairs instantiated immediately to avoid first-use stutter. Optional.
         /// </param>
-        public void Initialize(IEnumerable<KeyValuePair<PackedScene, int>> prewarm = null)
+        public void Initialize(Rect2 playfield, IEnumerable<KeyValuePair<PackedScene, int>> prewarm = null)
         {
             Clear();
+            // Allow shots from enemies entering just outside the field.
+            _cullBounds = playfield.Grow(96f);
             _initialized = true;
 
             if (prewarm == null) return;
@@ -100,7 +105,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Projectiles
 
             _rented.Add(projectile);
 
-            projectile.Initialize(position, angle);
+            projectile.Initialize(position, angle, _cullBounds);
             SetProjectileActive(projectile, true);
 
             return projectile;

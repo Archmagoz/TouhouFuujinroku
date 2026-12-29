@@ -19,20 +19,21 @@
 [ext_resource type="PackedScene" uid="uid://br0xs61i5sfab" path="res://Entities/Enemies/Bosses/Cirno/Cirno.tscn" id="13_cirno"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3beo8"]
-size = Vector2(26, 422)
+size = Vector2(26, 424)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8yi1q"]
-size = Vector2(20, 422)
+size = Vector2(20, 424)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4tne8"]
-size = Vector2(314, 20)
+size = Vector2(312, 20)
 
-[node name="Level01" type="Node2D" unique_id=641409104 node_paths=PackedStringArray("_waveDirector", "_projectilePool", "_player", "_hud")]
+[node name="Level01" type="Node2D" unique_id=641409104 node_paths=PackedStringArray("_world", "_waveDirector", "_projectilePool", "_player", "_hud")]
 script = ExtResource("1_i4sge")
-_waveDirector = NodePath("WaveDirector")
-_projectilePool = NodePath("ProjectilePool")
-_player = NodePath("Reimu")
-_hud = NodePath("Hud")
+_world = NodePath("World")
+_waveDirector = NodePath("Systems/WaveDirector")
+_projectilePool = NodePath("Systems/ProjectilePool")
+_player = NodePath("World/Reimu")
+_hud = NodePath("UI/Hud")
 _enemyScenes = Array[PackedScene]([ExtResource("3_redfairy"), ExtResource("3_1aqau"), ExtResource("4_36wuo")])
 _bossScenes = Array[PackedScene]([ExtResource("13_cirno")])
 _projectilePrewarm = Dictionary[PackedScene, int]({
@@ -43,67 +44,82 @@ ExtResource("2_8fwil"): 128
 })
 _clearDelay = 2.0
 
-[node name="ProjectilePool" parent="." unique_id=93427511 instance=ExtResource("1_ml27q")]
+[node name="World" type="Node2D" parent="." unique_id=1579370780]
 
-[node name="WaveDirector" parent="." unique_id=1417191657 instance=ExtResource("2_i4sge")]
+[node name="CornersHitbox" type="StaticBody2D" parent="World" unique_id=1958889644]
+collision_layer = 2
 
-[node name="PlayfieldClearer" parent="." unique_id=246317081 node_paths=PackedStringArray("_waveDirector", "_projectilePool") instance=ExtResource("11_8fwil")]
-_waveDirector = NodePath("../WaveDirector")
-_projectilePool = NodePath("../ProjectilePool")
+[node name="Left" type="CollisionShape2D" parent="World/CornersHitbox" unique_id=787142925]
+position = Vector2(17, 212)
+shape = SubResource("RectangleShape2D_3beo8")
 
-[node name="Background" parent="." unique_id=1237811369 instance=ExtResource("5_8fwil")]
+[node name="Right" type="CollisionShape2D" parent="World/CornersHitbox" unique_id=880642155]
+position = Vector2(352, 212)
+shape = SubResource("RectangleShape2D_8yi1q")
+
+[node name="Down" type="CollisionShape2D" parent="World/CornersHitbox" unique_id=311504753]
+position = Vector2(186, 434)
+shape = SubResource("RectangleShape2D_4tne8")
+
+[node name="Up" type="CollisionShape2D" parent="World/CornersHitbox" unique_id=428785116]
+position = Vector2(186, -10)
+shape = SubResource("RectangleShape2D_4tne8")
+
+[node name="Background" parent="World" unique_id=1237811369 instance=ExtResource("5_8fwil")]
 z_index = -10
-position = Vector2(-81, 0)
+position = Vector2(202, 212)
 
-[node name="Soundtrack" type="AudioStreamPlayer2D" parent="." unique_id=1250787388]
+[node name="Reimu" parent="World" unique_id=2024202319 instance=ExtResource("6_1qgca")]
+z_index = 1
+position = Vector2(186, 376)
+
+[node name="Camera" type="Camera2D" parent="World" unique_id=1545325962]
+position = Vector2(283, 212)
+zoom = Vector2(1.7, 1.7)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=953810842]
+follow_viewport_enabled = true
+
+[node name="Hud" parent="UI" unique_id=1689239087 instance=ExtResource("7_6dskc")]
+anchors_preset = -1
+anchor_right = 0.59900004
+anchor_bottom = 0.71000004
+offset_right = -0.040039063
+offset_bottom = -0.2000122
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PauseMenu" parent="UI" unique_id=272337806 instance=ExtResource("12_1qgca")]
+visible = false
+anchors_preset = -1
+anchor_right = 0.397
+anchor_bottom = 0.65000004
+offset_left = 0.0
+offset_right = -63.620026
+offset_bottom = -78.00003
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.2, 1.2)
+
+[node name="Systems" type="Node" parent="." unique_id=1267761635]
+
+[node name="Soundtrack" type="AudioStreamPlayer" parent="Systems" unique_id=1250787388]
 stream = ExtResource("4_ysb1f")
 volume_db = -5.0
 autoplay = true
 bus = &"BGM"
 
-[node name="CornersHitbox" type="StaticBody2D" parent="." unique_id=1958889644]
-collision_layer = 2
+[node name="ProjectilePool" parent="Systems" unique_id=93427511 instance=ExtResource("1_ml27q")]
 
-[node name="Left" type="CollisionShape2D" parent="CornersHitbox" unique_id=787142925]
-position = Vector2(-267, 0)
-shape = SubResource("RectangleShape2D_3beo8")
+[node name="WaveDirector" parent="Systems" unique_id=1417191657 instance=ExtResource("2_i4sge")]
 
-[node name="Right" type="CollisionShape2D" parent="CornersHitbox" unique_id=880642155]
-position = Vector2(71, 0)
-shape = SubResource("RectangleShape2D_8yi1q")
+[node name="PlayfieldClearer" parent="Systems" unique_id=246317081 node_paths=PackedStringArray("_waveDirector", "_projectilePool") instance=ExtResource("11_8fwil")]
+_waveDirector = NodePath("../WaveDirector")
+_projectilePool = NodePath("../ProjectilePool")
 
-[node name="Down" type="CollisionShape2D" parent="CornersHitbox" unique_id=311504753]
-position = Vector2(-97, 222)
-shape = SubResource("RectangleShape2D_4tne8")
-
-[node name="Up" type="CollisionShape2D" parent="CornersHitbox" unique_id=428785116]
-position = Vector2(-97, -222)
-shape = SubResource("RectangleShape2D_4tne8")
-
-[node name="Reimu" parent="." unique_id=2024202319 instance=ExtResource("6_1qgca")]
-z_index = 1
-position = Vector2(-108, 164)
-
-[node name="PauseMenu" parent="." unique_id=272337806 instance=ExtResource("12_1qgca")]
-visible = false
-offset_left = -357.0
-offset_top = -295.0
-offset_right = -357.0
-offset_bottom = -295.0
-
-[node name="Hud" parent="." unique_id=1689239087 instance=ExtResource("7_6dskc")]
-offset_left = -293.0
-offset_top = -291.0
-offset_right = -293.0
-offset_bottom = -291.0
-
-[node name="Camera" type="Camera2D" parent="." unique_id=1545325962]
-z_index = 3
-zoom = Vector2(1.7, 1.7)
-
-[connection signal="BossDefeated" from="." to="PlayfieldClearer" method="ClearProjectilesOnly"]
-[connection signal="AllEnemiesCleared" from="WaveDirector" to="." method="OnEnemiesCleared"]
-[connection signal="EnemyDefeated" from="WaveDirector" to="." method="OnEnemyDefeated"]
-[connection signal="Died" from="Reimu" to="PlayfieldClearer" method="ClearWaveAndProjectiles"]
-[connection signal="GameOver" from="Reimu" to="." method="OnGameOver"]
-[connection signal="LivesChanged" from="Reimu" to="." method="OnPlayerLivesChanged"]
+[connection signal="BossDefeated" from="." to="Systems/PlayfieldClearer" method="ClearProjectilesOnly"]
+[connection signal="Died" from="World/Reimu" to="Systems/PlayfieldClearer" method="ClearWaveAndProjectiles"]
+[connection signal="GameOver" from="World/Reimu" to="." method="OnGameOver"]
+[connection signal="LivesChanged" from="World/Reimu" to="." method="OnPlayerLivesChanged"]
+[connection signal="AllEnemiesCleared" from="Systems/WaveDirector" to="." method="OnEnemiesCleared"]
+[connection signal="EnemyDefeated" from="Systems/WaveDirector" to="." method="OnEnemyDefeated"]

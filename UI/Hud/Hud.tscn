@@ -25,42 +25,43 @@ region = Rect2(298.00137, 72.6156, 56.77426, 38.838554)
 [node name="Hud" type="Control" unique_id=1689239087 node_paths=PackedStringArray("_score", "_lives")]
 z_index = 10
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+anchors_preset = 0
+offset_right = 565.0
+offset_bottom = 424.0
 script = ExtResource("1_hdg5h")
 _score = NodePath("Score")
 _lives = NodePath("Lives")
 
 [node name="BG01" type="TextureRect" parent="." unique_id=1025087550]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 576.0
+offset_left = -10.0
+offset_top = -33.0
+offset_right = 30.0
+offset_bottom = 543.0
 texture = SubResource("AtlasTexture_pa3cw")
 
 [node name="BG02" type="TextureRect" parent="." unique_id=444110596]
 layout_mode = 0
-offset_left = 353.0
-offset_right = 576.0
-offset_bottom = 576.0
+offset_left = 342.0
+offset_top = -33.0
+offset_right = 565.0
+offset_bottom = 543.0
 texture = SubResource("AtlasTexture_rt2hf")
 
 [node name="ScorePrefix" type="TextureRect" parent="." unique_id=1426060026]
 layout_mode = 0
-offset_left = 368.0
-offset_top = 104.0
-offset_right = 431.0
-offset_bottom = 144.0
+offset_left = 357.0
+offset_top = 71.0
+offset_right = 420.0
+offset_bottom = 111.0
 texture = SubResource("AtlasTexture_hdg5h")
 
 [node name="PlayerStats" type="TextureRect" parent="." unique_id=1208189582]
 layout_mode = 0
-offset_left = 376.0
-offset_top = 164.0
-offset_right = 432.0
-offset_bottom = 204.0
+offset_left = 365.0
+offset_top = 131.0
+offset_right = 421.0
+offset_bottom = 171.0
 texture = SubResource("AtlasTexture_7ha4p")
 
 [node name="HiScore" parent="." unique_id=1159864689 instance=ExtResource("3_d3x5k")]
@@ -68,10 +69,10 @@ layout_mode = 1
 anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
-offset_left = 431.0
-offset_top = 104.0
-offset_right = 431.0
-offset_bottom = 104.0
+offset_left = 420.0
+offset_top = 71.0
+offset_right = 420.0
+offset_bottom = 71.0
 grow_horizontal = 1
 grow_vertical = 1
 
@@ -80,10 +81,10 @@ layout_mode = 1
 anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
-offset_left = 431.0
-offset_top = 125.0
-offset_right = 431.0
-offset_bottom = 125.0
+offset_left = 420.0
+offset_top = 92.0
+offset_right = 420.0
+offset_bottom = 92.0
 grow_horizontal = 1
 grow_vertical = 1
 
@@ -92,9 +93,9 @@ layout_mode = 1
 anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
-offset_left = 433.0
-offset_top = 168.0
-offset_right = 433.0
-offset_bottom = 168.0
+offset_left = 422.0
+offset_top = 135.0
+offset_right = 422.0
+offset_bottom = 135.0
 grow_horizontal = 1
 grow_vertical = 1

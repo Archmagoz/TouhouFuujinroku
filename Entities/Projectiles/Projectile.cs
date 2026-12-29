@@ -29,13 +29,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Projectiles
         /// </summary>
         [Export] private int _damage = 1;
 
-        /// <summary>
-        /// Distance from the origin, on either axis, beyond which a projectile is considered off-screen and
-        /// returned to the pool. Evaluated against <c>Position</c> instead of viewport coordinates, which avoids
-        /// viewport transform issues (resizes, fullscreen toggles, camera movement). Assumes the level root
-        /// sits at the world origin, so local and world coordinates match.
-        /// </summary>
-        private const float CullBoundary = 1000f;
+        private Rect2 _cullBounds;
 
         /// <summary>
         /// Prefab this instance was created from. Stamped by <c>ProjectilePool.CreateProjectile()</c> and used to
@@ -59,10 +53,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Projectiles
 
         public override void _PhysicsProcess(double delta)
         {
-            Position += _direction * _speed.CurrentSpeed * (float)delta;
+            GlobalPosition += _direction * _speed.CurrentSpeed * (float)delta;
 
             // Cull against a fixed world-space boundary so display and camera changes do not affect projectile lifetime.
-            if (Mathf.Abs(Position.X) > CullBoundary || Mathf.Abs(Position.Y) > CullBoundary)
+            if (!_cullBounds.HasPoint(GlobalPosition))
                 Pool?.Return(this);
         }
 
@@ -74,11 +68,13 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.Projectiles
         /// Prepares the projectile for a new flight. Called by <c>ProjectilePool.Rent()</c> before
         /// the node is re-enabled, and resets all runtime state so recycled instances behave like fresh ones.
         /// </summary>
-        /// <param name="position">Spawn position, in the same space as the pool (level-local, equal to world space at the origin).</param>
+        /// <param name="position">World-space spawn position.</param>
         /// <param name="angle">Travel direction in radians. Also applied as the node's rotation.</param>
-        internal void Initialize(Vector2 position, float angle)
+        /// <param name="cullBounds">World-space bounds including the spawn margin.</param>
+        internal void Initialize(Vector2 position, float angle, Rect2 cullBounds)
         {
-            Position = position;
+            _cullBounds = cullBounds;
+            GlobalPosition = position;
             Rotation = angle;
             _direction = Vector2.FromAngle(angle);
         }

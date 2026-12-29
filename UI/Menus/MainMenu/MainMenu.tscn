@@ -23,11 +23,18 @@ region = Rect2(691.1172, 271.95688, 93.97595, 32.085144)
 atlas = ExtResource("2_ytnr8")
 region = Rect2(690.88257, 304.05157, 63.018982, 31.118988)
 
-[node name="MainMenu" type="Control" unique_id=1993999925]
+[node name="MainMenu" type="Control" unique_id=1993999925 node_paths=PackedStringArray("_initialFocusedButton")]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -311.35132
+offset_bottom = -232.83777
+grow_horizontal = 2
+grow_vertical = 2
 scale = Vector2(1.4799998, 1.4799998)
 script = ExtResource("1_8xrsp")
+_initialFocusedButton = NodePath("BtnGameStart")
 
 [node name="Background" type="TextureRect" parent="." unique_id=94049739]
 layout_mode = 0

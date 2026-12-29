@@ -1,10 +1,10 @@
 # Touhou Fuujinroku
 
-A vertical bullet hell fan prototype built with Godot .NET and C#. Play as Reimu through scripted fairy formations, then face Cirno in a boss encounter with two alternating attack patterns. A separate debug scene starts at the boss fight so I can tune the encounter without replaying the stage.
+A vertical bullet hell fan prototype built with Godot .NET and C#. Play as Reimu through scripted fairy formations, then face Cirno in a boss encounter with two alternating attack patterns.
 
 ## Run locally
 
-Open [project.godot](project.godot) in **Godot 4.8 .NET** with the **.NET 10 SDK** installed. Press **F5** to start from the main menu. To run the boss encounter by itself, open [DebugLevel.tscn](Levels/DebugLevel/DebugLevel.tscn) and press **F6**.
+Open [project.godot](project.godot) in **Godot 4.8 .NET** with the **.NET 10 SDK** installed. Press **F5** to start from the main menu.
 
 | Action | Input |
 | --- | --- |

@@ -62,8 +62,8 @@ _randomFlood = NodePath("CirnoRandomFlood")
 _horizontalRange = 100.0
 _movementSpeed = 0.8
 _pointValue = 10000
-_health = NodePath("HealthComponent")
-_damageFlash = NodePath("DamageFlashComponent")
+_health = NodePath("Components/HealthComponent")
+_damageFlash = NodePath("Components/DamageFlashComponent")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1708550361]
 libraries/ = SubResource("AnimationLibrary_xcw1q")
@@ -92,10 +92,12 @@ _alternateProjectiles = [ExtResource("5_oe3yg"), ExtResource("3_lx2m1"), ExtReso
 _bulletPrefab = ExtResource("3_lx2m1")
 _initialFireDelay = 1.0
 
-[node name="HealthComponent" parent="." unique_id=1031087318 instance=ExtResource("2_health")]
+[node name="Components" type="Node" parent="." unique_id=1868649485]
+
+[node name="HealthComponent" parent="Components" unique_id=1031087318 instance=ExtResource("2_health")]
 MaxHealth = 150
 
-[node name="DamageFlashComponent" parent="." unique_id=144961526 node_paths=PackedStringArray("_target") instance=ExtResource("7_flash")]
-_target = NodePath("../Sprite")
+[node name="DamageFlashComponent" parent="Components" unique_id=144961526 node_paths=PackedStringArray("_target") instance=ExtResource("7_flash")]
+_target = NodePath("../../Sprite")
 
-[connection signal="Death" from="HealthComponent" to="." method="OnDeath"]
+[connection signal="Death" from="Components/HealthComponent" to="." method="OnDeath"]

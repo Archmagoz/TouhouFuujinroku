@@ -7,6 +7,6 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus.OptionsMenu
     /// </summary>
     public partial class OptionsMenu : MenuScreen
     {
-        private void OnQuitPressed() => SceneController.Instance.TransitionTo(Scene.MainMenu);
+        private static void OnQuitPressed() => SceneController.Instance.TransitionTo(Scene.MainMenu);
     }
 }

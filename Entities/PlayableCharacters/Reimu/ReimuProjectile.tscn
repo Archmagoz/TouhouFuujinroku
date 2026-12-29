@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b6la2jobdl0tv"]
 
-[ext_resource type="PackedScene" uid="uid://bwh36mwlh8s1t" path="res://Entities/Projectiles/Projectile.tscn" id="1_base"]
 [ext_resource type="Texture2D" uid="uid://jveli1y7vv" path="res://Entities/PlayableCharacters/Reimu/Assets/PlayableCharacters.png" id="1_70rho"]
+[ext_resource type="PackedScene" uid="uid://bwh36mwlh8s1t" path="res://Entities/Projectiles/Projectile.tscn" id="1_base"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r1q6k"]
 atlas = ExtResource("1_70rho")
@@ -23,7 +23,7 @@ texture = SubResource("AtlasTexture_r1q6k")
 position = Vector2(12.5, 0)
 shape = SubResource("RectangleShape2D_70rho")
 
-[node name="SpeedComponent" parent="." index="2" unique_id=1458467243]
+[node name="SpeedComponent" parent="Components" parent_id_path=PackedInt32Array(1214849952) index="0" unique_id=1458467243]
 DefaultSpeed = 1000.0
 MaxSpeed = 1000.0
 

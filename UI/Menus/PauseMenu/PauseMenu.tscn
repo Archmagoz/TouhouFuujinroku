@@ -19,34 +19,38 @@ region = Rect2(588, 96, 229, 31)
 atlas = ExtResource("1_027lm")
 region = Rect2(598, 128, 180, 30)
 
-[node name="PauseMenu" type="Control" unique_id=272337806 node_paths=PackedStringArray("_resumeButton")]
+[node name="PauseMenu" type="Control" unique_id=272337806 node_paths=PackedStringArray("_initialFocusedButton")]
 z_index = 10
 layout_mode = 3
 anchors_preset = 0
-scale = Vector2(1.2, 1.2)
+offset_right = 305.0
+offset_bottom = 409.0
 script = ExtResource("1_jyvbc")
-_resumeButton = NodePath("CenterContainer/VBoxContainer/BtnResume")
+_initialFocusedButton = NodePath("CenterContainer/VBoxContainer/BtnResume")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=594386949]
-layout_mode = 0
-offset_right = 443.67087
-offset_bottom = 456.962
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 color = Color(1, 0, 0, 0.10980392)
 
 [node name="TextureRect" type="TextureRect" parent="ColorRect" unique_id=357711270]
 layout_mode = 0
-offset_left = 161.3924
-offset_top = 161.3924
-offset_right = 264.3924
-offset_bottom = 201.3924
+offset_left = 104.5
+offset_top = 73.33333
+offset_right = 207.5
+offset_bottom = 113.33332
 texture = SubResource("AtlasTexture_jotie")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=639859750]
 layout_mode = 0
-offset_left = 112.658226
-offset_top = 255.0633
-offset_right = 341.65823
-offset_bottom = 355.0633
+offset_left = 41.5
+offset_top = 194.22997
+offset_right = 270.5
+offset_bottom = 294.22998
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=416302041]
 layout_mode = 2

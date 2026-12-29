@@ -22,10 +22,12 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels
     {
         #region Fields
 
+        [ExportGroup("Level Nodes")]
+        [Export] private Node2D _world;
+
         /// <summary>
         /// Executes the timeline returned by <see cref="CreateWaveScript"/>.
         /// </summary>
-        [ExportGroup("Level Nodes")]
         [Export] private WaveDirector _waveDirector;
 
         /// <summary>
@@ -63,8 +65,6 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels
 
         private readonly Dictionary<string, Queue<GenericEnemy>> _enemies = [];
 
-        private readonly Vector2 _bossPosition = new(-98f, -150f);
-
         private readonly Queue<Boss> _bosses = new();
 
         #endregion
@@ -84,7 +84,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels
         public override void _Ready()
         {
             MenuAudioController.Instance.StopMusic();
-            _projectilePool.Initialize(_projectilePrewarm);
+            _projectilePool.Initialize(_waveDirector.Playfield, _projectilePrewarm);
             _player?.SetProjectilePool(_projectilePool);
 
             IReadOnlyList<WaveEvent> events = CreateWaveScript().Build();
@@ -95,7 +95,6 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels
                 if (scene == null) continue;
 
                 Boss boss = scene.Instantiate<Boss>();
-                boss.Position = _bossPosition;
                 inactiveBosses.AddChild(boss);
                 _bosses.Enqueue(boss);
             }
@@ -116,7 +115,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels
 
         /// <summary>
         /// Ends the level after the clear delay or when the player loses the last life. Returns to the main menu by default.
-        /// Override it to show a clear screen, load another level, or stay in a sandbox.
+        /// Override it to show a clear screen or load another level.
         /// </summary>
         protected virtual void LeaveLevel() => SceneController.Instance.TransitionTo(Scene.MainMenu);
 
@@ -136,7 +135,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels
                 Visible = false,
                 ProcessMode = ProcessModeEnum.Disabled,
             };
-            AddChild(reserve);
+            _world.AddChild(reserve);
             return reserve;
         }
 
@@ -191,7 +190,7 @@ namespace NighthalkCoven.TouhouFuujinroku.Levels
 
             boss.Died += OnBossDefeated;
             boss.SetProjectilePool(_projectilePool);
-            boss.Reparent(this, keepGlobalTransform: false);
+            boss.Reparent(_world, keepGlobalTransform: false);
             boss.StartEncounter(_waveDirector.Playfield.Position.Y);
         }
 
