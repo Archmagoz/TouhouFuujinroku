@@ -52,6 +52,8 @@ offset_left = 235.81087
 offset_top = 283.78384
 offset_right = 371.81085
 offset_bottom = 313.78384
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath(".")
 texture_normal = SubResource("AtlasTexture_88qle")
 script = ExtResource("3_essa6")
 _channel = 1
@@ -90,6 +92,8 @@ offset_left = 250.00008
 offset_top = 333.10815
 offset_right = 418.00006
 offset_bottom = 363.10815
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath(".")
 texture_normal = SubResource("AtlasTexture_gcocc")
 script = ExtResource("3_essa6")
 _display = NodePath("DigitDisplay")
@@ -127,6 +131,8 @@ offset_left = 325.67575
 offset_top = 378.37848
 offset_right = 388.67575
 offset_bottom = 409.37848
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath(".")
 texture_normal = SubResource("AtlasTexture_b57bx")
 
 [connection signal="focus_entered" from="BtnSeVolume" to="BtnSeVolume" method="Refresh"]

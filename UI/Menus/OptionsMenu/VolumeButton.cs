@@ -24,6 +24,11 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus.OptionsMenu
         /// </summary>
         [Export(PropertyHint.Range, "1,100,1")] private int _step = 5;
 
+        private const double RepeatDelay = 0.3;
+        private const double RepeatInterval = 0.065;
+        private int _direction;
+        private double _repeatRemaining;
+
         /// <summary>
         /// Digit display that shows the current volume. Usually a child of this button.
         /// </summary>
@@ -34,24 +39,64 @@ namespace NighthalkCoven.TouhouFuujinroku.UI.Menus.OptionsMenu
 
         #region Godot
 
-        public override void _Ready() => Refresh();
+        public override void _Ready()
+        {
+            FocusExited += StopRepeat;
+            Refresh();
+        }
 
         public override void _GuiInput(InputEvent @event)
         {
-            if (@event.IsActionPressed("ui_left"))
-                ChangeVolume(AudioSettings.GetVolume(_channel) - _step);
-            else if (@event.IsActionPressed("ui_right"))
-                ChangeVolume(AudioSettings.GetVolume(_channel) + _step);
-            else
+            if (!@event.IsAction("ui_left") && !@event.IsAction("ui_right"))
                 return;
 
-            // Consume horizontal input so volume adjustments do not also move focus.
+            // Consume keyboard echoes too, but use our own repeat timing for all devices.
             AcceptEvent();
+            if (@event.IsEcho()) return;
+
+            int direction = @event.IsActionPressed("ui_left") ? -1 :
+                            @event.IsActionPressed("ui_right") ? 1 : 0;
+            if (direction == 0)
+            {
+                if (@event.IsActionReleased(_direction < 0 ? "ui_left" : "ui_right"))
+                    StopRepeat();
+                return;
+            }
+            if (direction == _direction) return;
+
+            _direction = direction;
+            _repeatRemaining = RepeatDelay;
+            AdjustVolume();
+        }
+
+        public override void _Process(double delta)
+        {
+            if (_direction == 0) return;
+            if (!Input.IsActionPressed(_direction < 0 ? "ui_left" : "ui_right"))
+            {
+                StopRepeat();
+                return;
+            }
+
+            _repeatRemaining -= delta;
+            if (_repeatRemaining > 0) return;
+
+            _repeatRemaining += RepeatInterval;
+            AdjustVolume();
         }
 
         #endregion
 
         #region Private Methods
+
+        private void StopRepeat() => _direction = 0;
+
+        private void AdjustVolume()
+        {
+            int current = AudioSettings.GetVolume(_channel);
+            int next = Mathf.Clamp(current + _direction * _step, 0, AudioSettings.MaxVolume);
+            if (next != current) ChangeVolume(next);
+        }
 
         /// <summary>
         /// Wraps to zero when the next step would exceed the maximum volume.
