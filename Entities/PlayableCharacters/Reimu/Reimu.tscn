@@ -237,11 +237,12 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_118g0"]
 radius = 5.0
 
-[node name="Reimu" type="CharacterBody2D" unique_id=2024202319 node_paths=PackedStringArray("_sprite", "_weapon", "_health", "_speed", "_deathSound") groups=["player"]]
+[node name="Reimu" type="CharacterBody2D" unique_id=2024202319 node_paths=PackedStringArray("_sprite", "_weapon", "_hitbox", "_health", "_speed", "_deathSound") groups=["player"]]
 collision_mask = 26
 script = ExtResource("1_v87c3")
 _sprite = NodePath("ReimuAnimatedSprite")
 _weapon = NodePath("ReimuWeapon")
+_hitbox = NodePath("ReimuHitbox")
 _health = NodePath("Components/PlayerHealthComponent")
 _speed = NodePath("Components/SpeedComponent")
 _deathSound = NodePath("DeadSFX")

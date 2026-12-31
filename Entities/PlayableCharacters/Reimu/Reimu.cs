@@ -12,24 +12,10 @@ namespace NighthalkCoven.TouhouFuujinroku.Entities.PlayableCharacters.Reimu
     {
         #region Fields
 
-        /// <summary>Sprite that reflects movement direction and plays the death animation.</summary>
         [ExportGroup("Character Nodes")]
         [Export] private ReimuAnimatedSprite _sprite;
-
-        /// <summary>Weapon fired by the shoot input and switched between normal and focus modes.</summary>
         [Export] private ReimuWeapon _weapon;
-
-        private ReimuHitbox _hitbox;
-
-        #endregion
-
-        #region Godot
-
-        public override void _Ready()
-        {
-            base._Ready();
-            _hitbox = GetNode<ReimuHitbox>("ReimuHitbox");
-        }
+        [Export] private ReimuHitbox _hitbox;
 
         #endregion
 
